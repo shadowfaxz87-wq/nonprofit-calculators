@@ -18,6 +18,8 @@ donor-retention-calculator.html  Tool 01 (calculator)
 monthly-giving-calculator.html   Tool 04 (monthly giving switch)
 donor-ltv-calculator.html        Tool 12 (donor LTV & campaign payback)
 board-brief-generator.html       Document tool 01 (board brief + donor letters)
+how-to-present-donor-retention-to-your-board.html  Guide: board retention report
+donorbox-vs-givebutter-fees-2026.html             Guide: platform fee arithmetic
 methodology.html                 review rules, sources, correction log
 about.html  privacy.html  terms.html  affiliate-disclosure.html
 404.html  robots.txt  sitemap.xml  ads.txt  .nojekyll  CNAME

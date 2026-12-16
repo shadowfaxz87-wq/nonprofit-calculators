@@ -1220,6 +1220,19 @@ ol.sources .pub { font-weight: 600; color: var(--ink); }
 .doc-body strong { color: var(--ink); }
 .doc-body { overflow-wrap: break-word; }
 
+/* Guides: prose keeps its measure, data tables can use the wider column. */
+.doc-body--guide { max-width: none; }
+.doc-body--guide > p,
+.doc-body--guide > h2,
+.doc-body--guide > h3,
+.doc-body--guide > ul,
+.doc-body--guide > ol,
+.doc-body--guide > .formula,
+.doc-body--guide > .note,
+.doc-body--guide > .callout { max-width: var(--measure); }
+.doc-body--guide > .table-wrap { max-width: 980px; }
+.doc-body--guide > .table-wrap table.data { min-width: 680px; }
+
 .toc {
   border-top: 1px solid var(--rule-2);
   border-bottom: 1px solid var(--rule-2);
