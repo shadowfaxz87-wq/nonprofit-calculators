@@ -20,7 +20,7 @@ donor-ltv-calculator.html        Tool 12 (donor LTV & campaign payback)
 board-brief-generator.html       Document tool 01 (board brief + donor letters)
 methodology.html                 review rules, sources, correction log
 about.html  privacy.html  terms.html  affiliate-disclosure.html
-404.html  robots.txt  sitemap.xml  .nojekyll  CNAME
+404.html  robots.txt  sitemap.xml  ads.txt  .nojekyll  CNAME
 assets/style.css  assets/site.js  assets/retention-calc.js  assets/calculator.js
 assets/monthly-giving-calc.js  assets/monthly-giving.js
 assets/donor-ltv-calc.js  assets/donor-ltv.js
