@@ -282,6 +282,7 @@
           <h3 id="verdictHeadline">You are where the sector is — and the sector is treading water.</h3>
           <p id="verdictBody">In 2025 dollars raised rose 5.0% while donor counts fell 3.6%. The growth came from fewer, larger gifts, not from a wider base. Holding a rate of 43.3% means standing still in a shrinking pool: that works for a year or two, and then it does not.</p>
           <ol id="verdictActions"></ol>
+          <p class="verdict__note">The five bands are ours, not the FEP's: a reading aid set at −13, −0.5, +5 and +20 points around its 43.3%. <a href="../methodology/">How they are set</a></p>
         </div>
 
         <p class="note note--green mt-m" id="sustainerBlock" hidden></p>
@@ -290,6 +291,17 @@
         <div class="scenario" id="scenarioBlock">
           <h3>What five points of retention would be worth</h3>
           <p class="scenario__sub">Your file held at its current rate, against the same file at five points higher. New donors per year, average gift and giving frequency held constant, no discounting.</p>
+          <figure class="chart" id="scenarioFigure">
+            <div class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--now"><i></i>Giving now <em id="chartRateNow"></em></span>
+              <span class="chart__key chart__key--up"><i></i>At +5 pts <em id="chartRateUp"></em></span>
+            </div>
+            <div class="chart__plot" id="scenarioPlot">
+              <svg id="scenarioChart" role="img" aria-label="Cumulative giving over three years at the current retention rate and at five points higher"></svg>
+              <div class="chart__tip" id="scenarioTip" hidden></div>
+            </div>
+            <figcaption class="chart__cap">Cumulative giving, years 1–3. The shaded band is the difference in the table below.</figcaption>
+          </figure>
           <div class="table-wrap">
             <table class="data">
               <thead>
@@ -322,6 +334,13 @@
       </div>
     </div>
   </section>
+
+  <a class="livebar" id="liveBar" href="#results" hidden>
+    <span class="livebar__k">Retention</span>
+    <b class="livebar__v" id="liveRate">—</b>
+    <span class="livebar__d" id="liveDelta"></span>
+    <span class="livebar__go">See result ↓</span>
+  </a>
 
   <!-- ================= EXPLANATION ================= -->
   <section class="section">
@@ -570,6 +589,7 @@
     <div class="foot__bottom">
       <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
       <p>No account needed. Nothing you type leaves your browser.</p>
+      <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
     </div>
   </div>
 </footer>

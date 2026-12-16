@@ -21,6 +21,8 @@ about.html  privacy.html  terms.html  affiliate-disclosure.html
 404.html  robots.txt  sitemap.xml  .nojekyll  CNAME
 assets/style.css  assets/site.js  assets/retention-calc.js  assets/calculator.js
 assets/generator-doc.js  assets/generator.js  assets/exports-gate.js
+assets/logo/                     Peter's LaB. logo SVG set (not used on pages;
+                                 the footer carries the name as text)
 <slug>/index.html                same page, served for the extensionless /<slug> URL
 ```
 

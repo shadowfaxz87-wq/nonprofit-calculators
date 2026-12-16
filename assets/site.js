@@ -31,7 +31,11 @@
       endpoint: "",
       emailField: "email",
       listId: ""
-    }
+    },
+
+    /* Footer credit line "Built by Peter's LaB." — set to false to remove it
+       from every page. Code-safe name for the studio: peterslab */
+    builtBy: true
   };
 
   window.NC = NC;
@@ -49,6 +53,11 @@
     for (var i = 0; i < nodes.length; i++) {
       var key = nodes[i].getAttribute("data-author");
       if (key && NC.author[key]) nodes[i].textContent = NC.author[key];
+    }
+
+    if (!NC.builtBy) {
+      var credits = document.querySelectorAll("[data-builtby]");
+      for (var j = 0; j < credits.length; j++) credits[j].parentNode.removeChild(credits[j]);
     }
 
     var year = document.querySelector("[data-year]");
