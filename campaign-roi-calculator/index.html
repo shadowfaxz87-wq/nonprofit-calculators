@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N5453JBL');</script>
+<!-- End Google Tag Manager -->
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9606778919869983" crossorigin="anonymous"></script>
+<!-- End Google AdSense -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email &amp; Year-End Campaign ROI Calculator — revenue per subscriber, break-even click rate — Nonprofit Calculators</title>
+<meta name="description" content="Turn a list size, a click-through rate, a gift conversion and a cost into the expected revenue, net and cost per dollar of an email or year-end fundraising campaign — measured against the M+R Benchmarks 2026 medians, with the break-even click rate printed.">
+<link rel="canonical" href="https://nonprofitcalculators.com/campaign-roi-calculator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Email &amp; Year-End Campaign ROI Calculator">
+<meta property="og:description" content="Expected gifts, revenue, net and revenue per subscriber from a campaign — against the M+R 2026 medians, with the break-even click-through rate.">
+<meta property="og:url" content="https://nonprofitcalculators.com/campaign-roi-calculator">
+<meta property="og:image" content="https://nonprofitcalculators.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nonprofit Calculators — fundraising tools, sourced. Built by Peter’s LaB.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Email &amp; Year-End Campaign ROI Calculator">
+<meta name="twitter:description" content="Expected gifts, revenue, net and revenue per subscriber from a campaign — against the M+R 2026 medians, with the break-even click-through rate.">
+<meta name="twitter:image" content="https://nonprofitcalculators.com/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Email & Year-End Fundraising Campaign ROI Calculator",
+  "url": "https://nonprofitcalculators.com/campaign-roi-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Calculates the expected gifts, revenue, net revenue, cost per dollar raised, revenue per 1,000 emails and revenue per subscriber of an email or year-end fundraising campaign, against the M+R Benchmarks 2026 medians, and the click-through rate at which the campaign breaks even.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Peter Song", "jobTitle": "Nonprofit fundraising and marketing lead" }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/campaign-roi-calculator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good click-through rate for a fundraising email?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "M+R Benchmarks 2026 puts the median fundraising email click-through rate at 0.59%, with a response rate of 0.05% and $54 raised for every 1,000 fundraising emails sent. Those are medians across participating organisations in 2025, not targets: M+R also reports that Public Media nonprofits raised $309 per 1,000 fundraising emails, nearly six times the overall figure. Compare your own programme with itself year to year, and use the median to know whether a gap is unusual."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What open rate should I enter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "M+R does not publish an open rate, and this page does not invent one. Apple's Mail Privacy Protection pre-loads images in many inboxes, which inflates the open number your platform reports, so open rates are no longer comparable between organisations or even between mail clients. Enter your platform's figure if it helps you see the funnel, but note that opens do not change the money on this page: gifts are calculated from delivered emails, click-through and gift conversion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are gifts estimated from a click-through rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clicks = emails sent × click-through rate, and gifts = clicks × the share of clickers who give. The default 8.5% is derived from two M+R figures rather than invented: a 0.05% response rate divided by a 0.59% click-through rate means about 8.5% of the people who click go on to give. Replace it with your own figure as soon as your platform and CRM can tell you, because that ratio is where most organisations differ most."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the break-even click-through rate mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the click-through rate at which the revenue the campaign raises exactly equals what it costs, holding your gift conversion and average gift. Break-even click rate = (cost ÷ average gift) ÷ gift conversion ÷ emails sent. On the default inputs — $1,480 of cost, $128 gifts, 8.5% of clickers giving, 96,000 emails — the campaign breaks even at about 0.14% click-through, roughly a quarter of the M+R median."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 37% of online revenue really raised in December?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "M+R Benchmarks 2026 reports that nonprofits received 37% of all 2025 online revenue in December, and 4% of annual revenue on 31 December alone. That is a median across participating organisations, not a promise for yours. The calculator uses it one way only: if a December campaign raises a given amount, it shows the annual online revenue that would imply at a median programme — a sanity check on the campaign number, not a target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator send my numbers anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The arithmetic runs in your browser, there is no account and no server on the other end of it, and this page stores nothing — not in local storage and not in the address. Close the tab and the numbers are gone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the benchmark figures come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "M+R Benchmarks 2026, published 22 April 2026 and reporting on 2025 activity, read on mrbenchmarks.com in December 2026: the fundraising email click-through and response rates, revenue per 1,000 emails, revenue per subscriber, email's share of online revenue, send volume, unsubscribe and bounce rates, average gifts and the December share. The methodology page lists each source and every figure taken from it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N5453JBL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="../" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../board-brief-generator/">Documents</a>
+      <a href="../methodology/">Method</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">Home</a><span>/</span><a href="../#tools">Tools</a><span>/</span>09 — Email list growth &amp; revenue</p>
+      <p class="eyebrow"><span class="num">Tool 09</span><span class="dot">—</span><span>Email list growth &amp; revenue</span></p>
+      <h1>What the email campaign raises, what it costs, and the click rate that breaks even</h1>
+      <p class="lede">Enter the list, the number of emails, the click-through and gift-conversion rates, the average gift and what the campaign costs. You get expected gifts and revenue, net and cost per dollar raised, revenue per 1,000 emails and per subscriber against the M+R medians — and the click-through rate at which the whole campaign turns profitable.</p>
+      <p class="fineprint mt-m">Data year 2025 · Benchmarks: M+R Benchmarks 2026 · Reviewed 16 December 2026 · Nothing you type leaves your browser</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="calc__inputs" id="calcForm" novalidate autocomplete="off">
+
+        <fieldset class="group">
+          <legend>The campaign</legend>
+
+          <div class="field">
+            <label for="f-listSize">Subscribers on the list</label>
+            <span class="hint" id="h-listSize">Deliverable addresses, not the raw export. M+R counted a 4% bounce and a 12% unsubscribe rate across 2025, so the sent number is smaller than the file.</span>
+            <span class="entry">
+              <input id="f-listSize" name="listSize" type="number" min="1" step="1" inputmode="numeric" value="12000" aria-describedby="h-listSize err-listSize">
+            </span>
+            <span class="field__error" id="err-listSize"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-emails">Emails in the campaign</label>
+            <span class="hint" id="h-emails">A year-end series is usually 6 to 10. M+R participants sent 31 fundraising appeals per subscriber across the whole of 2025.</span>
+            <span class="entry">
+              <input id="f-emails" name="emails" type="number" min="1" max="365" step="1" inputmode="numeric" value="8" aria-describedby="h-emails err-emails">
+            </span>
+            <span class="field__error" id="err-emails"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>The rates</legend>
+
+          <div class="field">
+            <label for="f-openRate">Open rate</label>
+            <span class="hint" id="h-openRate">Your platform's figure. M+R publishes none: Apple pre-loads images, so opens are inflated and not comparable. This line does not change the money — it only shows clicks per open.</span>
+            <span class="entry entry--suffix">
+              <input id="f-openRate" name="openRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="30" aria-describedby="h-openRate err-openRate">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-openRate"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-clickRate">Click-through rate, per email sent</label>
+            <span class="hint" id="h-clickRate">Clicks ÷ emails delivered. M+R's 2025 median for fundraising email was 0.59%.</span>
+            <span class="entry entry--suffix">
+              <input id="f-clickRate" name="clickRate" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0.59" aria-describedby="h-clickRate err-clickRate">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-clickRate"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-giftConv">Share of clickers who give</label>
+            <span class="hint" id="h-giftConv">Your donation page's job. 8.5% is derived from M+R: a 0.05% response over a 0.59% click-through.</span>
+            <span class="entry entry--suffix">
+              <input id="f-giftConv" name="giftConv" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="8.5" aria-describedby="h-giftConv err-giftConv">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-giftConv"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-avgGift">Average gift</label>
+            <span class="hint" id="h-avgGift">M+R's 2025 averages were $168 on desktop and $88 on mobile; $128 is the midpoint of the two.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-avgGift" name="avgGift" type="number" min="1" step="1" inputmode="decimal" value="128" aria-describedby="h-avgGift err-avgGift">
+            </span>
+            <span class="field__error" id="err-avgGift"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>What it costs</legend>
+
+          <div class="field">
+            <label for="f-sendCost">Platform and sending cost</label>
+            <span class="hint" id="h-sendCost">The email platform's charge for this volume, plus any paid sends. 0 if your plan does not charge per send.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-sendCost" name="sendCost" type="number" min="0" step="1" inputmode="decimal" value="120" aria-describedby="h-sendCost err-sendCost">
+            </span>
+            <span class="field__error" id="err-sendCost"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-productionCost">Creative and production</label>
+            <span class="hint" id="h-productionCost">Photography, copy, design, video, the landing page build — anything bought in for this campaign.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-productionCost" name="productionCost" type="number" min="0" step="1" inputmode="decimal" value="800" aria-describedby="h-productionCost err-productionCost">
+            </span>
+            <span class="field__error" id="err-productionCost"></span>
+          </div>
+        </fieldset>
+
+        <div class="optional-wrap">
+          <details class="optional">
+            <summary>Optional: staff time on the campaign</summary>
+
+            <fieldset class="group">
+              <legend>What the campaign took in hours</legend>
+
+              <div class="field">
+                <label for="f-staffHours">Staff hours</label>
+                <span class="hint" id="h-staffHours">Writing, segmenting, testing, answering replies. Leave at 0 to compare on cash costs only.</span>
+                <span class="entry">
+                  <input id="f-staffHours" name="staffHours" type="number" min="0" step="1" inputmode="numeric" value="16" aria-describedby="h-staffHours err-staffHours">
+                </span>
+                <span class="field__error" id="err-staffHours"></span>
+              </div>
+
+              <div class="field">
+                <label for="f-staffRate">Fully loaded cost of a staff hour</label>
+                <span class="hint" id="h-staffRate">Salary plus employer taxes and benefits, divided by productive hours. A $60,000 salary is usually $34–$40 loaded.</span>
+                <span class="entry entry--prefix">
+                  <span class="affix affix--pre">$</span>
+                  <input id="f-staffRate" name="staffRate" type="number" min="0" step="1" inputmode="decimal" value="35" aria-describedby="h-staffRate err-staffRate">
+                </span>
+                <span class="field__error" id="err-staffRate"></span>
+              </div>
+            </fieldset>
+          </details>
+        </div>
+
+        <div class="presets">
+          <span class="presets__label">Load a starting point</span>
+          <button type="button" class="btn-chip" data-preset="mr">At the M+R email medians</button>
+          <button type="button" class="btn-chip" data-preset="half">Half the median click rate</button>
+          <button type="button" class="btn-chip" data-preset="free">Zero cash cost</button>
+          <button type="button" class="btn-chip" id="clearAll">Clear</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="calc__results" id="results">
+
+        <div class="result-top">
+          <p class="result-top__label">Net revenue from the campaign</p>
+          <div class="result-top__row">
+            <span class="big big--money" id="out-net">+$4,682</span>
+            <span class="delta delta--good" id="out-delta"><b>$0.24</b>cost per dollar raised</span>
+          </div>
+        </div>
+
+        <dl class="minor">
+          <div>
+            <dt>Raised</dt>
+            <dd><span id="out-gross">$6,162</span><small id="out-grossLabel">from 566 clicks</small></dd>
+          </div>
+          <div>
+            <dt>Gifts</dt>
+            <dd><span id="out-donors">48</span><small id="out-donorsLabel">response 0.050% of sends</small></dd>
+          </div>
+          <div>
+            <dt>Revenue per 1,000 emails</dt>
+            <dd><span id="out-perThousand">$64.19</span><small id="out-perThousandLabel">M+R 2026 median $54</small></dd>
+          </div>
+        </dl>
+
+        <div class="verdict">
+          <span class="verdict__tier is-high" id="verdictTier">Cheap to run, clearly net-positive</span>
+          <h3 id="verdictHeadline">$4,682 clear of $1,480 in cost — $0.24 per dollar raised.</h3>
+          <p id="verdictBody">96,000 emails bring 28,800 opens and 566 clicks, 48 gifts at $128.00 and $6,162 raised. That is 0.050% of sends turning into a gift, against M+R's 0.05% median, and $64.19 per 1,000 emails against its $54.</p>
+          <ol id="verdictActions"></ol>
+          <p class="verdict__note">The four bands are ours, set on the campaign's cost per dollar raised — they are a reading aid, not M+R's. <a href="../methodology/#derived">How they are set</a></p>
+        </div>
+
+        <p class="note mt-m" id="benchmarkNote" hidden></p>
+
+        <div class="scenario" id="scenarioBlock">
+          <h3>The funnel, then the sensitivity</h3>
+          <p class="scenario__sub">Where the list turns into gifts, against the M+R medians — then what happens to the money as the click rate moves.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Step</th>
+                  <th scope="col" class="r">Count</th>
+                  <th scope="col" class="r">Rate</th>
+                  <th scope="col" class="r">Benchmark</th>
+                </tr>
+              </thead>
+              <tbody id="funnelBody"></tbody>
+            </table>
+          </div>
+
+          <figure class="chart" id="campaignFigure">
+            <div class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--up"><i></i>Raised <em></em></span>
+              <span class="chart__key chart__key--cac"><i></i>What it costs <em></em></span>
+            </div>
+            <div class="chart__plot" id="campaignPlot">
+              <svg id="campaignChart" role="img" aria-label="Money raised as the click-through rate moves, against the campaign's cost"></svg>
+              <div class="chart__tip" id="campaignTip" hidden></div>
+            </div>
+            <figcaption class="chart__cap" id="chartRangeSub">Money raised as the click-through rate moves.</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Click-through</th>
+                  <th scope="col" class="r">Clicks</th>
+                  <th scope="col" class="r">Raised</th>
+                  <th scope="col" class="r">Net</th>
+                </tr>
+              </thead>
+              <tbody id="trendBody"></tbody>
+            </table>
+          </div>
+          <div class="scenario__sum" id="scenarioSum"></div>
+        </div>
+
+        <div class="summary" id="summaryBlock">
+          <div class="summary__head">
+            <h4>Result summary — paste into a board paper</h4>
+            <div>
+              <span class="copied" id="copyFlag">Copied</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySummary">Copy</button>
+            </div>
+          </div>
+          <pre id="summaryText"></pre>
+          <p class="summary__next"><a id="toBoardBrief" href="../board-brief-generator/">Write the one-page board brief →</a><span id="handoffNote">Opens the document generator. Nothing from this page is carried over.</span></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <a class="livebar" id="liveBar" href="#results" hidden>
+    <span class="livebar__k">Net</span>
+    <b class="livebar__v" id="liveVal">—</b>
+    <span class="livebar__d" id="liveDelta"></span>
+    <span class="livebar__go">See result ↓</span>
+  </a>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The arithmetic</span></p>
+        <h2>From a list size to a net number, one line at a time.</h2>
+      </div>
+
+      <dl class="defs">
+        <div>
+          <dt>Emails sent</dt>
+          <dd>
+            Subscribers × emails in the campaign. Every rate below is measured against sends, not against the raw file, because a bounce or an unsubscribe never saw the message.
+            <div class="formula"><b>sends</b> = subscribers × emails</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Opens</dt>
+          <dd>
+            Sends × open rate. This line is on the page because people ask about it, and it does not change the money: Apple's Mail Privacy Protection pre-loads images, so reported opens overstate real reading, and no publisher benchmarks them any more. The only thing it feeds is clicks per open — 566 clicks against 28,800 opens is 2.0%, which is the number to argue about with the person who writes the subject lines.
+            <div class="formula"><b>opens</b> = sends × open rate · <b>clicks per open</b> = clicks ÷ opens</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Clicks and gifts</dt>
+          <dd>
+            Clicks = sends × click-through rate; gifts = clicks × the share of clickers who give. That second rate is the donation page's job, and the default 8.5% is derived rather than invented: 0.05% response ÷ 0.59% click-through.
+            <div class="formula"><b>gifts</b> = sends × click-through × gift conversion</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Revenue, net and cost per dollar</dt>
+          <dd>
+            Revenue = gifts × average gift. Cost = platform and sending + production + staff hours at a loaded rate. Net is the difference, and cost per dollar raised is the ratio between them — the single number that lets you compare a campaign with an event or an appeal.
+            <div class="formula"><b>cost per $1</b> = (sending + production + staff time) ÷ revenue</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Revenue per 1,000 emails and per subscriber</dt>
+          <dd>
+            The two normalisers M+R uses, so your campaign can sit beside a published median instead of beside your own ambition. Per 1,000 emails travels between campaigns of different sizes; per subscriber compares a programme's whole year.
+            <div class="formula"><b>per 1,000</b> = revenue ÷ sends × 1,000 · <b>per subscriber</b> = revenue ÷ subscribers</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Break-even click-through rate</dt>
+          <dd>
+            The click rate at which revenue equals cost, holding gift conversion and average gift. It is the most useful number on the page if you are deciding whether to send the campaign at all: below it, more emails only raise the loss.
+            <div class="formula"><b>break-even click rate</b> = (cost ÷ average gift) ÷ gift conversion ÷ sends</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= BENCHMARKS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>Benchmarks used</span></p>
+        <h2>The figures behind the comparison.</h2>
+        <p class="lede">Every number below was read on mrbenchmarks.com in December 2026, from M+R Benchmarks 2026, which reports on 2025 activity. All of them are medians across participating organisations, not averages you are obliged to match.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption>Email and year-end fundraising benchmarks, data year 2025</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col" class="r">Figure</th>
+              <th scope="col">What it covers</th>
+              <th scope="col" class="src">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">Fundraising email click-through rate</td><td class="r strong">0.59%</td><td>Median, fundraising messages</td><td class="src">M+R 2026</td></tr>
+            <tr><td class="strong">Fundraising email response rate</td><td class="r strong">0.05%</td><td>Median, gifts per message sent</td><td class="src">M+R 2026</td></tr>
+            <tr><td class="strong">Revenue per 1,000 fundraising emails</td><td class="r strong">$54</td><td>Median, up 4% on 2024</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Revenue per subscriber per year</td><td class="r">$2.40</td><td>Email-sourced revenue, all messages</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Email's share of online revenue</td><td class="r">11%</td><td>Revenue directly sourced to email</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Change in email revenue, 2025</td><td class="r">+16%</td><td>Median change year on year</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Fundraising appeals per subscriber per year</td><td class="r">31</td><td>Out of 50 messages in total</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Subscribers lost to unsubscribes / bounces, 2025</td><td class="r">12% / 4%</td><td>Share of the list at the start of the year</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Email list growth, 2025</td><td class="r">+5%</td><td>Net change in list size</td><td class="src">M+R 2026</td></tr>
+            <tr><td class="strong">Share of online revenue received in December</td><td class="r strong">37%</td><td>All 2025 online revenue</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Share of annual revenue on 31 December alone</td><td class="r">4%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Average gift, desktop / mobile</td><td class="r">$168 / $88</td><td>All online gifts</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Donation page conversion, desktop / mobile</td><td class="r">11% / 8%</td><td>Primary donation page</td><td class="src">M+R 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="fineprint mt-m">Two things the table does not say. First, open rates are absent on purpose: M+R does not report them, and neither does this page. Second, the $54 per 1,000 is a median with a long tail above it — M+R reports $309 per 1,000 for Public Media nonprofits in 2025, nearly six times the overall figure. A campaign far above the median is not necessarily a mistake; a campaign far below it usually is a list problem.</p>
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>Sources</span></p>
+        <h2>Where the numbers came from.</h2>
+      </div>
+
+      <ol class="sources">
+        <li id="src-mr">
+          <span class="pub">M+R.</span> <em>M+R Benchmarks 2026</em>. Published 22 April 2026, reporting on 2025 activity. Figures used: fundraising email click-through and response rates, revenue per 1,000 fundraising emails, revenue per subscriber, email's share of online revenue, email revenue growth, send volume per subscriber, unsubscribe and bounce rates, list growth, share of online revenue in December and on 31 December, average gift by device, donation page conversion by device.
+          <br><a href="https://mrbenchmarks.com/email-messaging/" target="_blank" rel="noopener">mrbenchmarks.com/email-messaging</a> · <a href="https://mrbenchmarks.com/fundraising/" target="_blank" rel="noopener">mrbenchmarks.com/fundraising</a> · <a href="https://mrbenchmarks.com/website-performance/" target="_blank" rel="noopener">mrbenchmarks.com/website-performance</a>
+        </li>
+      </ol>
+
+      <p class="fineprint mt-m">All figures read on 16 December 2026. Where a report is revised after that date, the figure on this page may lag the publisher's latest edition — the link above is always the authority. <a href="../methodology/">Full methodology and review log</a></p>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Limits</span></p>
+        <h2>What this calculator does not know about your list.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>Every subscriber is treated the same.</strong> Real lists are segmented: lapsed donors, monthly givers, event guests and one-time year-end givers all behave nothing alike. A blended click rate hides the segment that pays for the campaign.</li>
+          <li><strong>The gift conversion is a single number.</strong> 8.5% of clickers giving is a derived median, not your page. M+R's donation page conversion medians — 11% on desktop, 8% on mobile — measure a different step, and the gap between them is the mobile experience your donors actually get.</li>
+          <li><strong>No second gift.</strong> Only the campaign's own revenue is counted. A year-end donor who returns next year is worth several times this gift, and the <a href="../donor-ltv-calculator/">LTV calculator</a> is where that gets priced.</li>
+          <li><strong>No fee deduction.</strong> Platform processing fees on each gift are not subtracted here. Put them in the cost line if you want the number your finance lead will recognise.</li>
+          <li><strong>The rates do not interact.</strong> A bigger list usually has a lower click rate, a more urgent appeal a higher one, and a segmented send beats a full-file send at the same cost. The model multiplies your three assumptions and takes them at face value.</li>
+          <li><strong>The December figure is a median, not a plan.</strong> 37% of online revenue arriving in December is what M+R participants saw in 2025. Your own concentration may be higher, lower, or moving.</li>
+        </ul>
+        <p>The break-even click rate is the part worth keeping. It does not depend on your optimism about the list: it tells you the minimum the campaign has to clear to be worth sending, and it is the number to put beside the budget request.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">E</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Seven questions about these numbers.</h2>
+      </div>
+      <div class="prose">
+        <h3>What is a good click-through rate for a fundraising email?</h3>
+        <p>M+R Benchmarks 2026 puts the median fundraising email click-through rate at 0.59%, with a response rate of 0.05% and $54 raised for every 1,000 fundraising emails sent. Those are medians across participating organisations in 2025, not targets: M+R also reports that Public Media nonprofits raised $309 per 1,000 fundraising emails, nearly six times the overall figure. Compare your own programme with itself year to year, and use the median to know whether a gap is unusual.</p>
+
+        <h3>What open rate should I enter?</h3>
+        <p>M+R does not publish an open rate, and this page does not invent one. Apple's Mail Privacy Protection pre-loads images in many inboxes, which inflates the open number your platform reports, so open rates are no longer comparable between organisations or even between mail clients. Enter your platform's figure if it helps you see the funnel, but note that opens do not change the money on this page: gifts are calculated from delivered emails, click-through and gift conversion.</p>
+
+        <h3>How are gifts estimated from a click-through rate?</h3>
+        <p>Clicks = emails sent × click-through rate, and gifts = clicks × the share of clickers who give. The default 8.5% is derived from two M+R figures rather than invented: a 0.05% response rate divided by a 0.59% click-through rate means about 8.5% of the people who click go on to give. Replace it with your own figure as soon as your platform and CRM can tell you, because that ratio is where most organisations differ most.</p>
+
+        <h3>What does the break-even click-through rate mean?</h3>
+        <p>It is the click-through rate at which the revenue the campaign raises exactly equals what it costs, holding your gift conversion and average gift. Break-even click rate = (cost ÷ average gift) ÷ gift conversion ÷ emails sent. On the default inputs — $1,480 of cost, $128 gifts, 8.5% of clickers giving, 96,000 emails — the campaign breaks even at about 0.14% click-through, roughly a quarter of the M+R median.</p>
+
+        <h3>Is 37% of online revenue really raised in December?</h3>
+        <p>M+R Benchmarks 2026 reports that nonprofits received 37% of all 2025 online revenue in December, and 4% of annual revenue on 31 December alone. That is a median across participating organisations, not a promise for yours. The calculator uses it one way only: if a December campaign raises a given amount, it shows the annual online revenue that would imply at a median programme — a sanity check on the campaign number, not a target.</p>
+
+        <h3>Does the calculator send my numbers anywhere?</h3>
+        <p>No. The arithmetic runs in your browser, there is no account and no server on the other end of it, and this page stores nothing — not in local storage and not in the address. Close the tab and the numbers are gone.</p>
+
+        <h3>Where do the benchmark figures come from?</h3>
+        <p>M+R Benchmarks 2026, published 22 April 2026 and reporting on 2025 activity, read on mrbenchmarks.com in December 2026: the fundraising email click-through and response rates, revenue per 1,000 emails, revenue per subscriber, email's share of online revenue, send volume, unsubscribe and bounce rates, average gifts and the December share. The methodology page lists each source and every figure taken from it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. A year-end email series is the cheapest fundraising I have ever run and the easiest to over-send. The two numbers I watched were the click rate and the cost of the series — not the opens, which stopped meaning anything the year Apple started loading images.</p>
+          <p class="meta">Reviewed 16 December 2026 · <a href="../about/">About the author</a> · <a href="../methodology/">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">Turn the donors into a lifetime, and the campaign into a document</h2>
+      <p>The campaign's real return is the donors it keeps. Price that in <a href="../donor-ltv-calculator/">Donor lifetime value &amp; campaign payback</a>, see what a monthly upgrade is worth in <a href="../monthly-giving-calculator/">Monthly giving switch</a>, or put the numbers into a one-page board paper with <a href="../board-brief-generator/">the board brief generator</a>.</p>
+      <p class="mt-m"><a href="../#tools">See the full tool list →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="../">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../donor-retention-calculator/">Donor retention &amp; LTV</a></li>
+          <li><a href="../monthly-giving-calculator/">Monthly giving switch</a></li>
+          <li><a href="../donor-ltv-calculator/">Donor LTV &amp; campaign payback</a></li>
+          <li><a href="../campaign-roi-calculator/">Email &amp; year-end campaign ROI</a></li>
+          <li><a href="../event-roi-calculator/">Event ROI &amp; cost per dollar</a></li>
+          <li><a href="../board-brief-generator/">Board brief &amp; donor letters</a></li>
+          <li><a href="../#tools">All twelve tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About &amp; author</a></li>
+          <li><a href="../methodology/">Methodology</a></li>
+          <li><a href="../how-to-present-donor-retention-to-your-board/">Board retention guide</a></li>
+          <li><a href="../donorbox-vs-givebutter-fees-2026/">Platform fee arithmetic</a></li>
+          <li><a href="../affiliate-disclosure/">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../privacy/">Privacy &amp; cookies</a></li>
+          <li><a href="../terms/">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
+      <p>No account needed. Nothing you type leaves your browser.</p>
+      <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+<script src="../assets/campaign-roi-calc.js" defer></script>
+<script src="../assets/campaign-roi.js" defer></script>
+</body>
+</html>

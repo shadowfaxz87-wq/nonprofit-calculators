@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N5453JBL');</script>
+<!-- End Google Tag Manager -->
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9606778919869983" crossorigin="anonymous"></script>
+<!-- End Google AdSense -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundraising Event ROI Calculator — net revenue, cost per dollar raised, break-even tickets — Nonprofit Calculators</title>
+<meta name="description" content="Work out what a gala, benefit or fundraising event really nets: gross revenue against cash costs and staff time, cost to raise a dollar, the tickets or ticket price that breaks even, and three years of repeating it. No invented benchmarks.">
+<link rel="canonical" href="https://nonprofitcalculators.com/event-roi-calculator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Fundraising Event ROI Calculator — what the event really nets">
+<meta property="og:description" content="Gross revenue, cash costs and staff time to net revenue, cost per dollar raised and break-even tickets — with every assumption printed on the page.">
+<meta property="og:url" content="https://nonprofitcalculators.com/event-roi-calculator">
+<meta property="og:image" content="https://nonprofitcalculators.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nonprofit Calculators — fundraising tools, sourced. Built by Peter’s LaB.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fundraising Event ROI Calculator — what the event really nets">
+<meta name="twitter:description" content="Net revenue after cash costs and staff time, cost per dollar raised, break-even tickets and a three-year view of repeating the event.">
+<meta name="twitter:image" content="https://nonprofitcalculators.com/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fundraising Event ROI & Cost Per Dollar Raised Calculator",
+  "url": "https://nonprofitcalculators.com/event-roi-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Calculates the net revenue of a fundraising event — gala, benefit, walk or bazaar — against cash costs and the value of staff time, the cost to raise a dollar, the tickets or ticket price that breaks even, and three years of repeating the event.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Peter Song", "jobTitle": "Nonprofit fundraising and marketing lead" }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/event-roi-calculator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good cost per dollar raised for a fundraising event?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page does not quote a sector figure, because no primary source we could open publishes one: neither the Fundraising Effectiveness Project nor M+R Benchmarks 2026 reports event costs, and the numbers repeated in blog posts cannot be traced to a method or a sample. What the calculator does instead is show the two ratios that matter for your own event. On the default inputs it spends $0.46 of every dollar raised on cash costs and $0.55 once 120 staff hours at $35 are counted, keeping $0.45. Compare the event with itself across years, and with the same staff hours spent on an appeal, rather than with an invented average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should staff time be counted as an event cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, at a fully loaded hourly rate — salary, employer taxes and benefits divided by productive hours. The hours an event consumes are the one budget that cannot be expanded, so an event that only balances on cash costs is paid for out of the team's other work. The calculator shows both numbers: net before staff time and net after it. The gap between them is the size of the decision the board is actually making when it renews the event."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as sponsorship revenue, and what about donated goods?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Count confirmed cash sponsorship in the year it is received. Keep in-kind gifts — a donated venue, donated auction items, donated printing — out of revenue by default, because adding fair value to both the revenue and the cost lines changes the net by nothing while making both numbers larger. If you do want them in, add the value to the revenue line and the same value to the direct cost line, and say in the board paper that the pair is in-kind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are the break-even ticket count and ticket price calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-even tickets = (cash costs + staff time − sponsorship − other revenue) ÷ average ticket price. Only the money that arrives with a guest attached has to cover the rest, so sponsorship is subtracted first. Break-even price = the same numerator ÷ the number of guests you expect. Both are shown in the table at 80%, 100% and 120% of your ticket price, alongside the break-even line on cash costs alone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why show three years of the same event?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One year tells you whether this edition paid. Three years tells you whether the event is worth the calendar slot, because the first edition carries set-up costs and the fourth carries fatigue. The three-year table repeats your revenue and cost lines on the growth rates you enter — flat by default, so nothing is assumed — and reports the cumulative net and the cumulative cost per dollar raised, which is the number to compare with an appeal that would use the same hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator store or send my numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The arithmetic runs in your browser, nothing you type is transmitted, and unlike the retention calculators this page stores nothing at all — not in local storage and not in the address. Close the tab and the numbers are gone, which is deliberate: event budgets carry staff costs and sponsorship names that should not sit in a browser on a shared laptop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the figures on this page come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every figure is calculated from what you type. There is no benchmark table on this page because there is no primary-sourced event benchmark to put in one, and the site's rule is that a figure we could not read at its source does not go on a page. The bands that describe the result are ours, set on the event's own cost per dollar raised, and the methodology page explains that rule in full."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N5453JBL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="../" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../board-brief-generator/">Documents</a>
+      <a href="../methodology/">Method</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">Home</a><span>/</span><a href="../#tools">Tools</a><span>/</span>10 — Event fundraising net</p>
+      <p class="eyebrow"><span class="num">Tool 10</span><span class="dot">—</span><span>Event fundraising net</span></p>
+      <h1>What the fundraising event actually nets, once staff time is counted</h1>
+      <p class="lede">Enter the guests, the ticket price, the sponsorship and the other income; then the cash costs and the staff hours the event took. You get net revenue two ways — before and after staff time — the cost to raise a dollar, the tickets or the ticket price that breaks even, and the same event repeated over three years.</p>
+      <p class="fineprint mt-m">Your figures only · No sector benchmark is used on this page, and none is invented · Reviewed 16 December 2026 · Nothing you type leaves your browser</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="calc__inputs" id="calcForm" novalidate autocomplete="off">
+
+        <fieldset class="group">
+          <legend>What comes in</legend>
+
+          <div class="field">
+            <label for="f-attendees">Guests / tickets sold</label>
+            <span class="hint" id="h-attendees">People in the room, including sponsors' tables. Use 0 to price a free event.</span>
+            <span class="entry">
+              <input id="f-attendees" name="attendees" type="number" min="0" step="1" inputmode="numeric" value="180" aria-describedby="h-attendees err-attendees">
+            </span>
+            <span class="field__error" id="err-attendees"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-ticketPrice">Average ticket price</label>
+            <span class="hint" id="h-ticketPrice">Total ticket revenue ÷ guests. Leave at 0 if entry is free and all the money comes from sponsorship or the auction.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-ticketPrice" name="ticketPrice" type="number" min="0" step="1" inputmode="decimal" value="150" aria-describedby="h-ticketPrice err-ticketPrice">
+            </span>
+            <span class="field__error" id="err-ticketPrice"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-sponsorship">Sponsorship revenue</label>
+            <span class="hint" id="h-sponsorship">Confirmed cash sponsorship. In-kind sponsorship stays out of both sides — see the notes below.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-sponsorship" name="sponsorship" type="number" min="0" step="1" inputmode="decimal" value="12000" aria-describedby="h-sponsorship err-sponsorship">
+            </span>
+            <span class="field__error" id="err-sponsorship"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-otherRevenue">Auction, raffle, bar and merchandise</label>
+            <span class="hint" id="h-otherRevenue">Everything that is neither a ticket nor a sponsorship. Net of the cost of the items sold.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-otherRevenue" name="otherRevenue" type="number" min="0" step="1" inputmode="decimal" value="6000" aria-describedby="h-otherRevenue err-otherRevenue">
+            </span>
+            <span class="field__error" id="err-otherRevenue"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>What goes out, in cash</legend>
+
+          <div class="field">
+            <label for="f-venue">Venue</label>
+            <span class="hint" id="h-venue">Room hire, furniture, security, parking. Put a donated room in at 0 and note it in the board paper.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-venue" name="venue" type="number" min="0" step="1" inputmode="decimal" value="4500" aria-describedby="h-venue err-venue">
+            </span>
+            <span class="field__error" id="err-venue"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-catering">Catering and beverage</label>
+            <span class="hint" id="h-catering">The whole invoice, including the guarantee you pay for. A minimum number of covers is the cost most events forget.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-catering" name="catering" type="number" min="0" step="1" inputmode="decimal" value="9000" aria-describedby="h-catering err-catering">
+            </span>
+            <span class="field__error" id="err-catering"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-production">AV, entertainment and production</label>
+            <span class="hint" id="h-production">Stage, sound, lighting, band, speaker fees, videographer.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-production" name="production" type="number" min="0" step="1" inputmode="decimal" value="3500" aria-describedby="h-production err-production">
+            </span>
+            <span class="field__error" id="err-production"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-materials">Auction items, printing and materials</label>
+            <span class="hint" id="h-materials">What you paid for items, plus invitations, signage, table cards and the ticket platform's fee.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-materials" name="materials" type="number" min="0" step="1" inputmode="decimal" value="2000" aria-describedby="h-materials err-materials">
+            </span>
+            <span class="field__error" id="err-materials"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-otherDirect">Other direct costs</label>
+            <span class="hint" id="h-otherDirect">Insurance, transport, gifts, photographer, anything else on an invoice.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-otherDirect" name="otherDirect" type="number" min="0" step="1" inputmode="decimal" value="1500" aria-describedby="h-otherDirect err-otherDirect">
+            </span>
+            <span class="field__error" id="err-otherDirect"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>What the event took in staff time</legend>
+
+          <div class="field">
+            <label for="f-staffHours">Staff hours on the event</label>
+            <span class="hint" id="h-staffHours">Everyone's hours added up, from the first planning meeting to the last thank-you. An estimate is better than a zero.</span>
+            <span class="entry">
+              <input id="f-staffHours" name="staffHours" type="number" min="0" step="1" inputmode="numeric" value="120" aria-describedby="h-staffHours err-staffHours">
+            </span>
+            <span class="field__error" id="err-staffHours"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-staffRate">Fully loaded cost of a staff hour</label>
+            <span class="hint" id="h-staffRate">Salary plus employer taxes and benefits, divided by productive hours in a year. A $60,000 salary is usually $34–$40 an hour loaded.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-staffRate" name="staffRate" type="number" min="0" step="1" inputmode="decimal" value="35" aria-describedby="h-staffRate err-staffRate">
+            </span>
+            <span class="field__error" id="err-staffRate"></span>
+          </div>
+        </fieldset>
+
+        <div class="optional-wrap">
+          <details class="optional">
+            <summary>Optional: repeat the event for three years</summary>
+
+            <fieldset class="group">
+              <legend>How the numbers move year to year</legend>
+
+              <div class="field">
+                <label for="f-revenueGrowth">Revenue change per year</label>
+                <span class="hint" id="h-revenueGrowth">Your assumption, not a forecast. 0 repeats this year's revenue exactly.</span>
+                <span class="entry entry--suffix">
+                  <input id="f-revenueGrowth" name="revenueGrowth" type="number" min="-100" max="300" step="0.1" inputmode="decimal" value="0" aria-describedby="h-revenueGrowth err-revenueGrowth">
+                  <span class="affix affix--post">%</span>
+                </span>
+                <span class="field__error" id="err-revenueGrowth"></span>
+              </div>
+
+              <div class="field">
+                <label for="f-costGrowth">Cost change per year</label>
+                <span class="hint" id="h-costGrowth">Venue and catering contracts usually move. Enter what you expect, or 0 for today's prices.</span>
+                <span class="entry entry--suffix">
+                  <input id="f-costGrowth" name="costGrowth" type="number" min="-100" max="300" step="0.1" inputmode="decimal" value="0" aria-describedby="h-costGrowth err-costGrowth">
+                  <span class="affix affix--post">%</span>
+                </span>
+                <span class="field__error" id="err-costGrowth"></span>
+              </div>
+            </fieldset>
+          </details>
+        </div>
+
+        <div class="presets">
+          <span class="presets__label">Load a starting point</span>
+          <button type="button" class="btn-chip" data-preset="loaded">Fully loaded (staff time included)</button>
+          <button type="button" class="btn-chip" data-preset="cash">Cash costs only</button>
+          <button type="button" class="btn-chip" id="clearAll">Clear</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="calc__results" id="results">
+
+        <div class="result-top">
+          <p class="result-top__label">Net revenue, staff time counted</p>
+          <div class="result-top__row">
+            <span class="big big--money" id="out-net">+$20,300</span>
+            <span class="delta delta--good" id="out-delta"><b>$0.55</b>cost per dollar raised</span>
+          </div>
+        </div>
+
+        <dl class="minor">
+          <div>
+            <dt>Net before staff time</dt>
+            <dd><span id="out-netCash">+$24,500</span><small id="out-netCashLabel">before $4,200 of staff time</small></dd>
+          </div>
+          <div>
+            <dt>Gross revenue</dt>
+            <dd><span id="out-gross">$45,000</span><small>tickets, sponsorship, other</small></dd>
+          </div>
+          <div>
+            <dt>Break-even tickets</dt>
+            <dd><span id="out-beTickets">45</span><small id="out-beTicketsLabel">at $150.00 a ticket · you have 180</small></dd>
+          </div>
+        </dl>
+
+        <div class="verdict">
+          <span class="verdict__tier is-high" id="verdictTier">Raises more than it costs</span>
+          <h3 id="verdictHeadline">It clears its costs, though $4,200 of that margin is staff time nobody invoiced.</h3>
+          <p id="verdictBody">Gross revenue of $45,000 minus $24,700 leaves $20,300, or $0.55 per dollar raised. Counted on cash costs alone it would look like $24,500. The gap between the two numbers is the staff time the event consumed — hours that could otherwise have gone to donors who give without a ballroom.</p>
+          <ol id="verdictActions"></ol>
+          <p class="verdict__note">The four bands are ours, set on the event's own cost per dollar raised — nothing here is a sector ratio. <a href="../methodology/#derived">How they are set</a></p>
+        </div>
+
+        <p class="note mt-m" id="ratioNote" hidden></p>
+
+        <div class="scenario" id="scenarioBlock">
+          <h3>Repeat it for three years</h3>
+          <p class="scenario__sub">The same event on your growth lines — <span id="chartGrowthSubInline">flat revenue and flat costs</span>. Bars are net revenue each year after staff time; the line is the cumulative net.</p>
+          <figure class="chart" id="eventFigure">
+            <div class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--bar"><i></i>Net per year <em></em></span>
+              <span class="chart__key chart__key--up"><i></i>Cumulative net <em></em></span>
+            </div>
+            <div class="chart__plot" id="eventPlot">
+              <svg id="eventChart" role="img" aria-label="Net revenue per year and cumulative net over three years of repeating the event"></svg>
+              <div class="chart__tip" id="eventTip" hidden></div>
+            </div>
+            <figcaption class="chart__cap">Net after cash costs and staff time. The line stays below zero if the event loses money every year.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Year</th>
+                  <th scope="col" class="r">Revenue</th>
+                  <th scope="col" class="r">Total cost</th>
+                  <th scope="col" class="r">Net after staff</th>
+                  <th scope="col" class="r">Cumulative net</th>
+                </tr>
+              </thead>
+              <tbody id="eventBody"></tbody>
+            </table>
+          </div>
+          <div class="scenario__sum" id="scenarioSum"></div>
+        </div>
+
+        <div class="scenario" id="breakEvenBlock">
+          <h3>What has to be true to break even</h3>
+          <p class="scenario__sub">The tickets you need at three ticket prices — with cash costs only, and with staff time counted. Sponsorship and other revenue are already netted off.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Ticket price</th>
+                  <th scope="col" class="r">Tickets · cash costs</th>
+                  <th scope="col" class="r">Tickets · with staff</th>
+                  <th scope="col" class="r">Against your guests</th>
+                </tr>
+              </thead>
+              <tbody id="breakEvenBody"></tbody>
+            </table>
+          </div>
+          <p class="fineprint mt-m" id="bePriceNote"></p>
+        </div>
+
+        <div class="summary" id="summaryBlock">
+          <div class="summary__head">
+            <h4>Result summary — paste into a board paper</h4>
+            <div>
+              <span class="copied" id="copyFlag">Copied</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySummary">Copy</button>
+            </div>
+          </div>
+          <pre id="summaryText"></pre>
+          <p class="summary__next"><a id="toBoardBrief" href="../board-brief-generator/">Write the one-page board brief →</a><span id="handoffNote">Opens the document generator. Nothing from this page is carried over.</span></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <a class="livebar" id="liveBar" href="#results" hidden>
+    <span class="livebar__k">Net</span>
+    <b class="livebar__v" id="liveVal">—</b>
+    <span class="livebar__d" id="liveDelta"></span>
+    <span class="livebar__go">See result ↓</span>
+  </a>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The arithmetic</span></p>
+        <h2>What each line is, and where it lands.</h2>
+      </div>
+
+      <dl class="defs">
+        <div>
+          <dt>Gross revenue</dt>
+          <dd>
+            Ticket revenue (guests × average price) plus confirmed cash sponsorship plus auction, raffle, bar and merchandise income. It is the top line the board sees in the event report, and on its own it says nothing about whether the event was worth running.
+            <div class="formula"><b>gross</b> = guests × ticket price + sponsorship + other income</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Net before staff time</dt>
+          <dd>
+            Gross revenue minus the cash costs on the invoices. This is the number most event reports stop at, and the reason an event can be described as profitable while the team that ran it has stopped doing anything else.
+            <div class="formula"><b>net, cash only</b> = gross − venue − catering − production − materials − other direct</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Staff time, converted</dt>
+          <dd>
+            Hours × the fully loaded hourly cost of a staff hour. Loaded means salary plus employer taxes and benefits, divided by productive hours — not the salary divided by 2,080, which understates it by roughly a fifth. Volunteering time is not in here: volunteers are a different budget question, and mixing the two hides both.
+            <div class="formula"><b>staff time</b> = hours × (salary + employer costs) ÷ productive hours</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Net after staff time</dt>
+          <dd>
+            Gross revenue minus cash costs minus staff time. This is the number to take to a board that is deciding whether to renew the event, because it is the only one that prices the resource the organisation cannot buy more of.
+            <div class="formula"><b>net</b> = gross − cash costs − staff time</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Cost per dollar raised</dt>
+          <dd>
+            Total cost divided by gross revenue, shown twice — on cash alone and with staff time. The supplements to show it twice might be a single sentence: at $0.55 per dollar raised, the event keeps 45 cents. The ratio is not a grade; a stewardship event that raises little on purpose will have a terrible ratio by design.
+            <div class="formula"><b>cost per $1</b> = (cash costs + staff time) ÷ gross revenue</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Break-even tickets and price</dt>
+          <dd>
+            The money that arrives with a guest attached has to cover whatever sponsorship and other income do not. Break-even tickets divide that remainder by the ticket price; break-even price divides it by the guests you expect. Below the break-even count, each extra guest still adds catering cost, which is why a sold-out room can lose money.
+            <div class="formula"><b>break-even tickets</b> = (total cost − sponsorship − other income) ÷ ticket price</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= WHAT IS NOT USED ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>No benchmark table</span></p>
+        <h2>There is no sector figure on this page, on purpose.</h2>
+        <p class="lede">Every other tool here puts its benchmarks in a table with the publisher, edition and population named. This one has no table, and that is the honest version: we could not read an event cost ratio at a primary source.</p>
+      </div>
+
+      <div class="prose">
+        <p>The Fundraising Effectiveness Project measures donor retention, not event economics. M+R Benchmarks 2026 measures digital programmes — email, website, online revenue — and its cost figures are about digital acquisition, not ballrooms. The "average charity spends 25 cents to raise a dollar" line that circulates in blog posts cannot be traced to a published method, a sample or a data year, and repeating it here would make this page look more authoritative while making it less true.</p>
+        <p>What that costs you is a comparison. What it buys you is a number you can defend: your revenue, your invoices, your hours, and the arithmetic printed above each one. When a trustee asks whether $0.55 to raise a dollar is good, the answer that survives scrutiny is "it is what this event costs us, and here is what the same hours raised last year in the year-end appeal."</p>
+        <p>Two related pages carry the sourcing that does exist: <a href="../donor-ltv-calculator/">donor lifetime value &amp; campaign payback</a> for what a donor acquired at an event is worth afterwards, and the <a href="../methodology/">methodology</a> for the rule this page is following.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>Limits</span></p>
+        <h2>What this calculator cannot see.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>In-kind gifts are out.</strong> A donated room, donated wine and donated auction items all have value, and none of it is in the default arithmetic. Adding fair value to revenue and to cash costs at the same time changes the net by nothing, so if you want them in, put them in as a matched pair and label them.</li>
+          <li><strong>The hours are an estimate.</strong> Nobody clocks event work. A 120-hour figure that is out by 30 hours moves the loaded cost by $1,050 — enough to change the band on a marginal event. Write the hours down as you go next year and the estimate gets better.</li>
+          <li><strong>The auction is treated as cash.</strong> Auction income is entered net of what the items cost, but it ignores the gift-in-kind deduction donors may claim, and the fair-market-value split that some jurisdictions require on the receipt.</li>
+          <li><strong>It says nothing about what the event raised next year.</strong> Guests who attend an event are donors before and after it. The acquisition, cultivation and retention value of the room is real — and the <a href="../donor-ltv-calculator/">LTV calculator</a> is the place to price it, not this page.</li>
+          <li><strong>A stewardship event will look bad here.</strong> If the purpose is to thank major donors or launch a campaign, cost per dollar raised is the wrong scoreboard. Decide the purpose before you read the verdict.</li>
+          <li><strong>The three-year view is arithmetic, not a forecast.</strong> Flat by default. Your growth rates are your assumptions, and the table prints them so nobody mistakes them for a projection.</li>
+        </ul>
+        <p>None of that makes the number useless. It makes it a decision aid: the break-even ticket count tells you what the room has to do, the loaded net tells you what the hours cost, and the three-year line tells you whether the event deserves the calendar slot it occupies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Seven questions about these numbers.</h2>
+      </div>
+      <div class="prose">
+        <h3>What is a good cost per dollar raised for a fundraising event?</h3>
+        <p>This page does not quote a sector figure, because no primary source we could open publishes one: neither the Fundraising Effectiveness Project nor M+R Benchmarks 2026 reports event costs, and the numbers repeated in blog posts cannot be traced to a method or a sample. What the calculator does instead is show the two ratios that matter for your own event. On the default inputs it spends $0.46 of every dollar raised on cash costs and $0.55 once 120 staff hours at $35 are counted, keeping $0.45. Compare the event with itself across years, and with the same staff hours spent on an appeal, rather than with an invented average.</p>
+
+        <h3>Should staff time be counted as an event cost?</h3>
+        <p>Yes, at a fully loaded hourly rate — salary, employer taxes and benefits divided by productive hours. The hours an event consumes are the one budget that cannot be expanded, so an event that only balances on cash costs is paid for out of the team's other work. The calculator shows both numbers: net before staff time and net after it. The gap between them is the size of the decision the board is actually making when it renews the event.</p>
+
+        <h3>What counts as sponsorship revenue, and what about donated goods?</h3>
+        <p>Count confirmed cash sponsorship in the year it is received. Keep in-kind gifts — a donated venue, donated auction items, donated printing — out of revenue by default, because adding fair value to both the revenue and the cost lines changes the net by nothing while making both numbers larger. If you do want them in, add the value to the revenue line and the same value to the direct cost line, and say in the board paper that the pair is in-kind.</p>
+
+        <h3>How are the break-even ticket count and ticket price calculated?</h3>
+        <p>Break-even tickets = (cash costs + staff time − sponsorship − other revenue) ÷ average ticket price. Only the money that arrives with a guest attached has to cover the rest, so sponsorship is subtracted first. Break-even price = the same numerator ÷ the number of guests you expect. Both are shown in the table at 80%, 100% and 120% of your ticket price, alongside the break-even line on cash costs alone.</p>
+
+        <h3>Why show three years of the same event?</h3>
+        <p>One year tells you whether this edition paid. Three years tells you whether the event is worth the calendar slot, because the first edition carries set-up costs and the fourth carries fatigue. The three-year table repeats your revenue and cost lines on the growth rates you enter — flat by default, so nothing is assumed — and reports the cumulative net and the cumulative cost per dollar raised, which is the number to compare with an appeal that would use the same hours.</p>
+
+        <h3>Does the calculator store or send my numbers?</h3>
+        <p>No. The arithmetic runs in your browser, nothing you type is transmitted, and unlike the retention calculators this page stores nothing at all — not in local storage and not in the address. Close the tab and the numbers are gone, which is deliberate: event budgets carry staff costs and sponsorship names that should not sit in a browser on a shared laptop.</p>
+
+        <h3>Where do the figures on this page come from?</h3>
+        <p>Every figure is calculated from what you type. There is no benchmark table on this page because there is no primary-sourced event benchmark to put in one, and the site's rule is that a figure we could not read at its source does not go on a page. The bands that describe the result are ours, set on the event's own cost per dollar raised, and the methodology page explains that rule in full.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. I have run the gala that filled the room and lost money, and the small dinner that raised more with a third of the work. The difference never showed up in the cash report the week after — it showed up in the hours nobody counted.</p>
+          <p class="meta">Reviewed 16 December 2026 · <a href="../about/">About the author</a> · <a href="../methodology/">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">Follow the guests, not just the night</h2>
+      <p>An event acquires donors as well as revenue. See what one of those donors is worth over their giving life, and what the event's cost per acquisition has to earn back, in <a href="../donor-ltv-calculator/">Donor lifetime value &amp; campaign payback</a> — or put the year-end email campaign that follows the event through <a href="../campaign-roi-calculator/">Email &amp; year-end campaign ROI</a>.</p>
+      <p class="mt-m"><a href="../#tools">See the full tool list →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="../">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../donor-retention-calculator/">Donor retention &amp; LTV</a></li>
+          <li><a href="../monthly-giving-calculator/">Monthly giving switch</a></li>
+          <li><a href="../donor-ltv-calculator/">Donor LTV &amp; campaign payback</a></li>
+          <li><a href="../campaign-roi-calculator/">Email &amp; year-end campaign ROI</a></li>
+          <li><a href="../event-roi-calculator/">Event ROI &amp; cost per dollar</a></li>
+          <li><a href="../board-brief-generator/">Board brief &amp; donor letters</a></li>
+          <li><a href="../#tools">All twelve tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About &amp; author</a></li>
+          <li><a href="../methodology/">Methodology</a></li>
+          <li><a href="../how-to-present-donor-retention-to-your-board/">Board retention guide</a></li>
+          <li><a href="../donorbox-vs-givebutter-fees-2026/">Platform fee arithmetic</a></li>
+          <li><a href="../affiliate-disclosure/">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../privacy/">Privacy &amp; cookies</a></li>
+          <li><a href="../terms/">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
+      <p>No account needed. Nothing you type leaves your browser.</p>
+      <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+<script src="../assets/event-roi-calc.js" defer></script>
+<script src="../assets/event-roi.js" defer></script>
+</body>
+</html>

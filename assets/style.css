@@ -2012,3 +2012,9 @@ table.data td.minus { color: var(--brick); font-weight: 600; }
 .survival-figure { margin-top: 20px; }
 .big--money { font-size: clamp(3rem, 6.6vw, 5.2rem); letter-spacing: -0.035em; }
 @media (max-width: 560px) { .big--money { font-size: 3.35rem; } }
+
+/* --- v2.4 long-tail pair: event ROI bars -------------------------------- */
+.c-bar { fill: var(--green); opacity: 0.26; stroke: var(--green); stroke-opacity: 0.30; stroke-width: 1; }
+.c-bar--neg { fill: var(--brick); opacity: 0.18; }
+
+.chart__key--bar i { height: 9px; width: 14px; background: var(--green); opacity: 0.45; }
