@@ -31,6 +31,69 @@
   "author": { "@type": "Person", "name": "Peter Song", "jobTitle": "Nonprofit fundraising and marketing lead" }
 }
 </script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/donor-retention-calculator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good donor retention rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For US nonprofits as a whole, 43.3% in 2025 — the FEP panel of 15,102 organisations, up from 43.1% the year before. It is not one number: in the same panel, repeat donors came back at 59.3%, donors who were new to an organisation at 18.9%, donors giving $1–$100 at 31.3%, and donors giving $5,000–$50,000 at 66.9%. Compare your rate with a group that looks like your own file rather than with the sector average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is donor retention rate calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Donors who gave in both years ÷ donors who gave last year × 100. Count people, not gifts — a donor who gave four times counts once. First-time donors of the current year belong on neither side of that sum, because there was no previous gift to retain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good donor lifetime value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no published sector benchmark, and this site does not invent one: the FEP, M+R and Giving USA all report retention and giving, none of them reports lifetime value in dollars. What you get here is (average gift × gifts per year) × expected donor lifetime, gross of acquisition cost, inflation and discounting. Read it as the ceiling on what a donor is worth, not as profit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is expected donor lifetime calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1 ÷ (1 − retention as a decimal), which is the same as 100 ÷ attrition in percentage points. At the sector's 43.3% that comes to 1.8 years. The figure assumes this year's rate holds indefinitely. At the sector's 43.3%, five points of retention is worth about two extra months of expected donor life."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator send my numbers anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The arithmetic runs in your browser, there is no account and no server on the other end of it, and nothing you type is stored or transmitted. The privacy page says the same thing in full."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the benchmark figures come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every figure was read on the publisher's own page in December 2026: the Fundraising Effectiveness Project's Q4 2025 report and M+R Benchmarks 2026, both covering data year 2025. The methodology page lists each source with its URL, the figures taken from it, the population they cover, and the correction log."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -391,6 +454,35 @@
           <li><strong>It counts people the way your spreadsheet counts people.</strong> Duplicates, household records and gifts credited to a spouse will all move the retention rate — usually downwards — before any fundraising has happened.</li>
         </ul>
         <p>None of that makes the number useless. It makes it a starting point: the value of the calculator is the conversation it starts about which donors left, in which month, after which message.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">E</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Six questions about these numbers.</h2>
+      </div>
+      <div class="prose">
+        <h3>What is a good donor retention rate?</h3>
+        <p>For US nonprofits as a whole, 43.3% in 2025 — the FEP panel of 15,102 organisations, up from 43.1% the year before. It is not one number: in the same panel, repeat donors came back at 59.3%, donors who were new to an organisation at 18.9%, donors giving $1–$100 at 31.3%, and donors giving $5,000–$50,000 at 66.9%. Compare your rate with a group that looks like your own file rather than with the sector average.</p>
+
+        <h3>How is donor retention rate calculated?</h3>
+        <p>Donors who gave in both years ÷ donors who gave last year × 100. Count people, not gifts — a donor who gave four times counts once. First-time donors of the current year belong on neither side of that sum, because there was no previous gift to retain.</p>
+
+        <h3>What is a good donor lifetime value?</h3>
+        <p>There is no published sector benchmark, and this site does not invent one: the FEP, M+R and Giving USA all report retention and giving, none of them reports lifetime value in dollars. What you get here is (average gift × gifts per year) × expected donor lifetime, gross of acquisition cost, inflation and discounting. Read it as the ceiling on what a donor is worth, not as profit.</p>
+
+        <h3>How is expected donor lifetime calculated?</h3>
+        <p>1 ÷ (1 − retention as a decimal), which is the same as 100 ÷ attrition in percentage points. At the sector's 43.3% that comes to 1.8 years. The figure assumes this year's rate holds indefinitely. At the sector's 43.3%, five points of retention is worth about two extra months of expected donor life.</p>
+
+        <h3>Does the calculator send my numbers anywhere?</h3>
+        <p>No. The arithmetic runs in your browser, there is no account and no server on the other end of it, and nothing you type is stored or transmitted. The privacy page says the same thing in full.</p>
+
+        <h3>Where do the benchmark figures come from?</h3>
+        <p>Every figure was read on the publisher's own page in December 2026: the Fundraising Effectiveness Project's Q4 2025 report and M+R Benchmarks 2026, both covering data year 2025. The methodology page lists each source with its URL, the figures taken from it, the population they cover, and the correction log.</p>
       </div>
     </div>
   </section>
