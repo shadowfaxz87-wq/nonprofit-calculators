@@ -33,6 +33,38 @@
   function pct1(n) { return n.toFixed(1) + "%"; }
   function signed(n) { return (n >= 0 ? "+" : "\u2212") + Math.abs(n).toFixed(1); }
 
+  /* The board-brief generator reads this on the next page, so the numbers a
+     visitor just calculated do not have to be typed twice. Local to their own
+     browser; nothing is transmitted. */
+  var CALC_KEY = "nc.calc.donor-retention.v1";
+
+  function remember(result) {
+    try {
+      window.localStorage.setItem(CALC_KEY, JSON.stringify({
+        donors: result.inputs.lastYear,
+        retained: result.inputs.retained,
+        newDonors: result.inputs.newDonors,
+        avgGift: result.inputs.avgGift,
+        gifts: result.inputs.giftsPerYear,
+        retention: result.retention,
+        ltv: result.ltv,
+        at: new Date().toISOString().slice(0, 10)
+      }));
+    } catch (e) { /* private mode: the brief simply falls back to typing */ }
+  }
+
+  /* The link is deliberately plain. The numbers travel in this browser's local
+     storage, not in the address: a query string would put a donor count into
+     the host's access log, which is exactly what this site promises not to do. */
+  function placeBriefLink() {
+    var link = $("toBoardBrief");
+    if (!link) return;
+    if (link.getAttribute("data-href-original") === null) {
+      link.setAttribute("data-href-original", link.getAttribute("href") || "board-brief-generator.html");
+    }
+    link.href = link.getAttribute("data-href-original");
+  }
+
   function getValues() {
     var out = {};
     FIELDS.forEach(function (key) {
@@ -179,6 +211,9 @@
     setText("out-churn", result.churn.toFixed(1) + "%");
     setText("out-lifetime", result.lifetime ? result.lifetime.toFixed(1) : "\u221e");
     setText("out-ltv", money0.format(result.ltv || 0));
+
+    remember(result);
+    placeBriefLink();
 
     placeRuler(result.retention);
 

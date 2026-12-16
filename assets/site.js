@@ -17,7 +17,21 @@
     },
     site: "Nonprofit Calculators",
     contact: "hello@nonprofitcalculators.com",
-    updated: "16 December 2026"
+    updated: "16 December 2026",
+
+    /* Newsletter — the hook for the export unlock.
+         status "not_connected": the address a visitor enters is stored in their
+           own browser only; the page says so in as many words.
+         status "connected": set endpoint (and emailField if the provider wants
+           something other than "email") and the form posts to it instead.
+       See work/side-project/NEWSLETTER-HOOK.md before changing this. */
+    newsletter: {
+      status: "not_connected",
+      provider: "",
+      endpoint: "",
+      emailField: "email",
+      listId: ""
+    }
   };
 
   window.NC = NC;

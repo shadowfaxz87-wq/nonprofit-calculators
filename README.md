@@ -1,21 +1,26 @@
 # Nonprofit Calculators
 
-Free, primary-sourced calculators for nonprofit fundraising teams.
-Donor retention, churn and donor lifetime value, each measured against the
-FEP and M+R benchmarks and quoting every figure from the report it came from.
+Free, primary-sourced calculators and document drafts for nonprofit
+fundraising teams. Donor retention, churn and donor lifetime value, each
+measured against the FEP and M+R benchmarks and quoting every figure from the
+report it came from; plus a board brief and donor-letter generator built from
+the same numbers.
 
 Everything runs in the browser: no account, no server, nothing typed into a
-calculator leaves the page.
+calculator or a draft leaves the page. Document drafts are free to write and
+preview; copying, downloading or printing is free three times a day.
 
 ## Structure
 
 ```
 index.html                       home + tool roadmap
-donor-retention-calculator.html  Tool 01
+donor-retention-calculator.html  Tool 01 (calculator)
+board-brief-generator.html       Document tool 01 (board brief + donor letters)
 methodology.html                 review rules, sources, correction log
 about.html  privacy.html  terms.html  affiliate-disclosure.html
 404.html  robots.txt  sitemap.xml  .nojekyll  CNAME
 assets/style.css  assets/site.js  assets/retention-calc.js  assets/calculator.js
+assets/generator-doc.js  assets/generator.js  assets/exports-gate.js
 <slug>/index.html                same page, served for the extensionless /<slug> URL
 ```
 

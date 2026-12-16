@@ -31,15 +31,26 @@
     "name": "Peter Song",
     "jobTitle": "Nonprofit fundraising and marketing lead"
   },
-  "hasPart": {
-    "@type": "WebApplication",
-    "name": "Donor Retention, Churn & Donor Lifetime Value Calculator",
-    "url": "https://nonprofitcalculators.com/donor-retention-calculator",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Any browser",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
+  "hasPart": [
+    {
+      "@type": "WebApplication",
+      "name": "Donor Retention, Churn & Donor Lifetime Value Calculator",
+      "url": "https://nonprofitcalculators.com/donor-retention-calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Board Fundraising Brief & Donor Letter Generator",
+      "url": "https://nonprofitcalculators.com/board-brief-generator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  ]
 }
 </script>
 </head>
@@ -59,6 +70,7 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="index.html#tools">Tools</a>
+      <a href="board-brief-generator.html">Documents</a>
       <a href="methodology.html">Method</a>
       <a href="about.html">About</a>
     </nav>
@@ -72,8 +84,8 @@
       <div>
         <p class="eyebrow"><span>Independent tools for small fundraising teams</span></p>
         <h1>Fundraising arithmetic, done in the open.</h1>
-        <p class="lede">Free calculators for the numbers a fundraising team checks every month — retention, churn, lifetime value. Every benchmark is quoted from the report it came from, with the edition and the data year attached, so you can check the arithmetic yourself.</p>
-        <p class="fineprint mt-m">No account. No email gate. Nothing you type leaves your browser.</p>
+        <p class="lede">Free calculators for the numbers a fundraising team checks every month — retention, churn, lifetime value — and the document drafts that carry them into a board meeting or a donor's inbox. Every benchmark is quoted from the report it came from, with the edition and the data year attached, so you can check the arithmetic yourself.</p>
+        <p class="fineprint mt-m">No account. Three free exports a day, no sign-up. Nothing you type leaves your browser.</p>
       </div>
 
       <aside class="panel" aria-label="Sector benchmark">
@@ -265,10 +277,72 @@
     </div>
   </section>
 
+  <section class="section" id="documents">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">03</span><span class="dot">—</span><span>The documents</span></p>
+        <h2>The number is the argument. The document is what gets a decision.</h2>
+        <p class="lede">A calculator tells you where you are; it does not walk into a board meeting or a donor's inbox on its own. This half of the site is the writing that has to happen every month anyway — with the arithmetic already checked and the tone already right.</p>
+      </div>
+
+      <ol class="tools">
+        <li>
+          <a class="tool tool--live" href="board-brief-generator.html">
+            <span class="tool__no">01</span>
+            <span>
+              <span class="tool__title">Board brief &amp; donor letters</span>
+              <span class="tool__desc">Your retention figures as a one-page board paper — the headline, what churn costs, five points of retention priced in dollars, and the decision you are asking for. Plus three donor emails: a first-gift thank-you, a year-of-silence win-back, and a monthly upgrade.</span>
+              <span class="tool__meta">Donor counts · average gift · one impact line</span>
+            </span>
+            <span class="status status--live">Free</span>
+          </a>
+        </li>
+
+        <li>
+          <div class="tool tool--planned">
+            <span class="tool__no">02</span>
+            <span>
+              <span class="tool__title">Donation receipt &amp; acknowledgement</span>
+              <span class="tool__desc">The acknowledgement that satisfies a donor's tax file and still sounds like the organisation they gave to — including the wording for goods, services and pledges.</span>
+              <span class="tool__meta">Gift date · amount · designation</span>
+            </span>
+            <span class="status status--build">In build</span>
+          </div>
+        </li>
+
+        <li>
+          <div class="tool tool--planned">
+            <span class="tool__no">03</span>
+            <span>
+              <span class="tool__title">Grant budget narrative</span>
+              <span class="tool__desc">Personnel, indirect cost and cost share written the way private foundations and federal funders ask for them, from the numbers already in your budget.</span>
+              <span class="tool__meta">Programme budget · indirect rate · cost share</span>
+            </span>
+            <span class="status">Planned</span>
+          </div>
+        </li>
+
+        <li>
+          <div class="tool tool--planned">
+            <span class="tool__no">04</span>
+            <span>
+              <span class="tool__title">Impact report outline</span>
+              <span class="tool__desc">A page structure built around the three numbers a supporter can repeat, rather than the twelve activities a programme team can list.</span>
+              <span class="tool__meta">Outcomes · reach · cost per outcome</span>
+            </span>
+            <span class="status">Planned</span>
+          </div>
+        </li>
+      </ol>
+
+      <p class="fineprint mt-m">Writing and previewing is free. Copying, downloading or printing a finished draft is free three times a day; a free newsletter subscription lifts the limit when the list opens. Drafts, not legal or tax advice.</p>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">03</span><span class="dot">—</span><span>How this site is built</span></p>
+        <p class="eyebrow"><span class="num">04</span><span class="dot">—</span><span>How this site is built</span></p>
         <h2>Three rules, kept on every page.</h2>
       </div>
       <div class="trio">
@@ -285,7 +359,7 @@
         <div>
           <span class="k">Privacy</span>
           <h3>Your numbers stay in the browser</h3>
-          <p>The calculators run as a script in your browser. Nothing you type is sent to a server, stored in a database or used to build a profile. There is nothing to sign up for because there is nothing to keep.</p>
+          <p>The calculators and the document drafts run as a script in your browser. Nothing you type is sent to a server, stored in a database or used to build a profile. The only things saved on your device are the last calculation and today's export count, and both stay there.</p>
         </div>
       </div>
     </div>
@@ -318,12 +392,13 @@
           </svg>
           <span class="wordmark__text">Nonprofit Calculators</span>
         </a>
-        <p>Free, sourced calculators for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
       </div>
       <div>
         <h4>Tools</h4>
         <ul>
           <li><a href="donor-retention-calculator.html">Donor retention &amp; LTV</a></li>
+          <li><a href="board-brief-generator.html">Board brief &amp; donor letters</a></li>
           <li><a href="index.html#tools">All twelve tools</a></li>
         </ul>
       </div>

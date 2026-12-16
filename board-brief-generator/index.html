@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Brief &amp; Donor Letter Generator — Nonprofit Calculators</title>
+<meta name="description" content="Turn your retention numbers into a one-page board brief, or a donor email that reads like a person wrote it. Free, three exports a day, and nothing you type leaves your browser.">
+<link rel="canonical" href="https://nonprofitcalculators.com/board-brief-generator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Board Brief &amp; Donor Letter Generator">
+<meta property="og:description" content="Your donor numbers as a one-page board paper, and three donor emails that sound like a practitioner wrote them — because the figures are yours.">
+<meta property="og:url" content="https://nonprofitcalculators.com/board-brief-generator">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Board Fundraising Brief & Donor Letter Generator",
+  "url": "https://nonprofitcalculators.com/board-brief-generator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Builds a one-page board fundraising brief from a nonprofit's donor counts, and drafts three donor emails — first-gift thank-you, lapsed-donor win-back and monthly-giving offer — from the same figures.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "featureList": [
+    "One-page board brief from donor retention numbers",
+    "First-gift thank-you letter",
+    "Lapsed donor win-back email",
+    "Monthly giving upgrade email",
+    "Copy, download or print the draft"
+  ],
+  "author": { "@type": "Person", "name": "Peter Song", "jobTitle": "Nonprofit fundraising and marketing lead" },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/board-brief-generator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the board brief and donor letter generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Writing and previewing a brief or a letter is free and unlimited. Copying, downloading or printing is free three times a day, counted in your own browser and reset at midnight; a free newsletter subscription lifts that limit when the list opens. There is no account, no card and no trial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the numbers in the board brief come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From your own donor counts, typed on the page or carried over from the donor retention calculator, plus one published benchmark: the Fundraising Effectiveness Project's Q4 2025 report, data year 2025, 15,102 US nonprofits and 7.8 million donors. The brief names the source, the data year and the assumptions in its closing note, so a trustee can check it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use these letters as a donation receipt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use them as working drafts, not as finished receipts. The optional receipt line carries the standard US acknowledgement wording for a 501(c)(3) gift, but the EIN is left for you to fill in, and your finance lead should approve the wording once before it goes to a donor. Outside the US, check what your own jurisdiction requires. Nothing here is legal or tax advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the site store what I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The draft is assembled in your browser and never posted anywhere. Two small things are saved on your own device in local storage — the last calculator result, so a brief can pick it up, and how many exports you have used today — and neither is sent to a server. Clearing your browser data removes both."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="../" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../board-brief-generator/" aria-current="page">Documents</a>
+      <a href="../methodology/">Method</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">Home</a><span>/</span><a href="../#documents">Documents</a><span>/</span>01 — Board brief &amp; donor letters</p>
+      <p class="eyebrow"><span class="num">Document tool 01</span><span class="dot">—</span><span>Free drafts</span></p>
+      <h1>Board brief and donor letter generator</h1>
+      <p class="lede">A calculator answers a question. A document gets it into a board meeting, or into a donor's inbox. Fill in your own numbers and you get a one-page board paper, or one of three donor emails — written the way a development office writes, not the way a marketing template does.</p>
+      <p class="fineprint mt-m">Runs in your browser · Three free exports a day · No account · Drafts only, not legal or tax advice</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc calc--doc">
+
+      <!-- ================= INPUTS ================= -->
+      <div class="calc__inputs">
+
+        <div class="segmented" role="tablist" aria-label="What to draft">
+          <button type="button" role="tab" id="tab-brief" aria-selected="true" aria-controls="panel-brief" tabindex="0">Board brief</button>
+          <button type="button" role="tab" id="tab-letter" aria-selected="false" aria-controls="panel-letter" tabindex="-1">Donor letter</button>
+        </div>
+
+        <div class="segmented__note" id="tabNote">The one-pager that goes in the board pack — headline, what it costs, and what you are asking for.</div>
+
+        <!-- ---------- BOARD BRIEF ---------- -->
+        <form id="panel-brief" role="tabpanel" aria-labelledby="tab-brief" autocomplete="off" novalidate>
+
+          <fieldset class="group">
+            <legend>The paper itself</legend>
+
+            <div class="field">
+              <label for="b-org">Organisation name</label>
+              <span class="hint" id="h-b-org">Printed in the header and in the data note.</span>
+              <span class="entry">
+                <input id="b-org" type="text" value="Riverbend Food Bank" aria-describedby="h-b-org">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="b-period">Reporting period</label>
+              <span class="hint" id="h-b-period">The year these figures cover. “FY2026” and “the year to 30 June 2026” both work; the previous and next year are derived from it.</span>
+              <span class="entry">
+                <input id="b-period" type="text" value="FY2026" aria-describedby="h-b-period">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="b-meeting">Prepared for</label>
+              <span class="hint" id="h-b-meeting">The meeting it goes into. Leave it blank and the line is dropped.</span>
+              <span class="entry">
+                <input id="b-meeting" type="text" value="January 2027 board meeting" aria-describedby="h-b-meeting">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="b-preparer">Prepared by</label>
+              <span class="hint" id="h-b-preparer">A name on the paper is the difference between a brief and a download.</span>
+              <span class="entry">
+                <input id="b-preparer" type="text" value="Jordan Lee" aria-describedby="h-b-preparer">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="b-preparerTitle">Their role</label>
+              <span class="hint" id="h-b-preparerTitle">Development Director, Head of Fundraising, or nothing at all.</span>
+              <span class="entry">
+                <input id="b-preparerTitle" type="text" value="Development Director" aria-describedby="h-b-preparerTitle">
+              </span>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>The donor counts</legend>
+
+            <div class="field">
+              <label for="b-donors">Donors who gave last year</label>
+              <span class="hint" id="h-b-donors">People, counted once each — not gifts.</span>
+              <span class="entry">
+                <input id="b-donors" type="number" min="1" step="1" inputmode="numeric" value="1200" aria-describedby="h-b-donors">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="b-retained">Of those, gave again this year</label>
+              <span class="hint" id="h-b-retained">Donors in both years. New donors do not belong here.</span>
+              <span class="entry">
+                <input id="b-retained" type="number" min="0" step="1" inputmode="numeric" value="520" aria-describedby="h-b-retained">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="b-newDonors">New donors this year</label>
+              <span class="hint" id="h-b-newDonors">Used for the first-year argument and the three-year projection.</span>
+              <span class="entry">
+                <input id="b-newDonors" type="number" min="0" step="1" inputmode="numeric" value="480" aria-describedby="h-b-newDonors">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="b-avgGift">Average gift</label>
+              <span class="hint" id="h-b-avgGift">One gift, not the yearly total.</span>
+              <span class="entry entry--prefix">
+                <span class="affix affix--pre">$</span>
+                <input id="b-avgGift" type="number" min="0" step="1" inputmode="decimal" value="141" aria-describedby="h-b-avgGift">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="b-gifts">Gifts per donor per year</label>
+              <span class="hint" id="h-b-gifts">1.0 for a single year-end gift.</span>
+              <span class="entry">
+                <input id="b-gifts" type="number" min="0.1" max="24" step="0.1" inputmode="decimal" value="1.6" aria-describedby="h-b-gifts">
+              </span>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>What you want from the board</legend>
+
+            <div class="field">
+              <label for="b-ask">The decision</label>
+              <span class="hint" id="h-b-ask">The closing section changes with this. A board paper that asks for nothing gets noted and forgotten.</span>
+              <span class="entry entry--select">
+                <select id="b-ask" aria-describedby="h-b-ask">
+                  <option value="target" selected>Approve a retention target</option>
+                  <option value="note">Note the figures — no decision today</option>
+                  <option value="plan">Approve the retention plan</option>
+                </select>
+              </span>
+            </div>
+          </fieldset>
+
+          <div class="optional-wrap">
+            <details class="optional">
+              <summary>Optional: where the numbers came from</summary>
+              <fieldset class="group">
+                <legend>The boring line that makes it credible</legend>
+                <div class="field">
+                  <label for="b-crm">Donor database</label>
+                  <span class="hint" id="h-b-crm">Named in the data note. “Salesforce”, “our CRM”, “the 2026 donor export”.</span>
+                  <span class="entry">
+                    <input id="b-crm" type="text" value="our donor database" aria-describedby="h-b-crm">
+                  </span>
+                </div>
+              </fieldset>
+            </details>
+          </div>
+
+          <div class="presets">
+            <span class="presets__label">Start from</span>
+            <button type="button" class="btn-chip" id="loadExample">Example numbers</button>
+            <button type="button" class="btn-chip" id="loadCalc">My last calculation</button>
+          </div>
+        </form>
+
+        <!-- ---------- DONOR LETTER ---------- -->
+        <form id="panel-letter" role="tabpanel" aria-labelledby="tab-letter" autocomplete="off" novalidate hidden>
+
+          <fieldset class="group">
+            <legend>The letter</legend>
+
+            <div class="field">
+              <label for="l-scenario">What the email is for</label>
+              <span class="hint" id="h-l-scenario">One ask per email. Nothing here tries to do two jobs at once.</span>
+              <span class="entry entry--select">
+                <select id="l-scenario" aria-describedby="h-l-scenario">
+                  <option value="thanks" selected>First gift — thank you</option>
+                  <option value="lapsed">Lapsed donor — a year of silence</option>
+                  <option value="monthly">Repeat donor — monthly upgrade</option>
+                </select>
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="l-donor">Donor's first name</label>
+              <span class="hint" id="h-l-donor">The first line is the only part that cannot be automated well.</span>
+              <span class="entry">
+                <input id="l-donor" type="text" value="Alex" aria-describedby="h-l-donor">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="l-org">Organisation name</label>
+              <span class="hint" id="h-l-org">Used in the subject line and the signature.</span>
+              <span class="entry">
+                <input id="l-org" type="text" value="Riverbend Food Bank" aria-describedby="h-l-org">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="l-signer">Signed by</label>
+              <span class="hint" id="h-l-signer">A person, not the organisation. Reply-to should reach them.</span>
+              <span class="entry">
+                <input id="l-signer" type="text" value="Jordan Lee" aria-describedby="h-l-signer">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="l-signerTitle">Their role</label>
+              <span class="hint" id="h-l-signerTitle">Development Director, or the role the donor has met before.</span>
+              <span class="entry">
+                <input id="l-signerTitle" type="text" value="Development Director" aria-describedby="h-l-signerTitle">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="l-contact">Contact line</label>
+              <span class="hint" id="h-l-contact">Email, phone, or both. Leave blank to drop the line.</span>
+              <span class="entry">
+                <input id="l-contact" type="text" value="jordan@riverbendfoodbank.org" aria-describedby="h-l-contact">
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="l-link">Donation or giving link</label>
+              <span class="hint" id="h-l-link">Where the one click goes. Leave blank and the draft asks for a reply instead.</span>
+              <span class="entry">
+                <input id="l-link" type="text" value="riverbendfoodbank.org/donate" aria-describedby="h-l-link">
+              </span>
+            </div>
+          </fieldset>
+
+          <div class="optional-wrap">
+            <details class="optional" open>
+              <summary>The details that make it specific</summary>
+              <fieldset class="group">
+                <legend>What this particular donor will recognise</legend>
+
+                <div class="field">
+                  <label for="l-gift">Their gift amount</label>
+                  <span class="hint" id="h-l-gift">Left blank, the draft talks about the gift without a number.</span>
+                  <span class="entry entry--prefix">
+                    <span class="affix affix--pre">$</span>
+                    <input id="l-gift" type="number" min="0" step="1" inputmode="decimal" value="250" aria-describedby="h-l-gift">
+                  </span>
+                </div>
+
+                <div class="field">
+                  <label for="l-impact">One sentence on what a gift does</label>
+                  <span class="hint" id="h-l-impact">Say it the way you would say it out loud. A number in it is worth two adjectives.</span>
+                  <span class="entry">
+                    <input id="l-impact" type="text" value="One box of groceries costs us $38 to pack and hand over to a family." aria-describedby="h-l-impact">
+                  </span>
+                </div>
+
+                <div class="field">
+                  <label for="l-monthly">Monthly amount to ask for</label>
+                  <span class="hint" id="h-l-monthly">Used in the thank-you and monthly drafts. Left blank, the monthly offer is left out.</span>
+                  <span class="entry entry--prefix">
+                    <span class="affix affix--pre">$</span>
+                    <input id="l-monthly" type="number" min="0" step="1" inputmode="decimal" value="25" aria-describedby="h-l-monthly">
+                  </span>
+                </div>
+
+                <div class="field">
+                  <label for="l-months">Months since their last gift</label>
+                  <span class="hint" id="h-l-months">Only used in the lapsed-donor draft. An approximate number is fine.</span>
+                  <span class="entry">
+                    <input id="l-months" type="number" min="1" step="1" inputmode="numeric" value="14" aria-describedby="h-l-months">
+                  </span>
+                </div>
+
+                <div class="field field--check">
+                  <label for="l-receipt">
+                    <input id="l-receipt" type="checkbox" checked>
+                    Add a US tax-receipt line to the thank-you
+                  </label>
+                  <span class="hint" id="h-l-receipt">Standard 501(c)(3) wording, with your EIN left to fill in. Have finance approve it once.</span>
+                </div>
+              </fieldset>
+            </details>
+          </div>
+        </form>
+      </div>
+
+      <!-- ================= PREVIEW ================= -->
+      <div class="calc__results">
+
+        <div class="previewbar">
+          <p class="previewbar__label">Draft <span id="docKind">— board brief</span></p>
+          <p class="previewbar__note">Free to write and preview · updates as you type</p>
+        </div>
+
+        <div class="paper" id="docPaper" aria-live="polite"></div>
+
+        <div class="exportbar">
+          <div class="exportbar__actions">
+            <button type="button" class="btn btn--sm" id="btnCopy">Copy</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnDownload">Download .txt</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnPrint">Print</button>
+            <span class="copied" id="copyFlag">Copied</span>
+          </div>
+          <p class="exportbar__count" id="exportCount" aria-live="polite">3 of 3 free exports left today</p>
+        </div>
+
+        <p class="unlockline" id="unlockLine" hidden></p>
+
+        <div class="gate" id="gate" hidden tabindex="-1" aria-labelledby="gateTitle">
+          <p class="eyebrow"><span>Three free exports a day</span></p>
+          <h3 id="gateTitle">That is today's three.</h3>
+          <p class="gate__lede">The count resets at midnight, your time. A free subscription to the newsletter lifts it: unlimited exports, and the full template set as each one lands.</p>
+          <div class="gate__status" id="gateStatus">
+            <strong>The newsletter is not live yet.</strong> We are still choosing the mailing service, so this form does one thing and only one:
+            it unlocks unlimited exports in this browser and keeps the address on your own device. Nothing is sent anywhere, and no email will
+            arrive until the list opens.
+          </div>
+          <form class="gate__form" id="gateForm" novalidate>
+            <label for="gateEmail">Email address (stored on this device only)</label>
+            <div class="gate__row">
+              <input id="gateEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@organisation.org">
+              <button class="btn" type="submit" id="gateSubmit">Unlock unlimited exports</button>
+            </div>
+            <p class="gate__err" id="gateErr" hidden></p>
+          </form>
+          <p class="gate__fine" id="gateFine">If you would rather just be told when the list opens, write to
+            <a href="mailto:hello@nonprofitcalculators.com">hello@nonprofitcalculators.com</a> — you will get one email, when there is something to send.</p>
+        </div>
+
+        <p class="fineprint mt-m" id="docNote">The draft updates as you type. Numbers come from your own entries and are never put in the page address; the benchmark is quoted in the document's closing note.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The limit</span></p>
+        <h2>Three exports a day, and no pretence about why.</h2>
+      </div>
+      <div class="prose">
+        <p>Writing and previewing is free and unlimited. Copying, downloading or printing a finished draft is free three times a day, because that is the point at which a tool becomes something you would otherwise pay for — and because a small limit is a fairer way to pay for a free site than an advertising wall in the middle of a board paper.</p>
+        <p>The count lives in your own browser. Clear your site data, use another device, or open a private window and it starts again at three; we are not going to pretend that is a paywall, and we are not going to build one. Exporting the same draft twice does not use a second export.</p>
+        <p>The newsletter is free and not live yet. When it opens, subscribers get the export limit lifted, the rest of the template set as it lands, and one email a month with the numbers that moved — nothing else. Until then the unlock is honest about itself on the panel above: it lifts the limit on this device and sends nothing anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BEFORE YOU SEND ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>Before you send</span></p>
+        <h2>The five things that decide whether the draft works.</h2>
+        <p class="lede">A generated draft is a starting point with the arithmetic already done. These are the parts that still need you — and they are the parts that make the difference.</p>
+      </div>
+
+      <div class="trio trio--top">
+        <div>
+          <span class="k">For the board brief</span>
+          <h3>Read it out loud once</h3>
+          <p>If a sentence needs two breaths, cut it. A board paper is read in a room with people who have three other papers in front of them.</p>
+        </div>
+        <div>
+          <span class="k">For the board brief</span>
+          <h3>Send it to the chair early</h3>
+          <p>Two days before the pack goes out, not inside it. The chair should not meet your number at the same moment as everybody else.</p>
+        </div>
+        <div>
+          <span class="k">For every letter</span>
+          <h3>One ask, one email</h3>
+          <p>Not a survey and an ask. Not an event invitation and an ask. The second request is what turns a reply into a delete.</p>
+        </div>
+      </div>
+
+      <div class="trio trio--top">
+        <div>
+          <span class="k">For every letter</span>
+          <h3>Send inside 72 hours</h3>
+          <p>A thank-you in three weeks is a receipt. The first reply is the only one that reads as a response to something the donor did.</p>
+        </div>
+        <div>
+          <span class="k">For every letter</span>
+          <h3>Reply-to a person</h3>
+          <p>Not no-reply@. A donor's reply is the most useful signal you will get about whether they are still with you, and it is free to ask for.</p>
+        </div>
+        <div>
+          <span class="k">For the receipt line</span>
+          <h3>Have finance read it once</h3>
+          <p>It is the only sentence in the email with a legal consequence — and the reason to attach the receipt before you send. Once approved, keep the wording identical; donors and auditors both notice when it changes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>What these drafts are not</span></p>
+        <h2>A brief is not a diagnosis, and a letter is not a receipt.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>Not legal, tax or financial advice.</strong> The receipt line is the standard US acknowledgement wording for a 501(c)(3) gift, with the EIN left for you. Charities outside the US have different rules, and a 501(c)(3) acknowledgement is not a substitute for one.</li>
+          <li><strong>Not a measurement of your file.</strong> The brief can only be as right as the counts you enter. Duplicate records, gifts credited to a spouse, and DAF or workplace gifts that never reach the person who chose them will all move the retention rate before any fundraising has happened.</li>
+          <li><strong>Not a forecast.</strong> The three-year figure holds new donors, gift size and giving frequency flat and discounts nothing. It is there to price a decision, not to predict a year.</li>
+          <li><strong>Not a personality test for your donors.</strong> Every letter is a draft built from what you typed. The name in the first line and the amount in the second are what make it land; no template can supply those.</li>
+          <li><strong>Not anonymous-benchmark theatre.</strong> The 43.3% is the FEP's panel of 15,102 organisations, not your peers. If your file is small, young, or heavy with major gifts, the comparison is a starting question, not a verdict.</li>
+        </ul>
+        <p>What they are is the part of fundraising writing that repeats every month, with the arithmetic already checked and the tone already right. The judgement — whether the number is real, whether this donor wants to hear from you, what the board can actually decide — stays with you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Four things people ask before they use it.</h2>
+      </div>
+      <div class="prose">
+        <h3>Is the board brief and donor letter generator free?</h3>
+        <p>Yes. Writing and previewing a brief or a letter is free and unlimited. Copying, downloading or printing is free three times a day, counted in your own browser and reset at midnight; a free newsletter subscription lifts that limit when the list opens. There is no account, no card and no trial.</p>
+
+        <h3>Where do the numbers in the board brief come from?</h3>
+        <p>From your own donor counts, typed on the page or carried over from the donor retention calculator, plus one published benchmark: the Fundraising Effectiveness Project's Q4 2025 report, data year 2025, 15,102 US nonprofits and 7.8 million donors. The brief names the source, the data year and the assumptions in its closing note, so a trustee can check it.</p>
+
+        <h3>Can I use these letters as a donation receipt?</h3>
+        <p>Use them as working drafts, not as finished receipts. The optional receipt line carries the standard US acknowledgement wording for a 501(c)(3) gift, but the EIN is left for you to fill in, and your finance lead should approve the wording once before it goes to a donor. Outside the US, check what your own jurisdiction requires. Nothing here is legal or tax advice.</p>
+
+        <h3>Does the site store what I type?</h3>
+        <p>No. The draft is assembled in your browser and never posted anywhere. Two small things are saved on your own device in local storage — the last calculator result, so a brief can pick it up, and how many exports you have used today — and neither is sent to a server. Clearing your browser data removes both.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. The board paper is the one I wrote four times a year for nine years, and the letters are the ones that actually came back with a reply. The wording here is the version I wished I had on a Monday morning.</p>
+          <p class="meta">Reviewed 16 December 2026 · <a href="../about/">About the author</a> · <a href="../methodology/">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">The numbers behind the brief</h2>
+      <p>If you have not worked out your retention rate yet, start with the calculator — it produces the figures this generator reads, and the two use the same engine.</p>
+      <p class="mt-m"><a href="../donor-retention-calculator/">Donor retention, churn &amp; lifetime value →</a> &nbsp;·&nbsp; <a href="../#documents">The rest of the document set →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="../">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../donor-retention-calculator/">Donor retention &amp; LTV</a></li>
+          <li><a href="../board-brief-generator/">Board brief &amp; donor letters</a></li>
+          <li><a href="../#tools">All twelve tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About &amp; author</a></li>
+          <li><a href="../methodology/">Methodology</a></li>
+          <li><a href="../affiliate-disclosure/">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../privacy/">Privacy &amp; cookies</a></li>
+          <li><a href="../terms/">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Drafts are working documents for planning — not legal, tax or financial advice.</p>
+      <p>No account needed. Nothing you type leaves your browser.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+<script src="../assets/retention-calc.js" defer></script>
+<script src="../assets/generator-doc.js" defer></script>
+<script src="../assets/exports-gate.js" defer></script>
+<script src="../assets/generator.js" defer></script>
+</body>
+</html>
