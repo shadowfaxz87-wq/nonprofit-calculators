@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Nonprofit Calculators">
+  <rect width="32" height="32" fill="#FBFAF6"/>
+  <rect x="5.5" y="5.5" width="21" height="21" fill="none" stroke="#1C4B3C" stroke-width="1.5"/>
+  <rect x="9.2" y="15.4" width="3" height="8.6" fill="#1C4B3C"/>
+  <rect x="14.5" y="11.6" width="3" height="12.4" fill="#1C4B3C"/>
+  <rect x="19.8" y="8.6" width="3" height="15.4" fill="#1C4B3C"/>
+</svg>

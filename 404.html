@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+/* GitHub Pages serves this page under the broken URL that was requested, and
+   relative paths would resolve beneath it. Pin the document base to the site
+   root so the stylesheet and nav links work at any depth. */
+(function () {
+  var m = location.pathname.match(/^(\/nonprofit-calculators\/)/i);
+  var root = m ? m[1] : "/";
+  var base = document.createElement("base");
+  base.href = root;
+  document.head.insertBefore(base, document.head.firstChild);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Nonprofit Calculators</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#tools">Tools</a>
+      <a href="methodology.html">Method</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><span>404</span><span class="dot">—</span><span>Nothing here</span></p>
+      <h1>This page is not one of ours.</h1>
+      <p class="lede">Either the address is wrong or the tool was renamed. There is one calculator live so far, and it is probably the one you wanted.</p>
+      <p class="mt-m"><a class="btn" href="donor-retention-calculator.html">Open the retention calculator</a></p>
+      <p class="fineprint mt-m"><a href="index.html">Home</a> · <a href="index.html#tools">All tools</a> · <a href="methodology.html">Methodology</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__bottom" style="border-top:0;margin-top:0">
+      <p>© <span data-year>2026</span> Nonprofit Calculators.</p>
+      <p>No account needed. Nothing you type leaves your browser.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

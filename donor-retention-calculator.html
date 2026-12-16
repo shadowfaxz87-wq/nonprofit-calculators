@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donor Retention, Churn &amp; Donor LTV Calculator — Nonprofit Calculators</title>
+<meta name="description" content="Work out your donor retention rate, attrition rate, expected donor lifetime and donor lifetime value, then compare them with the FEP and M+R benchmarks. Free, no sign-up, and nothing you type leaves your browser.">
+<link rel="canonical" href="https://nonprofitcalculators.com/donor-retention-calculator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Donor Retention, Churn &amp; Donor LTV Calculator">
+<meta property="og:description" content="Your retention rate, churn, expected donor lifetime and lifetime value — measured against the FEP and M+R benchmarks, with the sources on the page.">
+<meta property="og:url" content="https://nonprofitcalculators.com/donor-retention-calculator">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Donor Retention, Churn & Donor Lifetime Value Calculator",
+  "url": "https://nonprofitcalculators.com/donor-retention-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Calculates donor retention rate, attrition, expected donor lifetime and donor lifetime value from a nonprofit's donor counts and average gift, and compares the result with the Fundraising Effectiveness Project and M+R Benchmarks figures.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Peter Song", "jobTitle": "Nonprofit fundraising and marketing lead" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#tools">Tools</a>
+      <a href="methodology.html">Method</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span><a href="index.html#tools">Tools</a><span>/</span>01 — Retention</p>
+      <p class="eyebrow"><span class="num">Tool 01</span><span class="dot">—</span><span>Donor file</span></p>
+      <h1>Donor retention, churn and donor lifetime value</h1>
+      <p class="lede">Enter last year's donor count and how many of them gave again. You get the four numbers that decide whether a donor file grows or quietly thins out — and where you sit against the published benchmarks for the sector.</p>
+      <p class="fineprint mt-m">Data year 2025 · Benchmarks: FEP Q4 2025 and M+R Benchmarks 2026 · Reviewed 16 December 2026 · Nothing you type leaves your browser</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="calc__inputs" id="calcForm" novalidate autocomplete="off">
+
+        <fieldset class="group">
+          <legend>Donor counts</legend>
+
+          <div class="field">
+            <label for="f-lastYear">Donors who gave last year</label>
+            <span class="hint" id="h-lastYear">Everyone who gave at least once, counted once each. Not the number of gifts.</span>
+            <span class="entry">
+              <input id="f-lastYear" name="lastYear" type="number" min="1" step="1" inputmode="numeric" value="1200" aria-describedby="h-lastYear err-lastYear">
+            </span>
+            <span class="field__error" id="err-lastYear"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-retained">Of those, gave again this year</label>
+            <span class="hint" id="h-retained">Donors who appear in both years. New donors do not belong here.</span>
+            <span class="entry">
+              <input id="f-retained" name="retained" type="number" min="0" step="1" inputmode="numeric" value="520" aria-describedby="h-retained err-retained">
+            </span>
+            <span class="field__error" id="err-retained"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-newDonors">New donors this year</label>
+            <span class="hint" id="h-newDonors">First gift ever, or first gift in three years. Used for the three-year projection.</span>
+            <span class="entry">
+              <input id="f-newDonors" name="newDonors" type="number" min="0" step="1" inputmode="numeric" value="480" aria-describedby="h-newDonors err-newDonors">
+            </span>
+            <span class="field__error" id="err-newDonors"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Giving</legend>
+
+          <div class="field">
+            <label for="f-avgGift">Average gift</label>
+            <span class="hint" id="h-avgGift">One gift, not the yearly total. Median is usually the better figure here.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-avgGift" name="avgGift" type="number" min="0" step="1" inputmode="decimal" value="141" aria-describedby="h-avgGift err-avgGift">
+            </span>
+            <span class="field__error" id="err-avgGift"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-giftsPerYear">Gifts per donor per year</label>
+            <span class="hint" id="h-giftsPerYear">1.0 for a single year-end gift. The sector median for one-time online donors is 1.3.</span>
+            <span class="entry">
+              <input id="f-giftsPerYear" name="giftsPerYear" type="number" min="0.1" max="24" step="0.1" inputmode="decimal" value="1.6" aria-describedby="h-giftsPerYear err-giftsPerYear">
+            </span>
+            <span class="field__error" id="err-giftsPerYear"></span>
+          </div>
+        </fieldset>
+
+        <div class="optional-wrap">
+          <details class="optional">
+            <summary>Optional: monthly share and first-year retention</summary>
+
+            <fieldset class="group">
+              <legend>Two numbers that change the reading</legend>
+
+              <div class="field">
+                <label for="f-monthlyShare">Share of donors on monthly giving</label>
+                <span class="hint" id="h-monthlyShare">Sustainers leave far more slowly than one-time donors, so the mix changes what your blended rate means.</span>
+                <span class="entry entry--suffix">
+                  <input id="f-monthlyShare" name="monthlyShare" type="number" min="0" max="100" step="1" inputmode="numeric" value="18" aria-describedby="h-monthlyShare err-monthlyShare">
+                  <span class="affix affix--post">%</span>
+                </span>
+                <span class="field__error" id="err-monthlyShare"></span>
+              </div>
+
+              <div class="field">
+                <label for="f-priorNewDonors">New donors last year</label>
+                <span class="hint" id="h-priorNewDonors">Pair this with the next field to get first-year retention — the number that decides next year's total.</span>
+                <span class="entry">
+                  <input id="f-priorNewDonors" name="priorNewDonors" type="number" min="0" step="1" inputmode="numeric" value="480" aria-describedby="h-priorNewDonors err-priorNewDonors">
+                </span>
+                <span class="field__error" id="err-priorNewDonors"></span>
+              </div>
+
+              <div class="field">
+                <label for="f-priorNewRetained">Of those, gave again this year</label>
+                <span class="hint" id="h-priorNewRetained">The sector brings back 18.9% of new donors. Most programmes do not know their own figure.</span>
+                <span class="entry">
+                  <input id="f-priorNewRetained" name="priorNewRetained" type="number" min="0" step="1" inputmode="numeric" value="96" aria-describedby="h-priorNewRetained err-priorNewRetained">
+                </span>
+                <span class="field__error" id="err-priorNewRetained"></span>
+              </div>
+            </fieldset>
+          </details>
+        </div>
+
+        <div class="presets">
+          <span class="presets__label">Load a starting point</span>
+          <button type="button" class="btn-chip" data-preset="sector">Sector average (FEP)</button>
+          <button type="button" class="btn-chip" data-preset="online">Online one-time donors (M+R)</button>
+          <button type="button" class="btn-chip" id="clearAll">Clear</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="calc__results" id="results">
+
+        <div class="result-top">
+          <p class="result-top__label">Donor retention rate</p>
+          <div class="result-top__row">
+            <span class="big" id="out-retention">43.3<sup>%</sup></span>
+            <span class="delta delta--good" id="out-delta"><b>+0.0 pp</b>level with FEP 43.3%</span>
+          </div>
+        </div>
+
+        <dl class="minor">
+          <div>
+            <dt>Attrition rate</dt>
+            <dd><span id="out-churn">56.7%</span><small>of last year's donors</small></dd>
+          </div>
+          <div>
+            <dt>Expected donor lifetime</dt>
+            <dd><span id="out-lifetime">1.8</span><small>years</small></dd>
+          </div>
+          <div>
+            <dt>Donor lifetime value</dt>
+            <dd><span id="out-ltv">$398</span><small>undiscounted</small></dd>
+          </div>
+        </dl>
+
+        <div class="ruler-block">
+          <div class="ruler-block__label"><span>Where you sit</span><span>0 – 100%</span></div>
+          <div class="ruler" role="img" aria-label="Your retention rate plotted against the FEP and M+R averages">
+            <div class="ruler__track"><div class="ruler__fill" id="rulerFill"></div></div>
+            <span class="ruler__end ruler__end--l">0</span>
+            <span class="ruler__end ruler__end--r">100</span>
+            <span class="ruler__mark" style="left:43.3%"></span>
+            <span class="ruler__mark" style="left:48%"></span>
+            <span class="ruler__mark ruler__mark--you" id="rulerYou" style="left:43.3%"></span>
+            <span class="ruler__label ruler__label--bench" style="left:43.3%">FEP 43.3%</span>
+            <span class="ruler__label ruler__label--bench2" style="left:48%">M+R online 48%</span>
+            <span class="ruler__label ruler__label--you" id="rulerYouLabel" style="left:43.3%">You 43.3%</span>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <span class="verdict__tier is-mid" id="verdictTier">At the sector level</span>
+          <h3 id="verdictHeadline">You are where the sector is — and the sector is treading water.</h3>
+          <p id="verdictBody">In 2025 dollars raised rose 5.0% while donor counts fell 3.6%. The growth came from fewer, larger gifts, not from a wider base. Holding a rate of 43.3% means standing still in a shrinking pool: that works for a year or two, and then it does not.</p>
+          <ol id="verdictActions"></ol>
+        </div>
+
+        <p class="note note--green mt-m" id="sustainerBlock" hidden></p>
+        <p class="note note--green mt-m" id="newRetentionBlock" hidden></p>
+
+        <div class="scenario" id="scenarioBlock">
+          <h3>What five points of retention would be worth</h3>
+          <p class="scenario__sub">Your file held at its current rate, against the same file at five points higher. New donors per year, average gift and giving frequency held constant, no discounting.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Period</th>
+                  <th scope="col" class="r col-donors">Donors</th>
+                  <th scope="col" class="r">Giving now</th>
+                  <th scope="col" class="r">At +5 pts</th>
+                  <th scope="col" class="r">Difference</th>
+                </tr>
+              </thead>
+              <tbody id="scenarioBody"></tbody>
+            </table>
+          </div>
+          <div class="scenario__sum" id="scenarioSum"></div>
+        </div>
+
+        <div class="summary" id="summaryBlock">
+          <div class="summary__head">
+            <h4>Result summary — paste into a board paper</h4>
+            <div>
+              <span class="copied" id="copyFlag">Copied</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySummary">Copy</button>
+            </div>
+          </div>
+          <pre id="summaryText"></pre>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The arithmetic</span></p>
+        <h2>What each number is, and what it is not.</h2>
+      </div>
+
+      <dl class="defs">
+        <div>
+          <dt>Retention rate</dt>
+          <dd>
+            The share of last year's donors who gave again this year. Count people, not gifts, and count only the people who were there in both years.
+            <div class="formula"><b>retention</b> = donors who gave in both years ÷ donors who gave last year × 100</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Attrition rate</dt>
+          <dd>
+            Everything retention is not, expressed as the share of names that went quiet. It is the more useful number to share with a board, because it is a count of people rather than a score: on a file of 1,200, an attrition rate of 56.7% means 680 donors who did not give again.
+            <div class="formula"><b>attrition</b> = 100 − retention</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Expected donor lifetime</dt>
+          <dd>
+            How many years a donor stays, on average, if this year's retention rate held forever. It is a geometric mean, not a prediction: at 43.3% retention the expected life is 1.8 years, which sounds short until you notice that it is what the sector actually reports.
+            <div class="formula"><b>lifetime</b> = 1 ÷ (1 − retention as a decimal) = 100 ÷ attrition in points</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Donor lifetime value</dt>
+          <dd>
+            Average annual giving per donor, multiplied by expected lifetime. This one is gross: it ignores acquisition cost, inflation and discounting, so read it as the ceiling on what a donor is worth rather than the profit on one. If you spend more than this to acquire a donor, you are betting on the rate improving.
+            <div class="formula"><b>LTV</b> = (average gift × gifts per year) × expected lifetime</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= BENCHMARKS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>Benchmarks used</span></p>
+        <h2>The figures behind the diagnosis.</h2>
+        <p class="lede">Every number below was read on the publisher's own page in December 2026. Two of the three sources measure different populations — FEP counts all donors across a panel of 15,102 organisations; M+R counts online one-time donors — so they are never averaged together here.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption>Retention benchmarks, data year 2025</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col" class="r">Figure</th>
+              <th scope="col">Population</th>
+              <th scope="col" class="src">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">Retention, all donors</td><td class="r strong">43.3%</td><td>US nonprofits receiving $5,000–$25M in annual gifts</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, new donors</td><td class="r">18.9%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, repeat donors</td><td class="r">59.3%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Recapture, lapsed donors who returned</td><td class="r">3.0%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $1–$100</td><td class="r">31.3%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $101–$500</td><td class="r">49.7%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $501–$5K</td><td class="r">61.7%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $5K–$50K</td><td class="r">66.9%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $50K+</td><td class="r">69.5%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, online one-time donors</td><td class="r">48%</td><td>Online one-time donors at M+R Benchmarks participants</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Retention, online new donors</td><td class="r">24%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Retention, online prior donors</td><td class="r">66%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Sustainers still active at 12 months</td><td class="r">71%</td><td>Monthly donors, M+R participants</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Monthly giving, share of online revenue</td><td class="r">27%</td><td>M+R participants</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Online revenue received in December</td><td class="r">37%</td><td>M+R participants</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Average giving per one-time online donor</td><td class="r">$183</td><td>1.3 gifts per donor per year</td><td class="src">M+R 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="fineprint mt-m">Payroll deduction, donor-advised fund grants and employer match inflate or deflate these comparisons depending on whether your CRM credits them back to the person who chose the gift. The FEP figures are a panel, not a census: they describe organisations that report to its partner platforms, which skews away from the very smallest volunteer-run charities.</p>
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>Sources</span></p>
+        <h2>Where the numbers came from.</h2>
+      </div>
+
+      <ol class="sources">
+        <li id="src-fep">
+          <span class="pub">Fundraising Effectiveness Project.</span> <em>2025 Q4 FEP Report</em> (quarterly report, full-year data for 2025). AFP Foundation for Philanthropy and GivingTuesday, released 21 April 2026. Dataset: 7.8M donors, $13.2B raised, 15,102 organisations. Figures used: overall retention, new and repeat donor retention, recapture rate, retention by gift-size band.
+          <br><a href="https://publications.fepreports.org/archive/2025-q4/" target="_blank" rel="noopener">publications.fepreports.org/archive/2025-q4</a>
+        </li>
+        <li id="src-mr">
+          <span class="pub">M+R.</span> <em>M+R Benchmarks 2026</em>. Published 22 April 2026, reporting on 2025 activity. Figures used: online retention (new, prior, overall), sustainer survival rates, monthly giving share of online revenue, December share of revenue, giving per one-time online donor.
+          <br><a href="https://mrbenchmarks.com/fundraising/" target="_blank" rel="noopener">mrbenchmarks.com/fundraising</a>
+        </li>
+        <li id="src-gusa">
+          <span class="pub">Giving USA Foundation.</span> <em>Giving USA 2026: The Annual Report on Philanthropy for the Year 2025</em>, researched and written by the Indiana University Lilly Family School of Philanthropy. Used for market context only — total US giving of $617.20 billion in 2025, up 5.7% in current dollars and 3.0% after inflation.
+          <br><a href="https://givingusa.org/giving-usa-charitable-giving-rose-to-617-20-billion-in-2025-surpassing-the-600-billion-mark-for-the-first-time/" target="_blank" rel="noopener">givingusa.org</a>
+        </li>
+      </ol>
+
+      <p class="fineprint mt-m">All figures read on 16 December 2026. Where a report was revised after that date, the figure on this page may lag the publisher's latest edition — the link above is always the authority. <a href="methodology.html">Full methodology and review log</a></p>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Limits</span></p>
+        <h2>What this calculator does not know about your file.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>It has no acquisition cost.</strong> Lifetime value here is gross. A donor who is worth $398 and costs $220 to acquire is worth $178, and this page will not tell you that.</li>
+          <li><strong>It assumes giving and acquisition hold flat.</strong> The three-year projection adds the same number of new donors each year and keeps the average gift unchanged. Real files do neither, which is why the projection is a comparison, not a forecast.</li>
+          <li><strong>It discounts nothing.</strong> Three years of future giving are added at face value. At any realistic discount rate the difference narrows, though the ranking never flips.</li>
+          <li><strong>It cannot see your mix.</strong> A blended rate hides the fact that donors giving $1–$100 retained at 31.3% and donors giving $50,000+ at 69.5% in the same year. Two organisations with identical retention rates can have opposite problems.</li>
+          <li><strong>It treats a fiscal year as a year.</strong> If last year's donors were counted over eleven months, or your CRM was migrated mid-year, the denominator is wrong and every figure on this page inherits the error.</li>
+          <li><strong>It counts people the way your spreadsheet counts people.</strong> Duplicates, household records and gifts credited to a spouse will all move the retention rate — usually downwards — before any fundraising has happened.</li>
+        </ul>
+        <p>None of that makes the number useless. It makes it a starting point: the value of the calculator is the conversation it starts about which donors left, in which month, after which message.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <p class="eyebrow"><span>If your rate is the problem</span></p>
+        <h2>The fix is usually the donation page and the week after it — not another acquisition campaign.</h2>
+        <p>Most first-year donors are lost in the receipt and the silence that follows it, not in the ask. Donorbox handles recurring giving and the automated receipt, and it is one of the platforms that contributes data to the FEP panel behind the benchmarks on this page.</p>
+        <div class="cta__row">
+          <a class="btn btn--light" href="https://donorbox.org/" target="_blank" rel="noopener">Visit donorbox.org</a>
+          <span class="fineprint" style="color:#97A199">Opens in a new tab</span>
+        </div>
+        <p class="cta__fine">This is a plain link, not an affiliate link — we are not a Donorbox partner and clicking it earns us nothing. If that changes, this notice and the affiliate disclosure will say so before the link does.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. The four formulas on this page are the ones I used to reconcile a donor file every January; the benchmarks are the ones I could not find in one place, sourced, in English or in Korean.</p>
+          <p class="meta">Reviewed 16 December 2026 · <a href="about.html">About the author</a> · <a href="methodology.html">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">The rest of the set</h2>
+      <p>The other eleven calculators are in build. Tool 02, cost per dollar raised, is next — it needs the same care with definitions, because two organisations can compute it three different ways and all be technically right.</p>
+      <p class="mt-m"><a href="index.html#tools">See the full tool list →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="index.html">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="donor-retention-calculator.html">Donor retention &amp; LTV</a></li>
+          <li><a href="index.html#tools">All twelve tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About &amp; author</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="affiliate-disclosure.html">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy &amp; cookies</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
+      <p>No account needed. Nothing you type leaves your browser.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/retention-calc.js" defer></script>
+<script src="assets/calculator.js" defer></script>
+</body>
+</html>
