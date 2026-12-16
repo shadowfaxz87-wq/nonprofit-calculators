@@ -118,7 +118,7 @@
       tone: "is-mid",
       label: "No gifts at these rates",
       headline: "No gift comes out of the funnel at these inputs, so the cost is a pure loss.",
-      body: "{sends} emails at {clickRate} click-through and {giftConv} gift conversion round to fewer than one gift. Break-even needs a click rate of {beCtr}, or a gift conversion of {beGiftConv}, at {avgGift} a gift.",
+      body: "{sends} emails at {clickRate} click-through and {giftConv} of clickers giving round to fewer than one gift. Covering {cost} at {avgGift} a gift needs {giftsNeeded} gifts, so the campaign has to find that many before it costs nothing at all — from more clicks, a higher share of clickers giving, or a bigger average gift.",
       actions: [
         "<b>Test on a slice before the whole list.</b> A click rate of {clickRate} on the full file is a guess; on 2,000 names it is a measurement, and it costs a fraction of {cost}.",
         "<b>Look at the last email that worked.</b> Its subject line, its ask and its landing page are the only evidence you have. Rebuild the series from that one rather than from a template.",

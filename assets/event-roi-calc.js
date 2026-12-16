@@ -78,8 +78,8 @@
       headline: "It clears its costs, though {staff} of that margin is staff time nobody invoiced.",
       body: "Gross revenue of {gross} minus {totalCost} leaves {net}, or {costPerDollar} per dollar raised. Counted on cash costs alone it would look like {netCash}. The gap between the two numbers is the staff time the event consumed — hours that could otherwise have gone to donors who give without a ballroom.",
       actions: [
-        "<b>Decide whether the hours are worth it.</b> The event uses {staffPerNet} of staff time for every dollar of net it earns — {staff} of hours against {net} of net. If those hours are scarce in your team, an appeal to the same donors may earn more per hour.",
-        "<b>Try price before volume.</b> Break-even at this price is {beTickets} tickets against the {attendees} you are selling. Raising the ticket price by a tenth moves break-even further than selling a tenth more seats, because catering and venue costs do not follow it.",
+        "<b>Decide whether the hours are worth it.</b> The event spends {staffPerNet} of staff time for every dollar of net it earns — {staff} of payroll hours against {net} of net. If those hours are scarce in your team, an appeal to the same donors may earn more per hour.",
+        "<b>Try price before volume.</b> {ticketSentence}. Raising the price by a tenth closes that faster than selling a tenth more seats, because catering and venue costs do not follow it.",
         "<b>Keep the staff number in the file.</b> The version of this event that looks profitable on cash alone is the version that gets repeated with a smaller team next year."
       ]
     },
@@ -91,7 +91,7 @@
       body: "Cash costs of {direct} are covered by {gross} of revenue, so the invoices balance and leave {netCash}. Add {staffValue} for {staffHours} staff hours at {staffRate} an hour and the event goes to {net}. It is not a loss in the bank account — it is a loss in the only budget that is genuinely fixed, which is people's time.",
       actions: [
         "<b>Put a price on the hours before repeating it.</b> {staffValue} is what the event cost in labour. If a volunteer or intern does those hours instead, the arithmetic changes — and so does the risk if they leave.",
-        "<b>Find {beGap} of cost or revenue before next year.</b> Break-even at this price needs {beTickets} tickets; you are selling {attendees}. That is the size of the move, and sponsorship is usually the cheapest place to find it.",
+        "<b>Find {beGap} before next year.</b> That is what the event has to gain in revenue, or lose in cost, before the staff hours pay for themselves. Sponsorship is usually the cheapest place to find it; a cheaper room is the second.",
         "<b>Ask what the hours would otherwise have raised.</b> If the same staff time went into a year-end email series or major-gift visits, would it bring in more than {netCash}? That comparison, not the invoice, decides whether the event earns its place."
       ]
     },
@@ -100,10 +100,10 @@
       tone: "is-low",
       label: "Loses money before staff time",
       headline: "The event loses {loss} even before staff time is counted.",
-      body: "Revenue of {gross} does not cover {direct} of cash costs, so every attendee adds to the shortfall until the fixed costs are paid. Factor in {staffValue} of staff time and the real cost is {totalCost}, or {costPerDollar} per dollar raised. At {ticketPrice} a ticket the event needs {beTickets} attendees to break even; {attendees} are coming.",
+      body: "Revenue of {gross} does not cover {direct} of cash costs, so every extra guest adds to the shortfall until the fixed costs are paid. Factor in {staffValue} of staff time and the real cost is {totalCost}, or {costPerDollar} per dollar raised. {ticketSentence}: at {ticketPrice} a ticket it brings in {ticketRevenue}.",
       actions: [
-        "<b>Fix the fixed costs first.</b> Break-even needs {beTickets} tickets at {ticketPrice}. Below that number, no raffle or auction item rescues the night — sponsorship, a cheaper room or a smaller catering guarantee are the only levers that move it.",
-        "<b>Price the ticket above the cost per head.</b> Cash costs are {direct} for {attendees} people, about {costPerHead} each. A ticket below that makes every extra guest a loss, which is the wrong direction for a sold-out room.",
+        "<b>Fix the fixed costs first.</b> Sponsorship, a cheaper room and a smaller catering guarantee are the only levers that move a gap this size — no raffle or auction item rescues a night that loses money before it opens.",
+        "<b>Price the ticket above the cost per head.</b> Cash costs of {direct} spread over {attendees} people is about {costPerHead} a head. A ticket below that number makes every extra guest a loss, which is the wrong direction for a sold-out room.",
         "<b>Consider a different event, not a cheaper one.</b> {loss} is the size of the decision. Trimming {staffValue} of staff time does not close it; changing what the event is — a lunch, a house party, an appeal — might."
       ]
     },
@@ -112,10 +112,10 @@
       tone: "is-mid",
       label: "No revenue yet",
       headline: "There is no revenue entered, so the event is cost only.",
-      body: "Costs come to {totalCost} — {direct} cash and {staffValue} of staff time — against no ticket, sponsorship or auction revenue. Break-even at {ticketPrice} a ticket is {beTickets} attendees.",
+      body: "Costs come to {totalCost} — {direct} cash and {staffValue} of staff time — against no ticket, sponsorship or auction revenue. {ticketSentence}, and every dollar of it has to be raised before the event is worth running.",
       actions: [
         "<b>Start with the sponsorship line.</b> Money confirmed before the room is booked reduces how many tickets the event has to sell, and it is the line most events under-ask for.",
-        "<b>Set the ticket price above the cost per head.</b> At {attendees} guests the cash cost is {costPerHead} a head; a ticket under that number means every additional sale deepens the loss.",
+        "<b>Set the ticket price above the cost per head.</b> Cash costs of {direct} over {attendees} guests is {costPerHead} a head; a ticket under that number means every additional sale deepens the loss.",
         "<b>Decide what the event is for.</b> If it exists to raise money, the break-even count is the target. If it exists to steward donors, say so — and stop judging it on net revenue alone."
       ]
     }
@@ -148,8 +148,8 @@
     var revenueGrowth = toNumber(input.revenueGrowth);
     var costGrowth = toNumber(input.costGrowth);
 
-    if (isNaN(attendees) || attendees < 0) {
-      errors.attendees = "Enter the number of tickets sold or guests attending — 0 is allowed.";
+    if (isNaN(attendees) || attendees < 1) {
+      errors.attendees = "Enter the number of tickets sold or guests attending — at least one.";
     } else if (attendees > 1000000) {
       errors.attendees = "That is larger than this tool is built for.";
     }
@@ -262,12 +262,16 @@
       cashCostPerDollar: cashCostPerDollar !== null ? cents(cashCostPerDollar) : "—",
       costPerHead: costPerHead !== null ? money2(costPerHead) : "—",
       netPer: (netPerAttendee !== null ? (netPerAttendee >= 0 ? "" : "−") + money(Math.abs(netPerAttendee)) : "—"),
-      staffPerNet: staffPerNet !== null ? staffPerNet.toFixed(2) + "×" : "—",
+      staffPerNet: staffPerNet !== null ? money2(staffPerNet) : "—",
       attendees: Math.round(attendees).toLocaleString("en-US"),
       ticketPrice: money2(ticketPrice),
       beTickets: beTickets !== null ? Math.ceil(beTickets).toLocaleString("en-US") : "—",
       bePrice: bePrice !== null ? money2(bePrice) : "—",
       beGap: money(beGap),
+      ticketNeed: money(Math.max(0, need)),
+      ticketSentence: need > 0
+        ? "The ticket line has to bring in " + money(need) + " in total to cover everything else"
+        : "Sponsorship and other income already cover the full cost, so every ticket sold is surplus",
       ticketsShort: ticketsShort !== null ? Math.ceil(ticketsShort).toLocaleString("en-US") : "—"
     };
 
