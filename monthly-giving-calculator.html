@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly Giving Calculator — one-time donors to monthly, 1-year and 3-year net gain — Nonprofit Calculators</title>
+<meta name="description" content="See what happens when one-time donors switch to monthly giving: one-year and three-year net revenue against staying one-time, sustainer survival rates, and the break-even monthly gift — on the M+R Benchmarks 2026 and FEP Q4 2025 figures.">
+<link rel="canonical" href="https://nonprofitcalculators.com/monthly-giving-calculator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Monthly Giving Calculator — switch one-time donors to monthly">
+<meta property="og:description" content="One-year and three-year net revenue when one-time donors switch to monthly, sustainer survival rates, and the break-even monthly gift — sourced from M+R Benchmarks 2026 and FEP Q4 2025.">
+<meta property="og:url" content="https://nonprofitcalculators.com/monthly-giving-calculator">
+<meta property="og:image" content="https://nonprofitcalculators.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nonprofit Calculators — fundraising tools, sourced. Built by Peter’s LaB.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Monthly Giving Calculator — switch one-time donors to monthly">
+<meta name="twitter:description" content="One-year and three-year net revenue when one-time donors switch to monthly, sustainer survival rates and the break-even monthly gift.">
+<meta name="twitter:image" content="https://nonprofitcalculators.com/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Monthly Giving Switch Calculator: one-time donors to monthly giving",
+  "url": "https://nonprofitcalculators.com/monthly-giving-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Calculates the one-year and three-year net revenue of switching one-time donors to monthly giving, sustainer survival rates and the break-even monthly gift, using M+R Benchmarks 2026 and FEP Q4 2025 figures.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Peter Song", "jobTitle": "Nonprofit fundraising and marketing lead" }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/monthly-giving-calculator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many one-time donors typically switch to monthly giving?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neither the FEP nor M+R publishes a rate for one-time donors switching to monthly giving, and this site does not invent one. The calculator leaves the conversion share as your own assumption. What M+R Benchmarks 2026 does report is the result: monthly giving was 27% of all online revenue in 2025, 22% at organisations under $1M and 37% at those over $10M. Use that as a mix to compare against, not as a conversion target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the break-even monthly gift for a sustainer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-even monthly gift = annual one-time giving × (1 + one-time retention + one-time retention squared) ÷ the expected number of monthly payments over three years. On the default inputs — $183 a year from a one-time donor, M+R's 48% online one-time retention, and M+R's sustainer survival curve — a three-year sustainer makes about 22.1 monthly payments, so the break-even gift is about $14.16 a month. Below that line, three years of monthly giving earns less than the one-time giving it replaces."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a monthly donor stay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "M+R Benchmarks 2026 reports that 10% of sustainers stop giving within two months of setting up a monthly gift, 81% are still giving after seven months, and 71% are still active after a full year; a little more than half are still active after two full years. The calculator uses the published points and extends the 12-month 71% rate to 24 and 36 months (50.4% and 35.8%), which the page labels as derived."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is monthly giving better than one-time giving?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Over three years it depends on the monthly amount, the share who switch and what the one-time donor would have given anyway. At the default inputs — $25 a month, 10% of 1,000 one-time donors switching, $183 a year per one-time donor at 48% retention — three years of monthly giving is worth about $553 per donor who switches against $313 on the one-time path: a net gain of about $240 per donor, because the monthly ask clears the $14.16 break-even gift. Under the break-even gift, switching loses money over three years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What share of online revenue comes from monthly giving?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "27% of all online revenue in 2025, according to M+R Benchmarks 2026. It varies by size: 22% at organisations under $1M in annual revenue and 37% at organisations over $10M. It is a share of online revenue, not of donors, and not a target for any one campaign."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator send my numbers anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The arithmetic runs in your browser, there is no account and no server on the other end of it, and nothing you type is stored or transmitted. The one thing saved on your own device is the last result, in this browser, so the board brief generator can pick it up. The privacy page says the same thing in full."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the benchmark figures come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every figure was read on the publisher's own page in December 2026: the Fundraising Effectiveness Project's Q4 2025 report and M+R Benchmarks 2026, both covering data year 2025. The methodology page lists each source with its URL, the figures taken from it, the population they cover and the correction log."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#tools">Tools</a>
+      <a href="board-brief-generator.html">Documents</a>
+      <a href="methodology.html">Method</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span><a href="index.html#tools">Tools</a><span>/</span>04 — Monthly giving</p>
+      <p class="eyebrow"><span class="num">Tool 04</span><span class="dot">—</span><span>Monthly giving</span></p>
+      <h1>Switch one-time donors to monthly: what it earns in one year and in three</h1>
+      <p class="lede">Enter how many one-time donors you would invite, what share you think will say yes, and the monthly amount. You get one-year and three-year net revenue against leaving them one-time, the survival rate behind it, and the monthly gift at which the whole trade breaks even.</p>
+      <p class="fineprint mt-m">Data year 2025 · Benchmarks: M+R Benchmarks 2026 and FEP Q4 2025 · Reviewed 16 December 2026 · Nothing you type leaves your browser</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="calc__inputs" id="calcForm" novalidate autocomplete="off">
+
+        <fieldset class="group">
+          <legend>Your one-time donors</legend>
+
+          <div class="field">
+            <label for="f-oneTime">One-time donors you would invite</label>
+            <span class="hint" id="h-oneTime">Count people, not gifts. Everyone you would put the monthly ask in front of.</span>
+            <span class="entry">
+              <input id="f-oneTime" name="oneTime" type="number" min="1" step="1" inputmode="numeric" value="1000" aria-describedby="h-oneTime err-oneTime">
+            </span>
+            <span class="field__error" id="err-oneTime"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-annualOneTime">Average annual giving per one-time donor</label>
+            <span class="hint" id="h-annualOneTime">What one of these donors gives in a year in total. M+R puts the online one-time median at $183 (1.3 gifts).</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-annualOneTime" name="annualOneTime" type="number" min="1" step="1" inputmode="decimal" value="183" aria-describedby="h-annualOneTime err-annualOneTime">
+            </span>
+            <span class="field__error" id="err-annualOneTime"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>The monthly ask</legend>
+
+          <div class="field">
+            <label for="f-convertPct">Share who switch to monthly</label>
+            <span class="hint" id="h-convertPct">Your assumption, not a benchmark: neither M+R nor the FEP publishes a switch-over rate. Try 5% to start.</span>
+            <span class="entry entry--suffix">
+              <input id="f-convertPct" name="convertPct" type="number" min="0" max="100" step="1" inputmode="numeric" value="10" aria-describedby="h-convertPct err-convertPct">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-convertPct"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-monthlyGift">Average monthly gift</label>
+            <span class="hint" id="h-monthlyGift">One ask, one amount. The fee your platform charges is not deducted here.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-monthlyGift" name="monthlyGift" type="number" min="1" step="1" inputmode="decimal" value="25" aria-describedby="h-monthlyGift err-monthlyGift">
+            </span>
+            <span class="field__error" id="err-monthlyGift"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-oneTimeRetention">One-time donor retention, year to year</label>
+            <span class="hint" id="h-oneTimeRetention">How many one-time donors give again next year. M+R's online one-time median is 48%; the FEP's all-donor average is 43.3%.</span>
+            <span class="entry entry--suffix">
+              <input id="f-oneTimeRetention" name="oneTimeRetention" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="48" aria-describedby="h-oneTimeRetention err-oneTimeRetention">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-oneTimeRetention"></span>
+          </div>
+        </fieldset>
+
+        <div class="presets">
+          <span class="presets__label">Load a starting point</span>
+          <button type="button" class="btn-chip" data-preset="mr">Online one-time donors (M+R, 48%)</button>
+          <button type="button" class="btn-chip" data-preset="fep">All donors (FEP, 43.3%)</button>
+          <button type="button" class="btn-chip" id="clearAll">Clear</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="calc__results" id="results">
+
+        <div class="result-top">
+          <p class="result-top__label">Three-year net gain from switching</p>
+          <div class="result-top__row">
+            <span class="big big--money" id="out-net3">+$23,976</span>
+            <span class="delta delta--good" id="out-delta"><b>+$240</b>per donor who switches</span>
+          </div>
+        </div>
+
+        <dl class="minor">
+          <div>
+            <dt>Year 1 net gain</dt>
+            <dd><span id="out-net1">+$6,275</span><small>against staying one-time</small></dd>
+          </div>
+          <div>
+            <dt>Sustainers still giving at 12 months</dt>
+            <dd><span id="out-survive12">71.0%</span><small>M+R 2026: 71%</small></dd>
+          </div>
+          <div>
+            <dt>Break-even monthly gift</dt>
+            <dd><span id="out-breakeven">$14.16</span><small>your ask vs break-even</small></dd>
+          </div>
+        </dl>
+
+        <div class="verdict">
+          <span class="verdict__tier is-high" id="verdictTier">Comfortably above break-even</span>
+          <h3 id="verdictHeadline">At $25 a month, a donor who switches is worth 1.77× the break-even point.</h3>
+          <p id="verdictBody">For every donor who says yes, three years of monthly gifts — on the sector's reported survival curve — come to $553, against $313 if they stayed a one-time donor. At a 10% conversion rate across 1,000 donors, that is +$23,976 in net additional giving over three years, or +$240 per donor who switches.</p>
+          <ol id="verdictActions"></ol>
+          <p class="verdict__note">The five bands are ours, not M+R's: a reading aid set around the break-even monthly gift (within ±5%, above, and 1.5× and over). <a href="methodology.html#derived">How they are set</a></p>
+        </div>
+
+        <p class="note mt-m" id="shareNote" hidden></p>
+
+        <div class="scenario" id="scenarioBlock">
+          <h3>Three years, one cohort: stay one-time or switch</h3>
+          <p class="scenario__sub">Only the donors who switch are plotted. Their giving if they stayed one-time at <span id="chartStaySubInline">48.0% retention</span>, against the same donors giving monthly at <span id="chartMonthlySubInline">$25 a month</span>. Sustainer survival is the M+R 2026 curve; years after 12 months are a derived extension, explained below.</p>
+          <figure class="chart" id="scenarioFigure">
+            <div class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--now"><i></i>Stay one-time <em id="chartStaySub"></em></span>
+              <span class="chart__key chart__key--up"><i></i>Switch to monthly <em id="chartMonthlySub"></em></span>
+            </div>
+            <div class="chart__plot" id="scenarioPlot">
+              <svg id="scenarioChart" role="img" aria-label="Cumulative giving over three years for donors who switch to monthly giving, against the same donors staying one-time"></svg>
+              <div class="chart__tip" id="scenarioTip" hidden></div>
+            </div>
+            <figcaption class="chart__cap">Cumulative giving, years 1–3. The shaded band is the net gain in the table's last column.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Period</th>
+                  <th scope="col" class="r">Stay one-time</th>
+                  <th scope="col" class="r">Switch to monthly</th>
+                  <th scope="col" class="r">Net difference</th>
+                </tr>
+              </thead>
+              <tbody id="scenarioBody"></tbody>
+            </table>
+          </div>
+          <div class="scenario__sum" id="scenarioSum"></div>
+
+          <div class="survival-figure">
+            <h3>Still giving after…</h3>
+            <p class="scenario__sub">Share of the switchers' cohort still giving at 12, 24 and 36 months, against the one-time path at the retention you entered. Monthly survival is M+R's published curve; the 24- and 36-month points are derived by applying its 71% twelve-month rate again.</p>
+            <figure class="chart" id="survivalFigure">
+              <div class="chart__legend" aria-hidden="true">
+                <span class="chart__key chart__key--now"><i></i>One-time donors</span>
+                <span class="chart__key chart__key--up"><i></i>Monthly sustainers</span>
+              </div>
+              <div class="chart__plot" id="survivalPlot">
+                <svg id="survivalChart" role="img" aria-label="Share still giving at 12, 24 and 36 months: monthly sustainers against one-time donors"></svg>
+              </div>
+            </figure>
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th scope="col">Milestone</th>
+                    <th scope="col" class="r">One-time donors</th>
+                    <th scope="col" class="r">Monthly sustainers</th>
+                    <th scope="col" class="r">Difference</th>
+                  </tr>
+                </thead>
+                <tbody id="survivalBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary" id="summaryBlock">
+          <div class="summary__head">
+            <h4>Result summary — paste into a board paper</h4>
+            <div>
+              <span class="copied" id="copyFlag">Copied</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySummary">Copy</button>
+            </div>
+          </div>
+          <pre id="summaryText"></pre>
+          <p class="summary__next"><a id="toBoardBrief" href="board-brief-generator.html">Turn this into a one-page board brief →</a><span id="handoffNote">Carries your one-time donor file into the document generator.</span></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <a class="livebar" id="liveBar" href="#results" hidden>
+    <span class="livebar__k">3-yr net</span>
+    <b class="livebar__v" id="liveVal">—</b>
+    <span class="livebar__d" id="liveDelta"></span>
+    <span class="livebar__go">See result ↓</span>
+  </a>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The arithmetic</span></p>
+        <h2>What each number is, and what it is not.</h2>
+      </div>
+
+      <dl class="defs">
+        <div>
+          <dt>Net gain from switching</dt>
+          <dd>
+            What the donors who switch give as monthly sustainers, minus what those same donors would have given if they had stayed one-time. The comparison is like for like: only the switchers' cohort is counted, and only their giving changes.
+            <div class="formula"><b>net gain</b> = donors switching × (three-year monthly giving − three-year one-time giving)</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Expected monthly payments</dt>
+          <dd>
+            A new sustainer does not make 36 payments in three years. M+R Benchmarks 2026 reports that 10% stop within two months, 81% are still giving at seven months and 71% after a full year. Reading those points as a straight-line survival curve gives about <b>9.83 payments in year 1</b>, <b>7.18 in year 2</b> and <b>5.10 in year 3</b> — 22.1 in all. Years after the first are a derived extension: applying the 71% twelve-month rate again gives 50.4% at 24 months and 35.8% at 36 months, close to M+R's "a little more than half" after two full years.
+            <div class="formula"><b>year 1</b> = $25 × 9.83 ≈ $246 per sustainer · <b>three years</b> = $25 × 22.11 ≈ $553</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>One-time giving it replaces</dt>
+          <dd>
+            A one-time donor who gives $183 a year and returns at 48% gives $183 in year 1, $87.84 in year 2 and $42.16 in year 3 — $313 in all. The retention rate is the only thing driving the later years; the arithmetic assumes the same annual amount and no inflation.
+            <div class="formula"><b>one-time path</b> = annual giving × (1 + retention + retention²)</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Break-even monthly gift</dt>
+          <dd>
+            The monthly amount at which three years of sustainer giving exactly matches three years of one-time giving. It is the floor for a monthly ask: below it, asking a one-time donor to switch lowers what that donor gives over three years.
+            <div class="formula"><b>break-even</b> = one-time path ÷ expected monthly payments over three years</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= BENCHMARKS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>Benchmarks used</span></p>
+        <h2>The figures behind the calculation.</h2>
+        <p class="lede">Every number below was read on the publisher's own page in December 2026. Two sources measure different populations — the FEP panel counts all donors across 15,102 organisations; M+R counts online one-time donors and sustainers at organisations with digital programmes — so they are never averaged together here.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption>Monthly giving and donor retention benchmarks, data year 2025</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col" class="r">Figure</th>
+              <th scope="col">Population</th>
+              <th scope="col" class="src">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">Monthly giving, share of online revenue</td><td class="r strong">27%</td><td>M+R participants, all sizes</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Monthly giving share, organisations under $1M</td><td class="r">22%</td><td>Same, by size</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Monthly giving share, organisations over $10M</td><td class="r">37%</td><td>Same, by size</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Sustainers who stop within two months</td><td class="r">10%</td><td>New monthly gifts, M+R participants</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Sustainers still giving at 7 months</td><td class="r">81%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td class="strong">Sustainers still active at 12 months</td><td class="r strong">71%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Sustainers still active after two full years</td><td class="r">A little more than half</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Retention, online one-time donors</td><td class="r">48%</td><td>M+R participants</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Retention, online new donors</td><td class="r">24%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Retention, online prior donors</td><td class="r">66%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Annual revenue per one-time online donor</td><td class="r">$183</td><td>1.3 gifts per donor</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Change in online monthly revenue, 2025</td><td class="r">+12%</td><td>M+R participants</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Change in online one-time revenue, 2025</td><td class="r">+17%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Retention, all donors</td><td class="r">43.3%</td><td>FEP panel, 15,102 organisations</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, new donors</td><td class="r">18.9%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, repeat donors</td><td class="r">59.3%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Recapture, lapsed donors who returned</td><td class="r">3.0%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Change in dollars raised / number of donors, 2025</td><td class="r">+5.0% / −3.6%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="fineprint mt-m">One thing the table does not say: that monthly giving grew faster than one-time giving. In M+R's 2025 data one-time online revenue grew 17% and monthly revenue 12%. The case for monthly giving is retention and predictability, not a claim that every channel is shrinking.</p>
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>Sources</span></p>
+        <h2>Where the numbers came from.</h2>
+      </div>
+
+      <ol class="sources">
+        <li id="src-mr">
+          <span class="pub">M+R.</span> <em>M+R Benchmarks 2026</em>. Published 22 April 2026, reporting on 2025 activity. Figures used: monthly giving share of online revenue (all, under $1M, over $10M), sustainer survival at two, seven and twelve months and after two years, online one-time donor retention (new, prior, overall), annual revenue and gifts per one-time online donor, monthly and one-time online revenue growth.
+          <br><a href="https://mrbenchmarks.com/fundraising/" target="_blank" rel="noopener">mrbenchmarks.com/fundraising</a>
+        </li>
+        <li id="src-fep">
+          <span class="pub">Fundraising Effectiveness Project.</span> <em>2025 Q4 FEP Report</em> (quarterly report, full-year data for 2025). AFP Foundation for Philanthropy and GivingTuesday, released 21 April 2026. Dataset: 7.8M donors, $13.2B raised, 15,102 organisations. Figures used: overall retention, new and repeat donor retention, recapture rate, change in dollars and donor counts.
+          <br><a href="https://publications.fepreports.org/archive/2025-q4/" target="_blank" rel="noopener">publications.fepreports.org/archive/2025-q4</a>
+        </li>
+      </ol>
+
+      <p class="fineprint mt-m">All figures read on 16 December 2026. Where a report was revised after that date, the figure on this page may lag the publisher's latest edition — the link above is always the authority. <a href="methodology.html">Full methodology and review log</a></p>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Limits</span></p>
+        <h2>What this calculator does not know about your file.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>The conversion rate is yours.</strong> Neither the FEP nor M+R publishes a one-time-to-monthly switch rate. The share who say yes is the assumption the whole result leans on, and it is the one number on the page with no source behind it.</li>
+          <li><strong>Survival after 12 months is derived.</strong> M+R reports 71% active after a full year and "a little more than half" after two. We extend that rate to 24 and 36 months (50.4% and 35.8%) and label it derived. If your sustainers leave faster after year one, the three-year figure is too high.</li>
+          <li><strong>It assumes the monthly gift never changes.</strong> No upgrade, no lapsed-card failure, no fee deduction, no inflation. A payment that fails and is never retried simply looks like churn in real files — and that is a fixable process, not a fact about the donor.</li>
+          <li><strong>It ignores gifts a sustainer might still make once.</strong> Some monthly donors also give to a year-end appeal or a disaster. The comparison counts only the monthly stream on one side and only one-time giving on the other.</li>
+          <li><strong>The one-time path holds its rate flat.</strong> Your 48% (or 43.3%) applies every year, with no extra loss in the first year. New one-time donors usually retain worse than repeat ones — 18.9% against 59.3% in the FEP panel — so a file dominated by new donors will do worse than this model.</li>
+          <li><strong>Monthly giving's 27% share is not a target.</strong> It is monthly giving as a share of all online revenue at M+R participants in 2025. Your mix depends on your donors, your programme and how long you have been asking.</li>
+        </ul>
+        <p>None of that makes the number useless. It makes it a decision aid: the break-even gift tells you the floor, the survival curve tells you where the risk sits, and your own conversion figure is the thing to test on a hundred donors before you back it with a budget.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">E</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Seven questions about these numbers.</h2>
+      </div>
+      <div class="prose">
+        <h3>How many one-time donors typically switch to monthly giving?</h3>
+        <p>Neither the FEP nor M+R publishes a rate for one-time donors switching to monthly giving, and this site does not invent one. The calculator leaves the conversion share as your own assumption. What M+R Benchmarks 2026 does report is the result: monthly giving was 27% of all online revenue in 2025, 22% at organisations under $1M and 37% at those over $10M. Use that as a mix to compare against, not as a conversion target.</p>
+
+        <h3>What is the break-even monthly gift for a sustainer?</h3>
+        <p>Break-even monthly gift = annual one-time giving × (1 + one-time retention + one-time retention squared) ÷ the expected number of monthly payments over three years. On the default inputs — $183 a year from a one-time donor, M+R's 48% online one-time retention, and M+R's sustainer survival curve — a three-year sustainer makes about 22.1 monthly payments, so the break-even gift is about $14.16 a month. Below that line, three years of monthly giving earns less than the one-time giving it replaces.</p>
+
+        <h3>How long does a monthly donor stay?</h3>
+        <p>M+R Benchmarks 2026 reports that 10% of sustainers stop giving within two months of setting up a monthly gift, 81% are still giving after seven months, and 71% are still active after a full year; a little more than half are still active after two full years. The calculator uses the published points and extends the 12-month 71% rate to 24 and 36 months (50.4% and 35.8%), which the page labels as derived.</p>
+
+        <h3>Is monthly giving better than one-time giving?</h3>
+        <p>Over three years it depends on the monthly amount, the share who switch and what the one-time donor would have given anyway. At the default inputs — $25 a month, 10% of 1,000 one-time donors switching, $183 a year per one-time donor at 48% retention — three years of monthly giving is worth about $553 per donor who switches against $313 on the one-time path: a net gain of about $240 per donor, because the monthly ask clears the $14.16 break-even gift. Under the break-even gift, switching loses money over three years.</p>
+
+        <h3>What share of online revenue comes from monthly giving?</h3>
+        <p>27% of all online revenue in 2025, according to M+R Benchmarks 2026. It varies by size: 22% at organisations under $1M in annual revenue and 37% at organisations over $10M. It is a share of online revenue, not of donors, and not a target for any one campaign.</p>
+
+        <h3>Does the calculator send my numbers anywhere?</h3>
+        <p>No. The arithmetic runs in your browser, there is no account and no server on the other end of it, and nothing you type is stored or transmitted. The one thing saved on your own device is the last result, in this browser, so the board brief generator can pick it up. The privacy page says the same thing in full.</p>
+
+        <h3>Where do the benchmark figures come from?</h3>
+        <p>Every figure was read on the publisher's own page in December 2026: the Fundraising Effectiveness Project's Q4 2025 report and M+R Benchmarks 2026, both covering data year 2025. The methodology page lists each source with its URL, the figures taken from it, the population they cover and the correction log.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. The monthly ask was the most reliable line in my budget and the hardest to forecast, because a sustainer's value depends on a survival curve nobody printed beside the sign-up form. This page puts the curve next to the arithmetic.</p>
+          <p class="meta">Reviewed 16 December 2026 · <a href="about.html">About the author</a> · <a href="methodology.html">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">Follow the same donors into the next tool</h2>
+      <p>If monthly giving holds at 71% after a year and one-time donors at 48%, the gap is the whole argument. See what a campaign that acquires new donors has to earn back in <a href="donor-ltv-calculator.html">Donor lifetime value &amp; campaign payback</a>, or put last year's donor file against the FEP panel in <a href="donor-retention-calculator.html">Donor retention, churn &amp; lifetime value</a>.</p>
+      <p class="mt-m"><a href="index.html#tools">See the full tool list →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="index.html">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="donor-retention-calculator.html">Donor retention &amp; LTV</a></li>
+          <li><a href="monthly-giving-calculator.html">Monthly giving switch</a></li>
+          <li><a href="donor-ltv-calculator.html">Donor LTV &amp; campaign payback</a></li>
+          <li><a href="board-brief-generator.html">Board brief &amp; donor letters</a></li>
+          <li><a href="index.html#tools">All twelve tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About &amp; author</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="affiliate-disclosure.html">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy &amp; cookies</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
+      <p>No account needed. Nothing you type leaves your browser.</p>
+      <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/monthly-giving-calc.js" defer></script>
+<script src="assets/monthly-giving.js" defer></script>
+</body>
+</html>

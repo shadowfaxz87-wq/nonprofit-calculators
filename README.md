@@ -15,12 +15,17 @@ preview; copying, downloading or printing is free three times a day.
 ```
 index.html                       home + tool roadmap
 donor-retention-calculator.html  Tool 01 (calculator)
+monthly-giving-calculator.html   Tool 04 (monthly giving switch)
+donor-ltv-calculator.html        Tool 12 (donor LTV & campaign payback)
 board-brief-generator.html       Document tool 01 (board brief + donor letters)
 methodology.html                 review rules, sources, correction log
 about.html  privacy.html  terms.html  affiliate-disclosure.html
 404.html  robots.txt  sitemap.xml  .nojekyll  CNAME
 assets/style.css  assets/site.js  assets/retention-calc.js  assets/calculator.js
+assets/monthly-giving-calc.js  assets/monthly-giving.js
+assets/donor-ltv-calc.js  assets/donor-ltv.js
 assets/generator-doc.js  assets/generator.js  assets/exports-gate.js
+assets/og.png  assets/favicon.svg  assets/favicon.png  assets/apple-touch-icon.png
 assets/logo/                     Peter's LaB. logo SVG set (not used on pages;
                                  the footer carries the name as text)
 <slug>/index.html                same page, served for the extensionless /<slug> URL

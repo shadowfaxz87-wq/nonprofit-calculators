@@ -11,8 +11,17 @@
 <meta property="og:title" content="Nonprofit Calculators — the arithmetic behind fundraising">
 <meta property="og:description" content="Free calculators for the numbers a fundraising team checks every month. Every benchmark quoted from the report it came from.">
 <meta property="og:url" content="https://nonprofitcalculators.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://nonprofitcalculators.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nonprofit Calculators — fundraising tools, sourced. Built by Peter’s LaB.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nonprofit Calculators — the arithmetic behind fundraising">
+<meta name="twitter:description" content="Free calculators for the numbers a fundraising team checks every month. Every benchmark quoted from the report it came from.">
+<meta name="twitter:image" content="https://nonprofitcalculators.com/assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,6 +45,24 @@
       "@type": "WebApplication",
       "name": "Donor Retention, Churn & Donor Lifetime Value Calculator",
       "url": "https://nonprofitcalculators.com/donor-retention-calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Monthly Giving Switch Calculator: one-time donors to monthly giving",
+      "url": "https://nonprofitcalculators.com/monthly-giving-calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Donor Lifetime Value, Campaign ROI & CAC Payback Calculator",
+      "url": "https://nonprofitcalculators.com/donor-ltv-calculator",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any browser",
       "isAccessibleForFree": true,
@@ -84,7 +111,7 @@
       <div>
         <p class="eyebrow"><span>Independent tools for small fundraising teams</span></p>
         <h1>Fundraising arithmetic, done in the open.</h1>
-        <p class="lede">Free calculators for the numbers a fundraising team checks every month — retention, churn, lifetime value — and the document drafts that carry them into a board meeting or a donor's inbox. Every benchmark is quoted from the report it came from, with the edition and the data year attached, so you can check the arithmetic yourself.</p>
+        <p class="lede">Free calculators for the numbers a fundraising team checks every month — retention, churn, lifetime value, monthly giving and campaign payback — and the document drafts that carry them into a board meeting or a donor's inbox. Every benchmark is quoted from the report it came from, with the edition and the data year attached, so you can check the arithmetic yourself.</p>
         <p class="fineprint mt-m">No account. Three free exports a day, no sign-up. Nothing you type leaves your browser.</p>
       </div>
 
@@ -126,7 +153,7 @@
       <div class="section-head">
         <p class="eyebrow"><span class="num">02</span><span class="dot">—</span><span>The tools</span></p>
         <h2>Twelve calculators, one at a time.</h2>
-        <p class="lede">Tool 01 is live. The rest are being built and tested against the same standard: a primary source for every figure, a written method, and a reviewer's name on the page. Nothing is published to fill a gap.</p>
+        <p class="lede">Tools 01, 04 and 12 are live. The rest are being built and tested against the same standard: a primary source for every figure, a written method, and a reviewer's name on the page. Nothing is published to fill a gap.</p>
       </div>
 
       <ol class="tools">
@@ -167,15 +194,15 @@
         </li>
 
         <li>
-          <div class="tool tool--planned">
+          <a class="tool tool--live" href="monthly-giving-calculator.html">
             <span class="tool__no">04</span>
             <span>
-              <span class="tool__title">Monthly giving revenue &amp; churn</span>
-              <span class="tool__desc">Sustainer file growth, monthly attrition and what a monthly programme actually produces in its second and third year.</span>
-              <span class="tool__meta">New sustainers · cancellations · monthly amount</span>
+              <span class="tool__title">Monthly giving switch &amp; survival</span>
+              <span class="tool__desc">What one-time donors earn as monthly sustainers in year 1 and over 3 years, how many are still giving after a year, and the monthly gift at which the switch breaks even.</span>
+              <span class="tool__meta">One-time donors · conversion share · monthly gift</span>
             </span>
-            <span class="status">Planned</span>
-          </div>
+            <span class="status status--live">Live</span>
+          </a>
         </li>
 
         <li>
@@ -263,15 +290,15 @@
         </li>
 
         <li>
-          <div class="tool tool--planned">
+          <a class="tool tool--live" href="donor-ltv-calculator.html">
             <span class="tool__no">12</span>
             <span>
-              <span class="tool__title">Donor lifetime value by segment</span>
-              <span class="tool__desc">Lifetime value split by gift band, channel and first-year retention, so acquisition spend goes where it pays back.</span>
-              <span class="tool__meta">Segment counts · annual value · retention</span>
+              <span class="tool__title">Donor lifetime value &amp; campaign payback</span>
+              <span class="tool__desc">What a donor is worth over their giving life, what it cost to acquire them, the return on the campaign and the month the cost is recovered.</span>
+              <span class="tool__meta">Campaign cost · donors acquired · retention</span>
             </span>
-            <span class="status">Planned</span>
-          </div>
+            <span class="status status--live">Live</span>
+          </a>
         </li>
       </ol>
     </div>
@@ -398,6 +425,8 @@
         <h4>Tools</h4>
         <ul>
           <li><a href="donor-retention-calculator.html">Donor retention &amp; LTV</a></li>
+          <li><a href="monthly-giving-calculator.html">Monthly giving switch</a></li>
+          <li><a href="donor-ltv-calculator.html">Donor LTV &amp; campaign payback</a></li>
           <li><a href="board-brief-generator.html">Board brief &amp; donor letters</a></li>
           <li><a href="index.html#tools">All twelve tools</a></li>
         </ul>

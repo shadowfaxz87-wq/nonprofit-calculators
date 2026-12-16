@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donor Lifetime Value &amp; CAC Payback Calculator — campaign ROI for nonprofits — Nonprofit Calculators</title>
+<meta name="description" content="Work out donor lifetime value, the cost to acquire a donor, LTV:CAC, campaign ROI and the month the cost is recovered (CAC payback) — with the retention rates from FEP Q4 2025 and M+R Benchmarks 2026 on the page.">
+<link rel="canonical" href="https://nonprofitcalculators.com/donor-ltv-calculator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Donor Lifetime Value &amp; CAC Payback Calculator">
+<meta property="og:description" content="Donor lifetime value, cost per donor, LTV:CAC, campaign ROI and the CAC payback period — on the FEP Q4 2025 and M+R Benchmarks 2026 retention rates.">
+<meta property="og:url" content="https://nonprofitcalculators.com/donor-ltv-calculator">
+<meta property="og:image" content="https://nonprofitcalculators.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nonprofit Calculators — fundraising tools, sourced. Built by Peter’s LaB.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Donor Lifetime Value &amp; CAC Payback Calculator">
+<meta name="twitter:description" content="Donor lifetime value, cost per donor, LTV:CAC, campaign ROI and the CAC payback period — on the FEP Q4 2025 and M+R Benchmarks 2026 retention rates.">
+<meta name="twitter:image" content="https://nonprofitcalculators.com/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Donor Lifetime Value, Campaign ROI & CAC Payback Calculator",
+  "url": "https://nonprofitcalculators.com/donor-ltv-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Calculates donor lifetime value, cost to acquire a donor, LTV:CAC, campaign ROI and the CAC payback period from a campaign's spend, donors acquired and retention assumptions, using FEP Q4 2025 and M+R Benchmarks 2026 figures.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Peter Song", "jobTitle": "Nonprofit fundraising and marketing lead" }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/donor-ltv-calculator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is donor lifetime value (LTV)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "What a donor is expected to give over their whole relationship with you. This calculator uses the FEP Q4 2025 retention rates: a new donor gives again the next year with probability 18.9%, and once they are a repeat donor they keep giving at 59.3% a year. That makes expected giving life 1 + 0.189 ÷ (1 − 0.593) = 1.46 years. At $141 a gift and 1.3 gifts a year ($183.30), lifetime value is about $268 per donor, before any ongoing cost and before the cost to acquire them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good LTV:CAC ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neither the Fundraising Effectiveness Project, M+R Benchmarks nor Giving USA publishes a cost to acquire a donor or a lifetime value in dollars, so this site does not quote a sector benchmark for the ratio. The calculator shows your ratio and your payback period. The payback bands it uses — inside 12, 24 or 36 months — are ours, a reading aid, and the page says so."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is CAC payback calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cost to acquire a donor (campaign cost ÷ donors acquired) divided by the net giving that arrives each year. The calculator walks the yearly expected giving — the first year in full, then 18.9% renewal, then 59.3% a year — and finds the month the cumulative net giving per donor reaches the acquisition cost. On the default inputs: $12,000 ÷ 150 donors = $80 to acquire a donor, against $183.30 in the first year, so payback comes in 5.2 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What retention rates should I use for new donors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FEP Q4 2025 report gives 18.9% new-donor retention, 59.3% repeat-donor retention and 43.3% overall in its 2025 panel of 15,102 organisations. M+R Benchmarks 2026 gives 24% for online new donors, 66% for online prior donors and 48% overall for online one-time donors. Pick the population that matches your campaign: the two sources are never averaged here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a campaign cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Whatever you spent to acquire these donors: media, agency and production, platform fees, and any staff time you would not have spent otherwise. Whatever you include, keep the definition the same from campaign to campaign, or the cost per donor cannot be compared."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator send my numbers anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The arithmetic runs in your browser, there is no account and no server on the other end of it, and nothing you type is stored or transmitted — this calculator does not even save the result to your device. The privacy page says the same thing in full."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the benchmark figures come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every figure was read on the publisher's own page in December 2026: the Fundraising Effectiveness Project's Q4 2025 report and M+R Benchmarks 2026, both covering data year 2025. The methodology page lists each source with its URL, the figures taken from it, the population they cover and the correction log."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#tools">Tools</a>
+      <a href="board-brief-generator.html">Documents</a>
+      <a href="methodology.html">Method</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span><a href="index.html#tools">Tools</a><span>/</span>12 — Donor lifetime value</p>
+      <p class="eyebrow"><span class="num">Tool 12</span><span class="dot">—</span><span>Donor lifetime value</span></p>
+      <h1>Donor lifetime value, campaign ROI and the month the cost comes back</h1>
+      <p class="lede">Enter what the campaign cost, how many donors it acquired, the average gift and the two retention rates. You get the lifetime value of one donor, what it cost to acquire them, the return on the campaign — and the month the cost is recovered.</p>
+      <p class="fineprint mt-m">Data year 2025 · Benchmarks: FEP Q4 2025 and M+R Benchmarks 2026 · Reviewed 16 December 2026 · Nothing you type leaves your browser</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="calc__inputs" id="calcForm" novalidate autocomplete="off">
+
+        <fieldset class="group">
+          <legend>The campaign</legend>
+
+          <div class="field">
+            <label for="f-campaignCost">Campaign or acquisition spend</label>
+            <span class="hint" id="h-campaignCost">What you spent to acquire these donors: media, production, platform fees, staff time. Keep the definition the same each time.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-campaignCost" name="campaignCost" type="number" min="1" step="1" inputmode="decimal" value="12000" aria-describedby="h-campaignCost err-campaignCost">
+            </span>
+            <span class="field__error" id="err-campaignCost"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-donorsAcquired">Donors acquired</label>
+            <span class="hint" id="h-donorsAcquired">People who made a first gift and count in your donor file. Not page views or sign-ups.</span>
+            <span class="entry">
+              <input id="f-donorsAcquired" name="donorsAcquired" type="number" min="1" step="1" inputmode="numeric" value="150" aria-describedby="h-donorsAcquired err-donorsAcquired">
+            </span>
+            <span class="field__error" id="err-donorsAcquired"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>What a donor gives</legend>
+
+          <div class="field">
+            <label for="f-avgGift">Average gift</label>
+            <span class="hint" id="h-avgGift">One gift, not the yearly total. M+R's 2025 average was $168 on desktop and $88 on mobile.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-avgGift" name="avgGift" type="number" min="1" step="1" inputmode="decimal" value="141" aria-describedby="h-avgGift err-avgGift">
+            </span>
+            <span class="field__error" id="err-avgGift"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-gifts">Gifts per donor per year</label>
+            <span class="hint" id="h-gifts">1.0 for a single year-end gift. M+R's online one-time donors gave 1.3 times a year in 2025.</span>
+            <span class="entry">
+              <input id="f-gifts" name="gifts" type="number" min="0.1" max="24" step="0.1" inputmode="decimal" value="1.3" aria-describedby="h-gifts err-gifts">
+            </span>
+            <span class="field__error" id="err-gifts"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-newRetention">New-donor retention, first renewal</label>
+            <span class="hint" id="h-newRetention">Share of new donors who give again the next year. FEP Q4 2025: 18.9%. M+R online: 24%.</span>
+            <span class="entry entry--suffix">
+              <input id="f-newRetention" name="newRetention" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="18.9" aria-describedby="h-newRetention err-newRetention">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-newRetention"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-repeatRetention">Repeat-donor retention, year to year</label>
+            <span class="hint" id="h-repeatRetention">Share of repeating donors who keep giving each year after that. FEP Q4 2025: 59.3%. M+R online prior donors: 66%.</span>
+            <span class="entry entry--suffix">
+              <input id="f-repeatRetention" name="repeatRetention" type="number" min="0" max="99.9" step="0.1" inputmode="decimal" value="59.3" aria-describedby="h-repeatRetention err-repeatRetention">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-repeatRetention"></span>
+          </div>
+        </fieldset>
+
+        <div class="optional-wrap">
+          <details class="optional">
+            <summary>Optional: ongoing cost per donor</summary>
+
+            <fieldset class="group">
+              <legend>What it costs to keep a donor</legend>
+
+              <div class="field">
+                <label for="f-ongoingCost">Ongoing cost per donor per year</label>
+                <span class="hint" id="h-ongoingCost">Receipts, appeals, stewardship and platform fees per active donor. Leave at 0 to compare with gross giving.</span>
+                <span class="entry entry--prefix">
+                  <span class="affix affix--pre">$</span>
+                  <input id="f-ongoingCost" name="ongoingCost" type="number" min="0" step="1" inputmode="decimal" value="0" aria-describedby="h-ongoingCost err-ongoingCost">
+                </span>
+                <span class="field__error" id="err-ongoingCost"></span>
+              </div>
+            </fieldset>
+          </details>
+        </div>
+
+        <div class="presets">
+          <span class="presets__label">Load a starting point</span>
+          <button type="button" class="btn-chip" data-preset="sector">Sector average (FEP)</button>
+          <button type="button" class="btn-chip" data-preset="online">Online one-time donors (M+R)</button>
+          <button type="button" class="btn-chip" id="clearAll">Clear</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="calc__results" id="results">
+
+        <div class="result-top">
+          <p class="result-top__label">Donor lifetime value (net of ongoing cost)</p>
+          <div class="result-top__row">
+            <span class="big big--money" id="out-ltv">$268</span>
+            <span class="delta delta--good" id="out-delta"><b>3.36×</b>return on cost to acquire</span>
+          </div>
+        </div>
+
+        <dl class="minor">
+          <div>
+            <dt>Cost to acquire a donor</dt>
+            <dd><span id="out-cac">$80</span><small id="out-cac-label">per donor · $12,000 ÷ 150</small></dd>
+          </div>
+          <div>
+            <dt>CAC payback</dt>
+            <dd><span id="out-payback">5.2 months</span><small id="out-payback-label">to recover the cost to acquire</small></dd>
+          </div>
+          <div>
+            <dt>Campaign ROI</dt>
+            <dd><span id="out-roi">+236%</span><small id="out-roi-label">on $12,000 spent</small></dd>
+          </div>
+        </dl>
+
+        <div class="verdict">
+          <span class="verdict__tier is-high" id="verdictTier">Pays back inside a year</span>
+          <h3 id="verdictHeadline">The cost of this campaign comes back in 5.2 months — inside the first year.</h3>
+          <p id="verdictBody">Each donor costs $80 to acquire and is worth $268 in giving over their expected life, net of $0 a year in ongoing cost. The campaign spends $12,000, brings in 150 donors, and returns $28,263 more than it cost — a +236% return.</p>
+          <ol id="verdictActions"></ol>
+          <p class="verdict__note">The five bands are ours, not the FEP's or M+R's: a reading aid set at payback inside 12, 24 and 36 months. Neither body publishes an acquisition-cost benchmark. <a href="methodology.html#derived">How they are set</a></p>
+        </div>
+
+        <p class="note mt-m" id="benchmarkNote" hidden></p>
+
+        <div class="scenario" id="scenarioBlock">
+          <h3>Does the campaign earn back what it cost?</h3>
+          <p class="scenario__sub">Cumulative net giving per donor, spread evenly across each year at the retention rates you entered, against the cost of acquiring one donor. The point where the line crosses the CAC line is the payback month.</p>
+          <figure class="chart" id="scenarioFigure">
+            <div class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--up"><i></i>Cumulative net giving per donor</span>
+              <span class="chart__key chart__key--cac"><i></i>Cost to acquire <em id="chartCacLabel"></em></span>
+            </div>
+            <div class="chart__plot" id="ltvPlot">
+              <svg id="ltvChart" role="img" aria-label="Cumulative net giving per donor against the cost to acquire a donor, with the payback point marked"></svg>
+              <div class="chart__tip" id="ltvTip" hidden></div>
+            </div>
+            <figcaption class="chart__cap">Net giving is after any ongoing cost per donor you entered. Undiscounted.</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Year</th>
+                  <th scope="col" class="r">Still giving</th>
+                  <th scope="col" class="r">Expected giving per donor</th>
+                  <th scope="col" class="r">Cumulative net per donor</th>
+                </tr>
+              </thead>
+              <tbody id="ltvBody"></tbody>
+            </table>
+          </div>
+          <div class="scenario__sum" id="scenarioSum"></div>
+        </div>
+
+        <div class="summary" id="summaryBlock">
+          <div class="summary__head">
+            <h4>Result summary — paste into a board paper</h4>
+            <div>
+              <span class="copied" id="copyFlag">Copied</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySummary">Copy</button>
+            </div>
+          </div>
+          <pre id="summaryText"></pre>
+          <p class="summary__next"><a id="toBoardBrief" href="board-brief-generator.html">Turn this into a one-page board brief →</a><span>Opens the document generator. The board brief is built from last year's donor counts, which you enter there — the campaign figures on this page stay on this page.</span></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <a class="livebar" id="liveBar" href="#results" hidden>
+    <span class="livebar__k">LTV</span>
+    <b class="livebar__v" id="liveVal">—</b>
+    <span class="livebar__d" id="liveDelta"></span>
+    <span class="livebar__go">See result ↓</span>
+  </a>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The arithmetic</span></p>
+        <h2>What each number is, and what it is not.</h2>
+      </div>
+
+      <dl class="defs">
+        <div>
+          <dt>Donor lifetime value (LTV)</dt>
+          <dd>
+            What one newly acquired donor is expected to give over the whole relationship. Year 1 is certain — the gift has been made. Year 2 arrives only if the new donor gives again, which the FEP's 2025 panel puts at 18.9%; from then on each year is kept at the repeat-donor rate of 59.3%. That makes the expected giving life 1 + 0.189 ÷ (1 − 0.593) = 1.46 years. Subtract any ongoing cost per active donor before calling the result net.
+            <div class="formula"><b>lifetime value</b> = (average gift × gifts per year − ongoing cost) × (1 + new-donor retention ÷ (1 − repeat-donor retention))</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Cost to acquire a donor (CAC)</dt>
+          <dd>
+            What the campaign spent for each donor it actually acquired. It is a simple division, and it is only as honest as the definition of the spend: media and production belong in it, and so does the staff time that would not otherwise have been spent.
+            <div class="formula"><b>CAC</b> = campaign cost ÷ donors acquired</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>LTV : CAC</dt>
+          <dd>
+            Lifetime value divided by the cost to acquire one donor. A ratio of 1.0× means the donor returns exactly what it cost to find them, over the whole relationship and before any ongoing cost — break-even, not success. The ratio says nothing about when the money comes back; the next line does.
+            <div class="formula"><b>LTV : CAC</b> = net lifetime value ÷ cost to acquire a donor</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>CAC payback period</dt>
+          <dd>
+            How long it takes for one donor's cumulative net giving to equal what it cost to acquire them. The calculator walks the expected giving year by year and interpolates the month the cumulative line reaches CAC. Money spent now and given back over years costs something in between, so a payback in months is not the same thing as a profit today.
+            <div class="formula"><b>payback</b> = the month cumulative net giving per donor reaches CAC</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Campaign ROI</dt>
+          <dd>
+            The campaign's whole expected net return against its spend, undiscounted and spread over the donor's lifetime: total net giving from all acquired donors, minus the campaign cost, divided by the campaign cost. It is a lifetime figure, not this year's budget result.
+            <div class="formula"><b>ROI</b> = (net lifetime value × donors acquired − campaign cost) ÷ campaign cost × 100</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= BENCHMARKS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>Benchmarks used</span></p>
+        <h2>The figures behind the calculation.</h2>
+        <p class="lede">Every number below was read on the publisher's own page in December 2026. Neither the FEP, M+R nor Giving USA publishes a sector lifetime value in dollars or a cost to acquire a donor — this site does not invent either. Those two figures are yours to enter; the retention rates and giving levels underneath them are quoted.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption>Donor retention and giving benchmarks, data year 2025</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col" class="r">Figure</th>
+              <th scope="col">Population</th>
+              <th scope="col" class="src">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">Retention, new donors</td><td class="r strong">18.9%</td><td>FEP panel, 15,102 organisations</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td class="strong">Retention, repeat donors</td><td class="r strong">59.3%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, all donors</td><td class="r">43.3%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Recapture, lapsed donors who returned</td><td class="r">3.0%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $1–$100</td><td class="r">31.3%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $101–$500</td><td class="r">49.7%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $501–$5K</td><td class="r">61.7%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $5K–$50K</td><td class="r">66.9%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, donors giving $50K+</td><td class="r">69.5%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Change in dollars raised / number of donors</td><td class="r">+5.0% / −3.6%</td><td>Same panel</td><td class="src">FEP Q4 2025</td></tr>
+            <tr><td>Retention, online new donors</td><td class="r">24%</td><td>M+R participants</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Retention, online prior donors</td><td class="r">66%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Retention, online one-time donors</td><td class="r">48%</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Annual revenue per one-time online donor</td><td class="r">$183</td><td>1.3 gifts per donor</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Average gift, desktop / mobile</td><td class="r">$168 / $88</td><td>M+R participants</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Donation page conversion, desktop / mobile</td><td class="r">11% / 8%</td><td>Visitors to a primary donation page</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Website visitors who made a donation</td><td class="r">1.6%</td><td>All traffic sources</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Revenue per website visitor</td><td class="r">$1.33</td><td>Same</td><td class="src">M+R 2026</td></tr>
+            <tr><td>Share of online revenue received in December</td><td class="r">37%</td><td>M+R participants</td><td class="src">M+R 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="fineprint mt-m">The two sources count different populations: the FEP panel covers all donors at US nonprofits receiving $5,000–$25M in gifts, while M+R covers online one-time donors at organisations with digital programmes. They are never averaged here — pick the one that looks like your file.</p>
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>Sources</span></p>
+        <h2>Where the numbers came from.</h2>
+      </div>
+
+      <ol class="sources">
+        <li id="src-fep">
+          <span class="pub">Fundraising Effectiveness Project.</span> <em>2025 Q4 FEP Report</em> (quarterly report, full-year data for 2025). AFP Foundation for Philanthropy and GivingTuesday, released 21 April 2026. Dataset: 7.8M donors, $13.2B raised, 15,102 organisations. Figures used: overall retention, new and repeat donor retention, recapture rate, retention by gift-size band, change in dollars and donor counts.
+          <br><a href="https://publications.fepreports.org/archive/2025-q4/" target="_blank" rel="noopener">publications.fepreports.org/archive/2025-q4</a>
+        </li>
+        <li id="src-mr">
+          <span class="pub">M+R.</span> <em>M+R Benchmarks 2026</em>. Published 22 April 2026, reporting on 2025 activity. Figures used: online retention (new, prior, overall), annual revenue and gifts per one-time online donor, average gift by device, donation page conversion, website visitor donation rate and revenue per visitor, December share of online revenue.
+          <br><a href="https://mrbenchmarks.com/fundraising/" target="_blank" rel="noopener">mrbenchmarks.com/fundraising</a>
+        </li>
+      </ol>
+
+      <p class="fineprint mt-m">All figures read on 16 December 2026. Where a report was revised after that date, the figure on this page may lag the publisher's latest edition — the link above is always the authority. <a href="methodology.html">Full methodology and review log</a></p>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Limits</span></p>
+        <h2>What this calculator does not know about your campaign.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>There is no sector benchmark for CAC.</strong> The FEP, M+R and Giving USA publish retention and giving, not what it costs to acquire a donor. The cost and the return are both your inputs; the thousand-dollar question is whether your definition of campaign cost is complete.</li>
+          <li><strong>It assumes the first renewal is your new-donor rate and everything after is the repeat rate.</strong> The FEP's 18.9% and 59.3% are panel averages for all donors. A campaign that acquires donors in December, or through a different channel, will not land on both.</li>
+          <li><strong>It holds the gift flat.</strong> No inflation, no upgrades, no lapse in giving. It also ignores bequests, major gifts and donor-advised fund grants — real sources of lifetime value, and none of them predictable from a $141 first gift.</li>
+          <li><strong>It discounts nothing.</strong> A dollar given in year five counts the same as a dollar today. At any realistic discount rate the lifetime value falls and the payback moves later, never earlier.</li>
+          <li><strong>It takes the campaign at its word on attribution.</strong> Donors who would have given anyway, or who came through an organic search on the same day, are counted here as acquired. Matched-control groups are the honest test; this calculator cannot supply one.</li>
+          <li><strong>Ongoing cost is a flat amount per active donor.</strong> Real stewardship costs are lumpy — a renewal appeal, a receipt, a thank-you call — and are rarely counted per donor the same way twice. Leave the field at 0 to compare with gross giving.</li>
+        </ul>
+        <p>None of that makes the number useless. It makes it a discipline: put your own cost per donor beside the sector's retention, and the argument about whether a campaign is worth repeating becomes a sum instead of an opinion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">E</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Seven questions about these numbers.</h2>
+      </div>
+      <div class="prose">
+        <h3>What is donor lifetime value (LTV)?</h3>
+        <p>What a donor is expected to give over their whole relationship with you. This calculator uses the FEP Q4 2025 retention rates: a new donor gives again the next year with probability 18.9%, and once they are a repeat donor they keep giving at 59.3% a year. That makes expected giving life 1 + 0.189 ÷ (1 − 0.593) = 1.46 years. At $141 a gift and 1.3 gifts a year ($183.30), lifetime value is about $268 per donor, before any ongoing cost and before the cost to acquire them.</p>
+
+        <h3>What is a good LTV:CAC ratio?</h3>
+        <p>Neither the Fundraising Effectiveness Project, M+R Benchmarks nor Giving USA publishes a cost to acquire a donor or a lifetime value in dollars, so this site does not quote a sector benchmark for the ratio. The calculator shows your ratio and your payback period. The payback bands it uses — inside 12, 24 or 36 months — are ours, a reading aid, and the page says so.</p>
+
+        <h3>How is CAC payback calculated?</h3>
+        <p>Cost to acquire a donor (campaign cost ÷ donors acquired) divided by the net giving that arrives each year. The calculator walks the yearly expected giving — the first year in full, then 18.9% renewal, then 59.3% a year — and finds the month the cumulative net giving per donor reaches the acquisition cost. On the default inputs: $12,000 ÷ 150 donors = $80 to acquire a donor, against $183.30 in the first year, so payback comes in 5.2 months.</p>
+
+        <h3>What retention rates should I use for new donors?</h3>
+        <p>The FEP Q4 2025 report gives 18.9% new-donor retention, 59.3% repeat-donor retention and 43.3% overall in its 2025 panel of 15,102 organisations. M+R Benchmarks 2026 gives 24% for online new donors, 66% for online prior donors and 48% overall for online one-time donors. Pick the population that matches your campaign: the two sources are never averaged here.</p>
+
+        <h3>What counts as a campaign cost?</h3>
+        <p>Whatever you spent to acquire these donors: media, agency and production, platform fees, and any staff time you would not have spent otherwise. Whatever you include, keep the definition the same from campaign to campaign, or the cost per donor cannot be compared.</p>
+
+        <h3>Does the calculator send my numbers anywhere?</h3>
+        <p>No. The arithmetic runs in your browser, there is no account and no server on the other end of it, and nothing you type is stored or transmitted — this calculator does not even save the result to your device. The privacy page says the same thing in full.</p>
+
+        <h3>Where do the benchmark figures come from?</h3>
+        <p>Every figure was read on the publisher's own page in December 2026: the Fundraising Effectiveness Project's Q4 2025 report and M+R Benchmarks 2026, both covering data year 2025. The methodology page lists each source with its URL, the figures taken from it, the population they cover and the correction log.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. The number that settled acquisition arguments in my budget was never lifetime value; it was the month the cost came back. This calculator puts that month on the page, next to the retention rates it depends on.</p>
+          <p class="meta">Reviewed 16 December 2026 · <a href="about.html">About the author</a> · <a href="methodology.html">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">The same numbers, from the other side</h2>
+      <p>A new donor who returns at 18.9% and a repeat donor who returns at 59.3% are the two ends of the retention question. See your whole file against the FEP panel in <a href="donor-retention-calculator.html">Donor retention, churn &amp; lifetime value</a>, or price the switch to monthly giving in <a href="monthly-giving-calculator.html">Monthly giving switch</a>.</p>
+      <p class="mt-m"><a href="index.html#tools">See the full tool list →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="index.html">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="donor-retention-calculator.html">Donor retention &amp; LTV</a></li>
+          <li><a href="monthly-giving-calculator.html">Monthly giving switch</a></li>
+          <li><a href="donor-ltv-calculator.html">Donor LTV &amp; campaign payback</a></li>
+          <li><a href="board-brief-generator.html">Board brief &amp; donor letters</a></li>
+          <li><a href="index.html#tools">All twelve tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About &amp; author</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="affiliate-disclosure.html">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy &amp; cookies</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
+      <p>No account needed. Nothing you type leaves your browser.</p>
+      <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/donor-ltv-calc.js" defer></script>
+<script src="assets/donor-ltv.js" defer></script>
+</body>
+</html>

@@ -1976,3 +1976,26 @@ ol.sources li::before { font-family: var(--serif); font-size: 1rem; border: 0; w
 .gate__row input:hover { border-color: var(--ink-2); }
 .gate__row input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(28, 75, 60, 0.16); }
 .gate__fine, .unlockline { font-family: var(--sans); font-size: 12.5px; line-height: 1.62; }
+
+/* --- Long-tail calculators: monthly giving switch, donor LTV & payback ----
+   Charts, tags and table cells used by /monthly-giving-calculator and
+   /donor-ltv-calculator. Built on the same tokens as the layer above. */
+
+.c-cac { stroke: var(--brick); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.c-cac-label { font: 500 11.5px var(--sans); fill: var(--brick); }
+.c-payback-line { stroke: var(--green); stroke-width: 1; stroke-dasharray: 2 3; }
+.c-payback-dot { fill: var(--green); stroke: var(--paper); stroke-width: 2; }
+.c-payback-label { font: 500 11.5px var(--sans); fill: var(--green-deep); }
+.c-end--inside { font-size: 13px; }
+.chart__key--cac i { background: repeating-linear-gradient(90deg, var(--brick) 0 5px, transparent 5px 8px); }
+table.data td.plus { color: var(--green-deep); font-weight: 600; }
+table.data td.minus { color: var(--brick); font-weight: 600; }
+.pb-tag {
+  display: inline-block; font: 600 11px/1.2 var(--sans); letter-spacing: 0;
+  color: var(--green-deep); background: var(--green-wash); border: 1px solid #BCD0C2;
+  padding: 2px 6px; border-radius: 2px; margin-left: 6px; vertical-align: 1px;
+}
+.scenario__sub strong { color: var(--ink); font-weight: 600; }
+.survival-figure { margin-top: 20px; }
+.big--money { font-size: clamp(3rem, 6.6vw, 5.2rem); letter-spacing: -0.035em; }
+@media (max-width: 560px) { .big--money { font-size: 3.35rem; } }
