@@ -6,9 +6,9 @@ measured against the FEP and M+R benchmarks and quoting every figure from the
 report it came from; plus a board brief and donor-letter generator built from
 the same numbers.
 
-Everything runs in the browser: no account, no server, nothing typed into a
-calculator or a draft leaves the page. Document drafts are free to write and
-preview; copying, downloading or printing is free three times a day.
+Everything runs in the browser: no account, no server, calculator inputs
+stay in your browser. Document drafts are free to write and preview;
+copying, downloading or printing is free three times a day.
 
 ## Structure
 
