@@ -100,6 +100,14 @@
             setStatus(status, "That is a lot of attempts in a short time. Try again in a few minutes.", "is-err");
             return;
           }
+          if (r.body && r.body.error === "too_fast") {
+            setStatus(status, "That went through faster than a person types. Press Subscribe once more.", "is-err");
+            return;
+          }
+          if (r.body && r.body.error === "provider_error") {
+            setStatus(status, "That address was not accepted. Check the spelling and try again, or write to hello@nonprofitcalculators.com.", "is-err");
+            return;
+          }
           setStatus(status, "That did not go through. Try again in a moment, or write to hello@nonprofitcalculators.com.", "is-err");
         })
         .catch(function () {
