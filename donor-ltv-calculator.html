@@ -157,7 +157,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow"><span class="num">Tool 12</span><span class="dot">—</span><span>Donor lifetime value</span></p>
       <h1>Donor lifetime value, campaign ROI and the month the cost comes back</h1>
       <p class="lede">Enter what the campaign cost, how many donors it acquired, the average gift and the two retention rates. You get the lifetime value of one donor, what it cost to acquire them, the return on the campaign — and the month the cost is recovered.</p>
-      <p class="fineprint mt-m">Data year 2025 · Benchmarks: FEP Q4 2025 and M+R Benchmarks 2026 · Reviewed 16 December 2026 · Nothing you type leaves your browser</p>
+      <p class="fineprint mt-m">Data year 2025 · Benchmarks: FEP Q4 2025 and M+R Benchmarks 2026 · Reviewed 16 December 2026 · Calculator inputs stay in your browser</p>
     </div>
   </div>
 
@@ -550,6 +550,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </main>
 
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="letter" aria-labelledby="letterTitle">
+    <div class="wrap">
+      <div class="letter__inner">
+        <div>
+          <p class="letter__kicker">Monthly note <span>—</span> free</p>
+          <h2 id="letterTitle">New calculators and the next benchmark editions, once a month.</h2>
+          <p class="letter__lede">When FEP or M&amp;R publishes a new edition, or a calculator is added here, you get one short email with what changed and what it means for the numbers you report. No pitches, no sponsored lines.</p>
+        </div>
+        <div data-nl>
+          <form class="letter__form" data-nl-form novalidate>
+            <label class="visually-hidden" for="nlEmail">Email address</label>
+            <input id="nlEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@organisation.org" required>
+            <input class="letter__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit" data-nl-submit>Subscribe</button>
+          </form>
+          <p class="letter__status" data-nl-status role="status" aria-live="polite"></p>
+          <p class="letter__fine">Monthly, free, one click to unsubscribe. Only the address you type here is stored — by our email provider, Resend, for this list alone. Calculator inputs still never leave your browser. <a href="privacy.html">Privacy &amp; cookies</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <footer class="foot">
   <div class="wrap">
     <div class="foot__grid">
@@ -599,7 +622,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="foot__bottom">
       <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
-      <p>No account needed. Nothing you type leaves your browser.</p>
+      <p>No account needed. Calculator inputs stay in your browser.</p>
       <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
       <div class="foot__badges" aria-label="Featured on">
         <a href="https://fazier.online/tools/nonprofit-calculators"><img src="https://fazier.online/badge.svg" alt="Featured on Fazier" width="210" height="56" loading="lazy" decoding="async"></a>
@@ -612,6 +635,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/newsletter.js" defer></script>
 <script src="assets/donor-ltv-calc.js" defer></script>
 <script src="assets/donor-ltv.js" defer></script>
 </body>

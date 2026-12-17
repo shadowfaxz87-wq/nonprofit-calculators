@@ -11,6 +11,7 @@
   if (!Doc || !Gate) return;
 
   var CALC_KEY = "nc.calc.donor-retention.v1";
+  var startedAt = Date.now();
 
   var EXAMPLE = {
     org: "Riverbend Food Bank",
@@ -173,7 +174,7 @@
       if (s.unlocked && s.unlock) {
         line.hidden = false;
         line.innerHTML = "Unlocked on this device on " + esc(shortDate(s.unlock.at)) +
-          ". Nothing was sent anywhere — the newsletter is not live yet. " +
+          ". That address is on the monthly note list — to come off it, use the unsubscribe link in any email; this button only clears the unlock here. " +
           '<button type="button" class="linkish" id="forgetDevice">Forget this device</button>';
         var forget = $("forgetDevice");
         if (forget) forget.addEventListener("click", function () {
@@ -291,13 +292,36 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
   }
 
+  /* The same page is served as /board-brief-generator and as
+     /board-brief-generator.html; links written here have to work from both. */
+  function rel(path) {
+    return /\/$/.test(location.pathname) ? "../" + path : path;
+  }
+
   function subscribe(email, done) {
     var nl = (window.NC && window.NC.newsletter) || {};
-    if (nl.status !== "connected" || !nl.endpoint) { done(); return; }
-    var body = new FormData();
-    body.append(nl.emailField || "email", email);
-    if (nl.listId) body.append("list", nl.listId);
-    fetch(nl.endpoint, { method: "POST", mode: "no-cors", body: body }).then(done, done);
+    if (nl.status !== "connected" || !nl.endpoint) {
+      done({ ok: false, error: "not_connected" });
+      return;
+    }
+    fetch(nl.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, elapsed: Date.now() - startedAt, source: location.pathname })
+    })
+      .then(function (res) {
+        return res
+          .json()
+          .catch(function () {
+            return {};
+          })
+          .then(function (body) {
+            done({ ok: res.status === 200 && body && body.ok, error: (body && body.error) || "failed" });
+          });
+      })
+      .catch(function () {
+        done({ ok: false, error: "network" });
+      });
   }
 
   function initGate() {
@@ -310,9 +334,8 @@
     var submit = $("gateSubmit");
 
     if (nl.status === "connected" && nl.endpoint && status) {
-      status.innerHTML = "<strong>One confirmation email, then you are in.</strong> Enter your address and the mailing service " +
-        "will send a single email to confirm it. Nothing else is added to the list until you click that link.";
-      if (fine) fine.innerHTML = "The newsletter is monthly, free, and unsubscribing takes one click. Your address is never sold or shared.";
+      status.innerHTML = "<strong>One email address, and the limit is gone.</strong> It goes onto the monthly note list — the address is sent to our email provider, Resend, for that list only — and this browser stops counting exports. One email a month at most, and unsubscribing takes one click in any of them.";
+      if (fine) fine.innerHTML = "Only the address is sent — to Resend, for this list alone — see <a href=\"" + rel("privacy.html") + "\">privacy &amp; cookies</a>. If you would rather not subscribe at all, write to <a href=\"mailto:hello@nonprofitcalculators.com\">hello@nonprofitcalculators.com</a> and I will unlock it by hand.";
       if (submit) submit.textContent = "Subscribe and unlock";
     }
 
@@ -329,12 +352,22 @@
       }
       if (err) { err.hidden = true; err.textContent = ""; }
 
-      subscribe(email, function () {
+      subscribe(email, function (result) {
+        if (!result || !result.ok) {
+          var message = "That did not go through. Try again in a moment";
+          if (result && result.error === "unsubscribed_earlier") {
+            message = "That address was unsubscribed from an earlier note, so it was left alone. Write to hello@nonprofitcalculators.com to come back";
+          } else if (result && result.error === "not_connected") {
+            message = "The list is not connected right now. Write to hello@nonprofitcalculators.com and it will be unlocked by hand";
+          }
+          if (err) { err.hidden = false; err.textContent = message + "."; }
+          return;
+        }
         Gate.unlock(email);
         var gate = $("gate");
         if (gate) gate.hidden = true;
         updateExportUI();
-        note("Unlocked. Copy, download or print as much as you like from this browser — the limit is lifted until you clear your site data.");
+        note("Unlocked. Copy, download or print as much as you like from this browser. The address is on the monthly note list, and unsubscribing in any email does not take the unlock away.");
       });
     });
   }

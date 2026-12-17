@@ -107,7 +107,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p>The site is free and carries display advertising. When the audience is large enough to qualify, that will be Google AdSense: standard, clearly marked ad units, no pop-ups, no interstitials over the calculator.</p>
         <p>Some outbound links may in future be affiliate links, which pay a commission if you sign up for a tool. As of 16 December 2026 there are no affiliate relationships: every link to a third-party platform on this site is a plain link that earns nothing. When that changes, the link gets marked, the page gets a notice, and the <a href="affiliate-disclosure.html">affiliate disclosure</a> describes exactly what is paid and by whom.</p>
         <p>No vendor has ever paid for a mention here, and none can. If a software company is named on a page, it is because the page is about a task the software does, not because of a commercial arrangement.</p>
-        <p>Document drafts are free to write and preview. Copying, downloading or printing a finished draft is free three times a day, counted in your browser; a free subscription to the newsletter will lift that limit when the list opens. Subscribing is the only place this site will ever ask for an address, it is optional, and the <a href="privacy.html">privacy page</a> says exactly what happens to it — including that today, with the list not yet open, nothing is sent anywhere at all.</p>
+        <p>Document drafts are free to write and preview. Copying, downloading or printing a finished draft is free three times a day, counted in your browser; a free subscription to the monthly note lifts that limit. Subscribing is the only place this site will ever ask for an address, it is optional, and the <a href="privacy.html">privacy page</a> says exactly what happens to it — the address is added to a list held by our email provider, Resend, used only for that monthly note, and removed when you unsubscribe.</p>
 
         <h2>How pages are reviewed</h2>
         <p>Four checks, every page, before publication: the source document is opened; the figure is matched against it; a practitioner's comment is added in plain language; the review date is set. Drafts can be assembled with software assistance — that is how a one-person site covers this much ground — but no page goes up until a person has done those four things and put their name on the result. The <a href="methodology.html">methodology page</a> sets out the process and the review log.</p>
@@ -125,7 +125,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div>
           <span class="k">Free</span>
           <h3>No account, no sign-up</h3>
-          <p>Every calculator is open to anyone, with no sign-up and no limit on use. Document drafts are free to write and preview, and free to export three times a day; the newsletter lifts that limit when it opens.</p>
+          <p>Every calculator is open to anyone, with no sign-up and no limit on use. Document drafts are free to write and preview, and free to export three times a day; a free subscription to the monthly note lifts that limit.</p>
         </div>
         <div>
           <span class="k">Sourced</span>
@@ -142,6 +142,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
 </main>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="letter" aria-labelledby="letterTitle">
+    <div class="wrap">
+      <div class="letter__inner">
+        <div>
+          <p class="letter__kicker">Monthly note <span>—</span> free</p>
+          <h2 id="letterTitle">New calculators and the next benchmark editions, once a month.</h2>
+          <p class="letter__lede">When FEP or M&amp;R publishes a new edition, or a calculator is added here, you get one short email with what changed and what it means for the numbers you report. No pitches, no sponsored lines.</p>
+        </div>
+        <div data-nl>
+          <form class="letter__form" data-nl-form novalidate>
+            <label class="visually-hidden" for="nlEmail">Email address</label>
+            <input id="nlEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@organisation.org" required>
+            <input class="letter__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit" data-nl-submit>Subscribe</button>
+          </form>
+          <p class="letter__status" data-nl-status role="status" aria-live="polite"></p>
+          <p class="letter__fine">Monthly, free, one click to unsubscribe. Only the address you type here is stored — by our email provider, Resend, for this list alone. Calculator inputs still never leave your browser. <a href="privacy.html">Privacy &amp; cookies</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <footer class="foot">
   <div class="wrap">
@@ -192,7 +215,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="foot__bottom">
       <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
-      <p>No account needed. Nothing you type leaves your browser.</p>
+      <p>No account needed. Calculator inputs stay in your browser.</p>
       <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
       <div class="foot__badges" aria-label="Featured on">
         <a href="https://fazier.online/tools/nonprofit-calculators"><img src="https://fazier.online/badge.svg" alt="Featured on Fazier" width="210" height="56" loading="lazy" decoding="async"></a>
@@ -205,5 +228,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/newsletter.js" defer></script>
 </body>
 </html>

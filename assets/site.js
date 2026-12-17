@@ -19,18 +19,17 @@
     contact: "hello@nonprofitcalculators.com",
     updated: "16 December 2026",
 
-    /* Newsletter — the hook for the export unlock.
-         status "not_connected": the address a visitor enters is stored in their
-           own browser only; the page says so in as many words.
-         status "connected": set endpoint (and emailField if the provider wants
-           something other than "email") and the form posts to it instead.
+    /* Newsletter — the export unlock and the signup row above the footer.
+         status "connected": the address is POSTed to `endpoint` (a Cloudflare
+           Worker) which adds it to the Resend audience for this domain.
+         status "not_connected": nothing is transmitted; say so in the copy.
        See work/side-project/NEWSLETTER-HOOK.md before changing this. */
     newsletter: {
-      status: "not_connected",
-      provider: "",
-      endpoint: "",
+      status: "connected",
+      provider: "resend",
+      endpoint: "https://nc-subscribe.nonprofitcalc.workers.dev/",
       emailField: "email",
-      listId: ""
+      listId: "ef957468-bea6-461b-842f-c53d354519ce"
     },
 
     /* Footer credit line "Built by Peter's LaB." — set to false to remove it
