@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N5453JBL');</script>
+<!-- End Google Tag Manager -->
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9606778919869983" crossorigin="anonymous"></script>
+<!-- End Google AdSense -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching Gift Potential Calculator — unclaimed match revenue by donor share — Nonprofit Calculators</title>
+<meta name="description" content="Estimate unclaimed matching gift revenue from your donors, average gift, an assumed eligible share, match ratio and cap — with the eligible share as a slider, a sensitivity chart and no invented eligibility rate.">
+<link rel="canonical" href="https://nonprofitcalculators.com/matching-gift-calculator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Matching Gift Potential Calculator — what donors' employers would match">
+<meta property="og:description" content="Your annual donors, average gift and match terms become the unclaimed match revenue on the table, its December share and a sensitivity curve across the eligible share.">
+<meta property="og:url" content="https://nonprofitcalculators.com/matching-gift-calculator">
+<meta property="og:image" content="https://nonprofitcalculators.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nonprofit Calculators — fundraising tools, sourced. Built by Peter’s LaB.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matching Gift Potential Calculator — what donors' employers would match">
+<meta name="twitter:description" content="Your donors, average gift and match terms become the unclaimed match revenue on the table — with the eligible share as a slider you set.">
+<meta name="twitter:image" content="https://nonprofitcalculators.com/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Matching Gift Potential Calculator — unclaimed employer match revenue",
+  "url": "https://nonprofitcalculators.com/matching-gift-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Estimates unclaimed matching gift revenue from annual individual donors, average gift, an assumed eligible share, match ratio and cap, with a December share and a sensitivity chart across the eligible share.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Peter Song",
+    "jobTitle": "Nonprofit fundraising and marketing lead"
+  }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/matching-gift-calculator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a matching gift?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A matching gift is a donation an employer makes because its employee gave to a charity. The donor gives; the employer's programme adds a share — usually a dollar per dollar, sometimes more — up to an annual cap. The employer's gift is real fundraising revenue and often counts toward the donor's own giving record."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the calculator estimate unclaimed matching gifts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It multiplies your annual individual donors by the eligible share you set, rounds to the nearest donor, then multiplies that by the smaller of the average gift times the match ratio and the average annual cap. That is the potential match if every eligible gift were claimed; subtracting the share you already claim leaves the unclaimed figure. On the defaults — 1,500 donors at a $180.00 average, 10% eligible, 1:1, a $1,000 cap and nothing claimed — that is 150 eligible donors at $180.00 each, or $27,000 a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What share of donors should I assume is match-eligible?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only your own file can say. No primary source we could open publishes the share of donors whose employer matches a gift, so the calculator does not quote a sector rate: the slider starts at 10% as a working assumption and is meant to be moved. Screen the employer field on your gifts or your donation form and enter what your file shows; the chart underneath runs the eligible share from 0% to 50% so you can see the range before you know."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a typical match ratio or cap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator does not quote a benchmark for either, because it could not read one at a source. Programmes vary by company and by campaign, and a single average across your eligible donors hides that. One dollar matched per dollar given (1:1) and a $1,000 annual cap are the starting inputs; replace them with the terms most of your eligible donors' employers publish. If the cap is above the matched gift, the cap does not bite and the ratio sets the result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do you use 37% for December?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "M+R Benchmarks 2026 reports that nonprofits received 37% of all 2025 online revenue in December, and 4% of annual revenue on 31 December alone. It is the one published figure on this page, it describes online revenue rather than all giving, and the field can be changed to your own December share. On the defaults, $9,990 of the $27,000 unclaimed match arrives in December and $1,080 on the last day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include corporate matching of board gifts, event sponsorships or in-kind gifts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It models individual donors whose employer matches their personal gift. Sponsorships are a company's own marketing gift, not a match; board members' personal gifts may be match-eligible if the workplace allows it and should be counted as individual donors if so; in-kind gifts are not matched. Those sit in the event and gift range tools, not here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the numbers come from, and does the page store what I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every figure is calculated from your entries and the one published default — M+R Benchmarks 2026's 37% December share and 4% last-day share, used as an editable default. The eligible share, the ratio and the cap are inputs, not claims. The arithmetic runs in your browser: nothing is transmitted, no local storage is used and nothing is written to the address, so closing the tab clears it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N5453JBL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="../" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../board-brief-generator/">Documents</a>
+      <a href="../methodology/">Method</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">Home</a><span>/</span><a href="../#tools">Tools</a><span>/</span>14 — Matching gift potential</p>
+      <p class="eyebrow"><span class="num">Tool 14</span><span class="dot">—</span><span>Matching gift potential</span></p>
+      <h1>What is sitting unclaimed in your donors' employer match programmes</h1>
+      <p class="lede">Enter your annual individual donors, the average gift, the share of them you think are match-eligible and the match terms. You get the matching gift revenue on the table, the share of it that arrives in December, and a chart showing what each point of eligible donors is worth.</p>
+      <p class="fineprint mt-m">Your figures only · One published figure, named: December's 37% share of online revenue (M+R Benchmarks 2026) · Reviewed 17 December 2026 · Nothing you type leaves your browser</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="calc__inputs" id="calcForm" novalidate autocomplete="off">
+
+        <fieldset class="group">
+          <legend>Your individual donors</legend>
+
+          <div class="field">
+            <label for="f-donors">Annual individual donors</label>
+            <span class="hint" id="h-donors">Everyone who gave a gift of their own in the last 12 months — not only major donors.</span>
+            <span class="entry">
+              <input id="f-donors" name="donors" type="number" min="1" step="1" inputmode="numeric" value="1500" aria-describedby="h-donors err-donors">
+            </span>
+            <span class="field__error" id="err-donors"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-avgGift">Average individual gift</label>
+            <span class="hint" id="h-avgGift">Total individual giving ÷ donors. Only individual donors matter here, not the size of the biggest gift.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-avgGift" name="avgGift" type="number" min="1" step="1" inputmode="decimal" value="180" aria-describedby="h-avgGift err-avgGift">
+            </span>
+            <span class="field__error" id="err-avgGift"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Your eligibility assumption</legend>
+
+          <div class="field">
+            <div class="field__row">
+              <label for="f-eligibleShare">Share of donors you assume are match-eligible</label>
+              <output class="field__out" id="eligibleShareVal" for="f-eligibleShare">10%</output>
+            </div>
+            <span class="hint" id="h-eligibleShare">No primary source publishes the share of donors whose employer matches a gift, so the slider starts at 10% as a working assumption, not a benchmark. Move it to see what your own screened file would have to look like.</span>
+            <span class="range-wrap">
+              <input class="range" id="f-eligibleShare" name="eligibleShare" type="range" min="0" max="50" step="1" value="10" aria-describedby="h-eligibleShare err-eligibleShare">
+            </span>
+            <span class="range-scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span></span>
+            <span class="field__error" id="err-eligibleShare"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Match terms</legend>
+
+          <div class="field">
+            <label for="f-matchRatio">Average match ratio ($ matched per $1 given)</label>
+            <span class="hint" id="h-matchRatio">The employer's dollars per $1 given. 1 means dollar for dollar; 2 means $2 for every $1.</span>
+            <span class="entry">
+              <input id="f-matchRatio" name="matchRatio" type="number" min="0.25" max="3" step="0.25" inputmode="decimal" value="1" aria-describedby="h-matchRatio err-matchRatio">
+            </span>
+            <span class="field__error" id="err-matchRatio"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-matchCap">Average annual match cap per donor</label>
+            <span class="hint" id="h-matchCap">The average most an employer will match per donor in a year. Set it above the matched gift to model uncapped matching.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-matchCap" name="matchCap" type="number" min="1" step="1" inputmode="decimal" value="1000" aria-describedby="h-matchCap err-matchCap">
+            </span>
+            <span class="field__error" id="err-matchCap"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>What you already claim, and when gifts arrive</legend>
+
+          <div class="field">
+            <label for="f-capturedShare">Share of the eligible match already claimed</label>
+            <span class="hint" id="h-capturedShare">The share of the eligible match you collect today. Leave it at 0 to see the whole potential.</span>
+            <span class="entry entry--suffix">
+              <input id="f-capturedShare" name="capturedShare" type="number" min="0" max="100" step="1" inputmode="decimal" value="0" aria-describedby="h-capturedShare err-capturedShare">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-capturedShare"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-yearEndShare">Share of annual giving that arrives in December</label>
+            <span class="hint" id="h-yearEndShare">Default 37% is M+R Benchmarks 2026's finding that its panel received 37% of 2025 online revenue in December. It is an online-revenue figure — change it to your own file's December share.</span>
+            <span class="entry entry--suffix">
+              <input id="f-yearEndShare" name="yearEndShare" type="number" min="0" max="100" step="1" inputmode="decimal" value="37" aria-describedby="h-yearEndShare err-yearEndShare">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-yearEndShare"></span>
+          </div>
+        </fieldset>
+
+        <div class="presets">
+          <span class="presets__label">Load a starting point</span>
+          <button type="button" class="btn-chip" data-preset="base">10% eligible · none claimed</button>
+          <button type="button" class="btn-chip" data-preset="double">20% eligible</button>
+          <button type="button" class="btn-chip" data-preset="half">50% claimed</button>
+          <button type="button" class="btn-chip" id="clearAll">Clear</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="calc__results" id="results">
+
+        <div class="result-top">
+          <p class="result-top__label">Unclaimed matching gifts, a year</p>
+          <div class="result-top__row">
+            <span class="big big--money" id="out-unclaimed">$27,000</span>
+            <span class="delta delta--good" id="out-delta"><b>10%</b>on top of individual giving</span>
+          </div>
+        </div>
+
+        <dl class="minor">
+          <div>
+            <dt>Potential match if fully claimed</dt>
+            <dd><span id="out-potential">$27,000</span><small id="out-potentialLabel">150 eligible donors at $180.00 each</small></dd>
+          </div>
+          <div>
+            <dt>Individual giving a year</dt>
+            <dd><span id="out-annual">$270,000</span><small id="out-annualLabel">1,500 donors at $180.00</small></dd>
+          </div>
+          <div>
+            <dt>December share of the unclaimed</dt>
+            <dd><span id="out-yearEnd">$9,990</span><small id="out-yearEndLabel">at 37% in December · M+R 2026 online panel</small></dd>
+          </div>
+        </dl>
+
+        <div class="verdict">
+          <span class="verdict__tier is-high" id="verdictTier">A meaningful add-on</span>
+          <h3 id="verdictHeadline">Matching gifts could add $27,000 a year — 10% on top of individual giving.</h3>
+          <p id="verdictBody">1,500 individual donors at $180.00 raise $270,000 a year. At 10% eligible, 150 of them give $27,000; with a 1:1 match and a $1,000 average annual cap that does not bite at a $180.00 gift, each eligible donor brings $180.00 — the matching gifts come to $27,000 a year. None of it is claimed yet. If December carries 37% of the year's giving, as in the M+R 2026 online panel, $9,990 of the unclaimed match arrives in December.</p>
+          <ol id="verdictActions"></ol>
+          <p class="verdict__note">The bands are ours, set on the potential match as a share of your own individual giving — not a sector rate. <a href="../methodology/#derived">How they are set</a></p>
+        </div>
+
+        <p class="note mt-m" id="benchmarkNote" hidden></p>
+
+        <div class="scenario" id="curveBlock">
+          <h3>If more or fewer donors are eligible</h3>
+          <p class="scenario__sub">Unclaimed matching gifts at each eligible share, on the same donors, average gift, match terms and claimed share. The line is straight because the match moves with the share; the dot is your assumption.</p>
+          <figure class="chart" id="matchFigure">
+            <div class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--up"><i></i>Unclaimed match a year <em id="matchLegendSub"></em></span>
+              <span class="chart__key chart__key--dot"><i></i>Your assumption</span>
+            </div>
+            <div class="chart__plot" id="matchPlot">
+              <svg id="matchChart" role="img" aria-label="Unclaimed matching gift revenue a year against the share of donors assumed eligible"></svg>
+              <div class="chart__tip" id="matchTip" hidden></div>
+            </div>
+            <figcaption class="chart__cap">Hover or focus a point for the eligible donors and the potential match at that share.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Eligible share</th>
+                  <th scope="col" class="r">Eligible donors</th>
+                  <th scope="col" class="r">Potential match</th>
+                  <th scope="col" class="r">Unclaimed</th>
+                  <th scope="col" class="r">On top of giving</th>
+                </tr>
+              </thead>
+              <tbody id="curveBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="scenario" id="captureBlock">
+          <h3>What each step in match capture is worth</h3>
+          <p class="scenario__sub">The same potential match, claimed at different rates. “Individual giving + claimed” is the money that arrives if that share of the eligible match is collected.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Share claimed</th>
+                  <th scope="col" class="r">Match claimed</th>
+                  <th scope="col" class="r">Still unclaimed</th>
+                  <th scope="col" class="r">Individual giving + claimed</th>
+                </tr>
+              </thead>
+              <tbody id="captureBody"></tbody>
+            </table>
+          </div>
+          <div class="scenario__sum" id="captureSum"></div>
+        </div>
+
+        <div class="summary" id="summaryBlock">
+          <div class="summary__head">
+            <h4>Result summary — paste into a fundraising plan</h4>
+            <div>
+              <span class="copied" id="copyFlag">Copied</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySummary">Copy</button>
+            </div>
+          </div>
+          <pre id="summaryText"></pre>
+          <p class="summary__next"><a id="toBoardBrief" href="../board-brief-generator/">Write the one-page board brief →</a><span id="handoffNote">Opens the document generator. Nothing from this page is carried over.</span></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <a class="livebar" id="liveBar" href="#results" hidden>
+    <span class="livebar__k">Unclaimed</span>
+    <b class="livebar__v" id="liveVal">—</b>
+    <span class="livebar__d" id="liveDelta"></span>
+    <span class="livebar__go">See result ↓</span>
+  </a>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The arithmetic</span></p>
+        <h2>What each line is, and where it lands.</h2>
+      </div>
+
+      <dl class="defs">
+        <div>
+          <dt>Annual individual giving</dt>
+          <dd>
+            Your individual donors × average gift. It is the base the match sits on and the denominator for everything else on the page.
+            <div class="formula"><b>annual giving</b> = donors × average gift</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Eligible donors</dt>
+          <dd>
+            Donors × the eligible share you set, rounded to the nearest donor. This is the one assumption on the page that no source can supply: no primary survey we could open reports the share of donors whose employer matches their gift, so it is a slider and the page never quotes a sector rate for it.
+            <div class="formula"><b>eligible donors</b> = round(donors × eligible share)</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Match per eligible donor</dt>
+          <dd>
+            The smaller of average gift × match ratio and the average annual cap. A 1:1 employer on a $180 gift matches $180; an employer with a $50 cap matches $50. When the cap is above the matched gift, the cap does not bite and the ratio sets the figure.
+            <div class="formula"><b>match per donor</b> = min(average gift × match ratio, average annual cap)</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Potential match</dt>
+          <dd>
+            Eligible donors × the match per donor. This is what every eligible donor's employer would give if every match were claimed.
+            <div class="formula"><b>potential match</b> = eligible donors × match per donor</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Claimed and unclaimed</dt>
+          <dd>
+            The share of the eligible match you already collect, and what is left. The unclaimed figure is the headline: it is money the file can already ask for, with no new donors needed.
+            <div class="formula"><b>unclaimed</b> = potential match × (1 − claimed share)</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>December share</dt>
+          <dd>
+            The unclaimed match expected in December — unclaimed × your December share. The default, 37%, is M+R Benchmarks 2026's finding that its panel received 37% of 2025 online revenue in December, with 4% on 31 December alone. It is an online-revenue figure, not a sector-wide one, and it is editable.
+            <div class="formula"><b>December share</b> = unclaimed × December share %</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= WHAT IS USED ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>One published figure</span></p>
+        <h2>No eligibility benchmark exists here. December's 37% does.</h2>
+      </div>
+
+      <div class="prose">
+        <p>The only number on this page that comes from outside is the default December share. M+R Benchmarks 2026 reports that nonprofits received 37% of all 2025 online revenue in December, and 4% of annual revenue on the last day of the year. Those are figures from its panel of online programmes, so the page labels them as such and lets you replace 37 with your own December share in one field.</p>
+        <p>Everything else is an input: the donors, the average gift, the eligible share, the match ratio, the cap and the share you already claim. The eligibility share in particular is not something this page is willing to quote a sector average for. Vendor and advocacy pages that publish a share of eligible donors do not show a method, a sample or a data year that could be opened and checked, and the site's rule is that a figure we could not read at its source does not go on a page. So the slider starts at 10% and says, on the page, that it is a working assumption.</p>
+        <p>The bands that describe the result are ours too: below 8% of your own individual giving is “a modest add-on”, 8% to 20% “a meaningful add-on”, and 20% and above “a large add-on”. They compare the potential with your numbers, not with a sector.</p>
+        <p>Matching gift revenue is only real when an employer is asked. Price the largest asks in the <a href="../gift-range-chart-calculator/">gift range chart calculator</a>, or read how other figures on the site are sourced in the <a href="../methodology/">methodology</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>Limits</span></p>
+        <h2>What this calculator cannot see.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>The eligible share is a guess until you screen.</strong> The slider is an assumption, not a finding. Until you look at the employer field on your gifts or your donation form, the headline is only as good as that number.</li>
+          <li><strong>The cap is an average.</strong> Real programmes cap the match per donor per year, sometimes per campaign and sometimes per calendar year. A single average hides donors whose employer matches 10% of the gift and donors whose employer matches dollar for dollar up to $5,000.</li>
+          <li><strong>It assumes eligible gifts are asked about.</strong> “Claimed” is a rate here, not a workflow. In practice a gift is matched only if the donor or the charity submits the request in time, and deadlines vary by employer.</li>
+          <li><strong>Programme rules are invisible.</strong> Minimum gift sizes, eligible or excluded donor groups, and deadlines that age a gift out are all averaged into one ratio and one cap.</li>
+          <li><strong>One gift a year per donor.</strong> Recurring donors are counted once at their annual total; a donor who gives monthly is not modelled month by month.</li>
+          <li><strong>December's 37% is an online-revenue figure.</strong> M+R's panel is about online giving; if your gifts arrive on a different rhythm, change the December share field. The last-day 4% illustration follows the same panel.</li>
+          <li><strong>US dollars only, and no tax advice.</strong> Matching gifts are the employer's decision and may have their own acknowledgement rules.</li>
+        </ul>
+        <p>None of that makes the number useless. It makes it a shortlist: the headline shows the size of the prize, the eligible-share chart shows how much depends on the assumption you have not tested yet, and the capture table shows what each extra step of claiming is worth.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Seven questions about these numbers.</h2>
+      </div>
+      <div class="prose">
+        <h3>What is a matching gift?</h3>
+        <p>A matching gift is a donation an employer makes because its employee gave to a charity. The donor gives; the employer's programme adds a share — usually a dollar per dollar, sometimes more — up to an annual cap. The employer's gift is real fundraising revenue and often counts toward the donor's own giving record.</p>
+
+        <h3>How does the calculator estimate unclaimed matching gifts?</h3>
+        <p>It multiplies your annual individual donors by the eligible share you set, rounds to the nearest donor, then multiplies that by the smaller of the average gift times the match ratio and the average annual cap. That is the potential match if every eligible gift were claimed; subtracting the share you already claim leaves the unclaimed figure. On the defaults — 1,500 donors at a $180.00 average, 10% eligible, 1:1, a $1,000 cap and nothing claimed — that is 150 eligible donors at $180.00 each, or $27,000 a year.</p>
+
+        <h3>What share of donors should I assume is match-eligible?</h3>
+        <p>Only your own file can say. No primary source we could open publishes the share of donors whose employer matches a gift, so the calculator does not quote a sector rate: the slider starts at 10% as a working assumption and is meant to be moved. Screen the employer field on your gifts or your donation form and enter what your file shows; the chart underneath runs the eligible share from 0% to 50% so you can see the range before you know.</p>
+
+        <h3>What is a typical match ratio or cap?</h3>
+        <p>The calculator does not quote a benchmark for either, because it could not read one at a source. Programmes vary by company and by campaign, and a single average across your eligible donors hides that. One dollar matched per dollar given (1:1) and a $1,000 annual cap are the starting inputs; replace them with the terms most of your eligible donors' employers publish. If the cap is above the matched gift, the cap does not bite and the ratio sets the result.</p>
+
+        <h3>Why do you use 37% for December?</h3>
+        <p>M+R Benchmarks 2026 reports that nonprofits received 37% of all 2025 online revenue in December, and 4% of annual revenue on 31 December alone. It is the one published figure on this page, it describes online revenue rather than all giving, and the field can be changed to your own December share. On the defaults, $9,990 of the $27,000 unclaimed match arrives in December and $1,080 on the last day.</p>
+
+        <h3>Does this include corporate matching of board gifts, event sponsorships or in-kind gifts?</h3>
+        <p>No. It models individual donors whose employer matches their personal gift. Sponsorships are a company's own marketing gift, not a match; board members' personal gifts may be match-eligible if the workplace allows it and should be counted as individual donors if so; in-kind gifts are not matched. Those sit in the event and gift range tools, not here.</p>
+
+        <h3>Where do the numbers come from, and does the page store what I type?</h3>
+        <p>Every figure is calculated from your entries and the one published default — M+R Benchmarks 2026's 37% December share and 4% last-day share, used as an editable default. The eligible share, the ratio and the cap are inputs, not claims. The arithmetic runs in your browser: nothing is transmitted, no local storage is used and nothing is written to the address, so closing the tab clears it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. Matching gifts are the part of the file that looks like paperwork and behaves like a campaign: the money is already promised by a company nobody on the team has met. I wanted a page that priced that money at whatever share the reader is willing to defend, without pretending to know it for them.</p>
+          <p class="meta">Reviewed 17 December 2026 · <a href="../about/">About the author</a> · <a href="../methodology/">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">Put the unclaimed match on the table</h2>
+      <p>If the match is what pays for the goal, build the ladder in <a href="../gift-range-chart-calculator/">Gift range chart calculator</a>. Or see what a donor who brings a match is worth over their giving life in <a href="../donor-ltv-calculator/">Donor lifetime value &amp; campaign payback</a>.</p>
+      <p class="mt-m"><a href="../#tools">See the full tool list →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="../">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../donor-retention-calculator/">Donor retention &amp; LTV</a></li>
+          <li><a href="../monthly-giving-calculator/">Monthly giving switch</a></li>
+          <li><a href="../donor-ltv-calculator/">Donor LTV &amp; campaign payback</a></li>
+          <li><a href="../campaign-roi-calculator/">Email &amp; year-end campaign ROI</a></li>
+          <li><a href="../event-roi-calculator/">Event ROI &amp; cost per dollar</a></li>
+          <li><a href="../gift-range-chart-calculator/">Gift range chart</a></li>
+          <li><a href="../matching-gift-calculator/">Matching gift potential</a></li>
+          <li><a href="../board-brief-generator/">Board brief &amp; donor letters</a></li>
+          <li><a href="../#tools">All fourteen tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About &amp; author</a></li>
+          <li><a href="../methodology/">Methodology</a></li>
+          <li><a href="../how-to-present-donor-retention-to-your-board/">Board retention guide</a></li>
+          <li><a href="../donorbox-vs-givebutter-fees-2026/">Platform fee arithmetic</a></li>
+          <li><a href="../affiliate-disclosure/">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../privacy/">Privacy &amp; cookies</a></li>
+          <li><a href="../terms/">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
+      <p>No account needed. Nothing you type leaves your browser.</p>
+      <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+<script src="../assets/matching-gift-calc.js" defer></script>
+<script src="../assets/matching-gift.js" defer></script>
+</body>
+</html>

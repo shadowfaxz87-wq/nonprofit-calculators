@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N5453JBL');</script>
+<!-- End Google Tag Manager -->
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9606778919869983" crossorigin="anonymous"></script>
+<!-- End Google AdSense -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Range Chart Calculator — gifts, donors and prospects by level — Nonprofit Calculators</title>
+<meta name="description" content="Turn a campaign goal and a lead-gift share into a gift range chart: the amount, gifts and qualified prospects needed at every level, with the halving-ladder formula shown and no invented benchmarks.">
+<link rel="canonical" href="https://nonprofitcalculators.com/gift-range-chart-calculator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Gift Range Chart Calculator — what each gift level has to carry">
+<meta property="og:description" content="A campaign goal and a lead-gift share become a table of gift levels, donors and qualified prospects — with the formula printed and every assumption yours.">
+<meta property="og:url" content="https://nonprofitcalculators.com/gift-range-chart-calculator">
+<meta property="og:image" content="https://nonprofitcalculators.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nonprofit Calculators — fundraising tools, sourced. Built by Peter’s LaB.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gift Range Chart Calculator — what each gift level has to carry">
+<meta name="twitter:description" content="A campaign goal and a lead-gift share become a table of gift levels, donors and qualified prospects — with the formula printed.">
+<meta name="twitter:image" content="https://nonprofitcalculators.com/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gift Range Chart Calculator — campaign gifts, donors and prospects by level",
+  "url": "https://nonprofitcalculators.com/gift-range-chart-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Turns a campaign goal and a lead-gift share into a halving-ladder gift range chart: the gift amount, donors needed and qualified prospects at every level, with a chart and a lead-share sensitivity table.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Peter Song",
+    "jobTitle": "Nonprofit fundraising and marketing lead"
+  }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/gift-range-chart-calculator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a gift range chart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A gift range chart is a plan for a campaign, written from the top down: the amount the lead gift has to be, then each level below it, with the number of gifts and qualified prospects each level needs to close the goal. It is a target structure for assigning asks — it does not predict who will give what."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this calculator build the gift levels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses a halving ladder. The lead gift is the goal multiplied by the lead-gift share. Each level below asks for half the gift of the level above and twice as many gifts, so every full level carries the same total as the lead gift. On the default $500,000 goal and 20% lead share that is five levels: one gift of $100,000, two of $50,000, four of $25,000, eight of $12,500 and sixteen of $6,250 — 31 donors in all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the lead gift share set at 20% — and is it a sector standard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. No primary source we could open publishes a standard lead-gift share, so 20% is not quoted as a benchmark. It is the default because 20% closes the halving ladder in exactly five equal levels — 1 + 2 + 4 + 8 + 16 donors — which makes the chart easy to read and check by hand. Change it to whatever your own top-prospect conversation supports; the verdict and the table below the chart show what each share does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What prospect-to-gift ratio should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is your call, not ours. Three qualified prospects per gift and four per gift are the familiar planning ratios, but neither comes from a measured sector sample we could cite, so the calculator makes the ratio an input starting at 3:1. If your own solicitation history shows that a gift closes after six qualified conversations, enter 6."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the last level look different from the halving steps above it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the ladder stops when it covers the goal. The number of levels is the ceiling of 100 divided by the lead share, capped at eight, and the last level closes whatever the levels above have not raised: it needs the remaining goal divided by the half-step gift, rounded up to whole gifts, and its gift amount is that remainder split across those gifts. With a 15% lead share on a $500,000 goal, six full levels carry 90% of the goal and the seventh level closes the remaining $50,000 with 43 gifts of about $1,162."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the chart include matching gifts, pledges or multi-year gifts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not here. Every gift is counted once at its level, in today's dollars. Matching gifts belong in the matching gift potential calculator, where the employer's share is priced on its own; multi-year pledges count in the chart only if you enter the whole commitment as the gift on the level it belongs to. Splitting a pledge across years does not change the total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the numbers come from, and does the calculator store what I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every figure is calculated from the goal, the lead share and the prospect ratio you enter. There is no benchmark table on this page because no primary source publishes a lead-gift share or a prospects-per-gift ratio, and the site's rule is that a figure we could not read at its source does not go on a page. The arithmetic runs in your browser: nothing is transmitted and nothing is stored, not in local storage and not in the address, so closing the tab clears it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N5453JBL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#tools">Tools</a>
+      <a href="board-brief-generator.html">Documents</a>
+      <a href="methodology.html">Method</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span><a href="index.html#tools">Tools</a><span>/</span>13 — Gift range chart</p>
+      <p class="eyebrow"><span class="num">Tool 13</span><span class="dot">—</span><span>Gift range chart</span></p>
+      <h1>What a campaign goal asks of every gift level — and how many prospects it takes</h1>
+      <p class="lede">Enter the campaign goal, the share you expect one lead gift to carry, and how many qualified prospects it takes to close a gift. You get the gift range chart: the amount, gifts and prospects at every level, the dollars each level carries, and how the ladder changes if the lead gift moves.</p>
+      <p class="fineprint mt-m">Your figures only · No sector benchmark is used on this page, and none is invented · Reviewed 17 December 2026 · Nothing you type leaves your browser</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="calc__inputs" id="calcForm" novalidate autocomplete="off">
+
+        <fieldset class="group">
+          <legend>The campaign</legend>
+
+          <div class="field">
+            <label for="f-goal">Campaign goal</label>
+            <span class="hint" id="h-goal">The total you need to raise in this campaign.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-goal" name="goal" type="number" min="100" step="1" inputmode="decimal" value="500000" aria-describedby="h-goal err-goal">
+            </span>
+            <span class="field__error" id="err-goal"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-leadShare">Lead gift share of the goal</label>
+            <span class="hint" id="h-leadShare">The single largest gift as a share of the goal. 20% is the default because it closes the halving ladder in exactly five levels of equal total — a clean arithmetic starting point, not a sector rule.</span>
+            <span class="entry entry--suffix">
+              <input id="f-leadShare" name="leadShare" type="number" min="5" max="50" step="0.5" inputmode="decimal" value="20" aria-describedby="h-leadShare err-leadShare">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-leadShare"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-prospectRatio">Qualified prospects per gift</label>
+            <span class="hint" id="h-prospectRatio">How many qualified prospects it takes to close one gift. 3:1 and 4:1 are familiar planning ratios; neither is a measured sector rate, so set this from your own ask history.</span>
+            <span class="entry entry--suffix">
+              <input id="f-prospectRatio" name="prospectRatio" type="number" min="0.5" max="20" step="0.5" inputmode="decimal" value="3" aria-describedby="h-prospectRatio err-prospectRatio">
+              <span class="affix affix--post">:1</span>
+            </span>
+            <span class="field__error" id="err-prospectRatio"></span>
+          </div>
+        </fieldset>
+
+        <div class="presets">
+          <span class="presets__label">Load a starting point</span>
+          <button type="button" class="btn-chip" data-preset="base">$500k · 20% lead</button>
+          <button type="button" class="btn-chip" data-preset="million">$1M · 15% lead</button>
+          <button type="button" class="btn-chip" data-preset="lead">$250k · 25% lead</button>
+          <button type="button" class="btn-chip" id="clearAll">Clear</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="calc__results" id="results">
+
+        <div class="result-top">
+          <p class="result-top__label">Lead gift that opens the chart</p>
+          <div class="result-top__row">
+            <span class="big big--money" id="out-leadGift">$100,000</span>
+            <span class="delta delta--good" id="out-delta"><b>20%</b>of a $500,000 goal</span>
+          </div>
+        </div>
+
+        <dl class="minor">
+          <div>
+            <dt>Donors in the ladder</dt>
+            <dd><span id="out-donors">31</span><small id="out-donorsLabel">across 5 gift levels</small></dd>
+          </div>
+          <div>
+            <dt>Qualified prospects</dt>
+            <dd><span id="out-prospects">93</span><small id="out-prospectsLabel">at 3:1, rounded up per level</small></dd>
+          </div>
+          <div>
+            <dt>Smallest gift</dt>
+            <dd><span id="out-bottom">$6,250</span><small id="out-bottomLabel">16× below the lead gift</small></dd>
+          </div>
+        </dl>
+
+        <div class="verdict">
+          <span class="verdict__tier is-high" id="verdictTier">A balanced ladder</span>
+          <h3 id="verdictHeadline">The lead gift carries 20% of the goal and the levels below match it dollar for dollar.</h3>
+          <p id="verdictBody">One gift of $100,000 opens the chart, two gifts of $50,000 match it, and 5 levels in all bring the ladder to $500,000 against a $500,000 goal. It asks 31 donors and 93 qualified prospects at 3:1, with the smallest gift at $6,250. The top 3 donors carry 40% of the goal.</p>
+          <ol id="verdictActions"></ol>
+          <p class="verdict__note">The four bands are ours, set on how much of the goal rests on the lead gift — nothing here is a sector ratio. <a href="methodology.html#derived">How they are set</a></p>
+        </div>
+
+        <p class="note mt-m" id="overNote" hidden></p>
+
+        <div class="scenario" id="rangeBlock">
+          <h3>The gift range chart</h3>
+          <p class="scenario__sub">Each level halves the gift per donor and doubles the number of donors, so every full level is planned to carry the same total as the lead gift. The last level closes what is left. Bars are the dollars each level is planned to raise.</p>
+          <figure class="chart" id="rangeFigure">
+            <div class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--bar"><i></i>Dollars per level <em id="rangeLegendSub">5 levels</em></span>
+            </div>
+            <div class="chart__plot" id="rangePlot">
+              <svg id="rangeChart" role="img" aria-label="Dollars each gift level is planned to raise, five levels of a $500,000 campaign"></svg>
+              <div class="chart__tip" id="rangeTip" hidden></div>
+            </div>
+            <figcaption class="chart__cap">Every full level carries the lead gift's total, which is what balances the ladder. Hover or focus a bar for the gift amount, gifts and prospects at that level.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Level</th>
+                  <th scope="col" class="r">Gift per donor</th>
+                  <th scope="col" class="r">Gifts needed</th>
+                  <th scope="col" class="r">Prospects needed</th>
+                  <th scope="col" class="r">Level total</th>
+                </tr>
+              </thead>
+              <tbody id="rangeBody"></tbody>
+            </table>
+          </div>
+          <div class="scenario__sum" id="scenarioSum"></div>
+        </div>
+
+        <div class="scenario" id="shareBlock">
+          <h3>If the lead gift moves five points</h3>
+          <p class="scenario__sub">The same goal and the same prospects-per-gift ratio, at a lead share five points lower and five points higher. The lead share is the input that decides how long the ladder is.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Lead share</th>
+                  <th scope="col" class="r">Levels</th>
+                  <th scope="col" class="r">Donors</th>
+                  <th scope="col" class="r">Prospects</th>
+                  <th scope="col" class="r">Smallest gift</th>
+                </tr>
+              </thead>
+              <tbody id="shareBody"></tbody>
+            </table>
+          </div>
+          <p class="fineprint mt-m">Every column is the same halving ladder applied to a different lead share. The last level splits the remainder across its gifts, rounded to the dollar, so a ladder can land a few dollars either side of the goal.</p>
+        </div>
+
+        <div class="summary" id="summaryBlock">
+          <div class="summary__head">
+            <h4>Result summary — paste into a campaign plan</h4>
+            <div>
+              <span class="copied" id="copyFlag">Copied</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySummary">Copy</button>
+            </div>
+          </div>
+          <pre id="summaryText"></pre>
+          <p class="summary__next"><a id="toBoardBrief" href="board-brief-generator.html">Write the one-page board brief →</a><span id="handoffNote">Opens the document generator. Nothing from this page is carried over.</span></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <a class="livebar" id="liveBar" href="#results" hidden>
+    <span class="livebar__k">Needs</span>
+    <b class="livebar__v" id="liveVal">—</b>
+    <span class="livebar__d" id="liveDelta"></span>
+    <span class="livebar__go">See result ↓</span>
+  </a>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The arithmetic</span></p>
+        <h2>What each line is, and where it lands.</h2>
+      </div>
+
+      <dl class="defs">
+        <div>
+          <dt>Lead gift</dt>
+          <dd>
+            The first and largest gift the chart is built around. It is the reader's assumption, not a rule: set the share to whatever the top prospect conversation has been tested at, or what the board is prepared to ask for.
+            <div class="formula"><b>lead gift</b> = goal × lead share</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>The halving ladder</dt>
+          <dd>
+            Each level below the lead gift asks for half the amount of the one above and needs twice as many gifts. That makes every full level carry the same total as the lead gift — which is what “balanced” means in a gift range chart.
+            <div class="formula"><b>level i gift</b> = lead gift ÷ 2<sup>(i−1)</sup> · <b>gifts</b> = 2<sup>(i−1)</sup> · <b>level total</b> = gift × gifts</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Levels and the last rung</dt>
+          <dd>
+            The ladder runs until it covers the goal: the ceiling of 100 divided by the lead share, capped at eight levels. The last level closes whatever the levels above have not raised — gifts = the remaining goal divided by the half-step gift, rounded up — and its gift per donor is that remainder split across those gifts, rounded to the dollar. A ladder can therefore land a few dollars either side of the goal, and the note under the table says which.
+            <div class="formula"><b>levels</b> = ⌈100 ÷ lead share %⌉ (max 8) · <b>last gifts</b> = ⌈remaining ÷ half-step gift⌉ · <b>last gift</b> = remaining ÷ last gifts</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Qualified prospects</dt>
+          <dd>
+            Gifts × the prospects-per-gift ratio, rounded up at each level. The ratio is how many qualified prospects you expect to need for one gift; it is a planning input, not a conversion rate published anywhere we could source.
+            <div class="formula"><b>prospects</b> = gifts × prospects per gift</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Level total and its share of the goal</dt>
+          <dd>
+            The dollars a level raises, and how much of the goal that is. On the halving ladder every full level equals the lead gift; the last level is the remainder.
+            <div class="formula"><b>level total</b> = gift × gifts · <b>share of goal</b> = level total ÷ goal</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>The top of the ladder</dt>
+          <dd>
+            The lead gift plus the next level — one donor and the two gifts that match the lead — is the part of the goal that rests on the fewest people. The verdict reads that concentration and prints the share of the goal it carries.
+            <div class="formula"><b>top donors</b> = level 1 gifts + level 2 gifts · <b>top share</b> = (level 1 total + level 2 total) ÷ goal</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= WHAT IS NOT USED ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>No benchmark table</span></p>
+        <h2>The ladder is a convention. The two inputs are yours.</h2>
+      </div>
+
+      <div class="prose">
+        <p>A gift range chart is a planning convention, not a measurement. It works backwards from a goal: name the largest gift first, then ask what the next rung looks like if the rungs below have to carry the same weight. The arithmetic is old and public, and it is printed in full in the section above so you can check every row with a calculator.</p>
+        <p>The rule of thirds is a cousin of the same idea — a third of the goal from the top, a third from the middle and a third from the many. It is shorthand for how a campaign's money is spread across donor levels, not a figure from a panel. This calculator uses the halving ladder instead because it is one line of arithmetic that balances at every level.</p>
+        <p>What this page will not do is quote a sector lead-gift share or a prospects-per-gift ratio as if either were measured. The Fundraising Effectiveness Project measures donor retention and M+R Benchmarks measures digital programmes; neither publishes anything of the kind. So both numbers are inputs the reader sets, the 20% default is explained by arithmetic rather than authority, and the four bands that describe the result are ours.</p>
+        <p>If the campaign expects matching gifts, price them separately in <a href="matching-gift-calculator.html">matching gift potential</a>; if you are deciding what an event raises once staff time is counted, use <a href="event-roi-calculator.html">event ROI &amp; cost per dollar raised</a>, and read the rule this page follows in the <a href="methodology.html">methodology</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>Limits</span></p>
+        <h2>What this calculator cannot see.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>It is a plan, not a forecast.</strong> Real gifts do not land on halving targets. The chart is a structure for assigning asks: each level is a number of named prospects a solicitor is responsible for, not a promise that they will give.</li>
+          <li><strong>Whole-dollar rounding.</strong> Gift amounts are rounded to the dollar, and the last level splits the remainder across its gifts. That can put the ladder a few dollars over or under the goal; the note under the table says which, and it is small enough to leave as a cushion.</li>
+          <li><strong>The ratio is not a conversion rate.</strong> Prospects per gift tells you how many qualified prospects a gift asks for. It does not say how many cold names become qualified, how long cultivation takes, or what share of qualified prospects say no.</li>
+          <li><strong>It stops at eight levels.</strong> A lead share below about 12.5% would need more rungs than that, so the ladder stops at eight and the last level carries the remainder.</li>
+          <li><strong>One gift per donor per level.</strong> A donor who gives in two years is counted once, at one level. The chart ignores upgrades, lapsed donors and pledges paid over several years.</li>
+          <li><strong>Matching gifts and in-kind gifts are not modelled.</strong> Employer matches have their own page, and a donated room or item is not a gift a gift range chart should count.</li>
+          <li><strong>US dollars only, and no tax advice.</strong> Nothing here is a valuation or a receipt.</li>
+        </ul>
+        <p>None of that makes the number useless. It makes it a working plan: the lead gift is the first conversation, each level has a donor count and a prospect count attached, and the bottom of the ladder shows the volume the campaign is really asking for.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Seven questions about these numbers.</h2>
+      </div>
+      <div class="prose">
+        <h3>What is a gift range chart?</h3>
+        <p>A gift range chart is a plan for a campaign, written from the top down: the amount the lead gift has to be, then each level below it, with the number of gifts and qualified prospects each level needs to close the goal. It is a target structure for assigning asks — it does not predict who will give what.</p>
+
+        <h3>How does this calculator build the gift levels?</h3>
+        <p>It uses a halving ladder. The lead gift is the goal multiplied by the lead-gift share. Each level below asks for half the gift of the level above and twice as many gifts, so every full level carries the same total as the lead gift. On the default $500,000 goal and 20% lead share that is five levels: one gift of $100,000, two of $50,000, four of $25,000, eight of $12,500 and sixteen of $6,250 — 31 donors in all.</p>
+
+        <h3>Why is the lead gift share set at 20% — and is it a sector standard?</h3>
+        <p>No. No primary source we could open publishes a standard lead-gift share, so 20% is not quoted as a benchmark. It is the default because 20% closes the halving ladder in exactly five equal levels — 1 + 2 + 4 + 8 + 16 donors — which makes the chart easy to read and check by hand. Change it to whatever your own top-prospect conversation supports; the verdict and the table below the chart show what each share does.</p>
+
+        <h3>What prospect-to-gift ratio should I use?</h3>
+        <p>That is your call, not ours. Three qualified prospects per gift and four per gift are the familiar planning ratios, but neither comes from a measured sector sample we could cite, so the calculator makes the ratio an input starting at 3:1. If your own solicitation history shows that a gift closes after six qualified conversations, enter 6.</p>
+
+        <h3>Why does the last level look different from the halving steps above it?</h3>
+        <p>Because the ladder stops when it covers the goal. The number of levels is the ceiling of 100 divided by the lead share, capped at eight, and the last level closes whatever the levels above have not raised: it needs the remaining goal divided by the half-step gift, rounded up to whole gifts, and its gift amount is that remainder split across those gifts. With a 15% lead share on a $500,000 goal, six full levels carry 90% of the goal and the seventh level closes the remaining $50,000 with 43 gifts of about $1,162.</p>
+
+        <h3>Does the chart include matching gifts, pledges or multi-year gifts?</h3>
+        <p>Not here. Every gift is counted once at its level, in today's dollars. Matching gifts belong in the matching gift potential calculator, where the employer's share is priced on its own; multi-year pledges count in the chart only if you enter the whole commitment as the gift on the level it belongs to. Splitting a pledge across years does not change the total.</p>
+
+        <h3>Where do the numbers come from, and does the calculator store what I type?</h3>
+        <p>Every figure is calculated from the goal, the lead share and the prospect ratio you enter. There is no benchmark table on this page because no primary source publishes a lead-gift share or a prospects-per-gift ratio, and the site's rule is that a figure we could not read at its source does not go on a page. The arithmetic runs in your browser: nothing is transmitted and nothing is stored, not in local storage and not in the address, so closing the tab clears it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. Every gift range chart I have been handed was either a spreadsheet nobody could check or a slide with no prospect counts. The ladder here is the version I wish I had been given: the formula on the page, the donors and the prospects visible at every level.</p>
+          <p class="meta">Reviewed 17 December 2026 · <a href="about.html">About the author</a> · <a href="methodology.html">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">Price the match, then price the event</h2>
+      <p>A lead gift often opens a campaign that donors' employers will match — see what an eligible share of gifts is worth in <a href="matching-gift-calculator.html">Matching gift potential</a>. Or test a goal against what an event really raises once staff time is counted, in <a href="event-roi-calculator.html">Fundraising event ROI &amp; cost per dollar raised</a>.</p>
+      <p class="mt-m"><a href="index.html#tools">See the full tool list →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="index.html">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="donor-retention-calculator.html">Donor retention &amp; LTV</a></li>
+          <li><a href="monthly-giving-calculator.html">Monthly giving switch</a></li>
+          <li><a href="donor-ltv-calculator.html">Donor LTV &amp; campaign payback</a></li>
+          <li><a href="campaign-roi-calculator.html">Email &amp; year-end campaign ROI</a></li>
+          <li><a href="event-roi-calculator.html">Event ROI &amp; cost per dollar</a></li>
+          <li><a href="gift-range-chart-calculator.html">Gift range chart</a></li>
+          <li><a href="matching-gift-calculator.html">Matching gift potential</a></li>
+          <li><a href="board-brief-generator.html">Board brief &amp; donor letters</a></li>
+          <li><a href="index.html#tools">All fourteen tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About &amp; author</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="how-to-present-donor-retention-to-your-board.html">Board retention guide</a></li>
+          <li><a href="donorbox-vs-givebutter-fees-2026.html">Platform fee arithmetic</a></li>
+          <li><a href="affiliate-disclosure.html">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy &amp; cookies</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
+      <p>No account needed. Nothing you type leaves your browser.</p>
+      <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/gift-range-calc.js" defer></script>
+<script src="assets/gift-range.js" defer></script>
+</body>
+</html>

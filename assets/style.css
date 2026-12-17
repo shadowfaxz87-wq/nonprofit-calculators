@@ -2018,3 +2018,32 @@ table.data td.minus { color: var(--brick); font-weight: 600; }
 .c-bar--neg { fill: var(--brick); opacity: 0.18; }
 
 .chart__key--bar i { height: 9px; width: 14px; background: var(--green); opacity: 0.45; }
+
+/* --- v2.5 long-tail pair: gift range chart and matching gift potential ---- */
+
+/* Range slider (the eligible-share input on the matching gift page) */
+.field__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.field__out { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--green-deep); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.range-wrap { display: block; padding: 6px 0 2px; }
+input[type="range"].range {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer;
+}
+input[type="range"].range::-webkit-slider-runnable-track { height: 4px; background: var(--rule-2); border-radius: 2px; }
+input[type="range"].range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px; margin-top: -8px; border-radius: 50%;
+  background: var(--green); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--green);
+}
+input[type="range"].range::-moz-range-track { height: 4px; background: var(--rule-2); border-radius: 2px; }
+input[type="range"].range::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--green); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--green);
+}
+input[type="range"].range:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.range-scale { display: flex; justify-content: space-between; font: 500 11.5px var(--sans); color: var(--ink-3); margin-top: 2px; }
+
+/* Gift range chart: the closing bar and its value labels */
+.c-bar--last { fill: var(--green-deep); opacity: 0.42; }
+.c-end--bar { font: 500 11.5px var(--sans); fill: var(--ink-2); }
+.chart__key--dot i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }

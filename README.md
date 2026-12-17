@@ -19,6 +19,8 @@ monthly-giving-calculator.html   Tool 04 (monthly giving switch)
 donor-ltv-calculator.html        Tool 12 (donor LTV & campaign payback)
 campaign-roi-calculator.html    Tool 09 (email & year-end campaign ROI)
 event-roi-calculator.html       Tool 10 (event ROI & cost per dollar)
+gift-range-chart-calculator.html Tool 13 (gift range chart)
+matching-gift-calculator.html   Tool 14 (matching gift potential)
 board-brief-generator.html       Document tool 01 (board brief + donor letters)
 how-to-present-donor-retention-to-your-board.html  Guide: board retention report
 donorbox-vs-givebutter-fees-2026.html             Guide: platform fee arithmetic
@@ -30,6 +32,8 @@ assets/monthly-giving-calc.js  assets/monthly-giving.js
 assets/donor-ltv-calc.js  assets/donor-ltv.js
 assets/campaign-roi-calc.js  assets/campaign-roi.js
 assets/event-roi-calc.js  assets/event-roi.js
+assets/gift-range-calc.js  assets/gift-range.js
+assets/matching-gift-calc.js  assets/matching-gift.js
 assets/generator-doc.js  assets/generator.js  assets/exports-gate.js
 assets/og.png  assets/favicon.svg  assets/favicon.png  assets/apple-touch-icon.png
 assets/logo/                     Peter's LaB. logo SVG set (not used on pages;
