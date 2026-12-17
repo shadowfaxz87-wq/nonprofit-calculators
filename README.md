@@ -26,6 +26,7 @@ lapsed-donor-calculator.html    Tool 15 (lapsed donor recovery)
 board-brief-generator.html       Document tool 01 (board brief + donor letters)
 how-to-present-donor-retention-to-your-board.html  Guide: board retention report
 donorbox-vs-givebutter-fees-2026.html             Guide: platform fee arithmetic
+how-to-calculate-grant-indirect-costs.html         Guide: grant indirect cost (MTDC, 15% de minimis)
 methodology.html                 review rules, sources, correction log
 about.html  privacy.html  terms.html  affiliate-disclosure.html
 404.html  robots.txt  sitemap.xml  ads.txt  .nojekyll  CNAME

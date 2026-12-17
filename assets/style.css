@@ -1233,6 +1233,17 @@ ol.sources .pub { font-weight: 600; color: var(--ink); }
 .doc-body--guide > .callout { max-width: var(--measure); }
 .doc-body--guide > .table-wrap { max-width: 980px; }
 .doc-body--guide > .table-wrap table.data { min-width: 680px; }
+/* A guide table with three or four short columns reads better shrunk to the
+   screen than swiped sideways; the min-width above is for the wide ones. */
+@media (max-width: 700px) {
+  .doc-body--guide > .table-wrap--narrow table.data { min-width: 0; }
+  .doc-body--guide > .table-wrap--narrow table.data th,
+  .doc-body--guide > .table-wrap--narrow table.data td { padding-right: 6px; }
+}
+@media (max-width: 380px) {
+  .doc-body--guide > .table-wrap--narrow table.data th,
+  .doc-body--guide > .table-wrap--narrow table.data td { font-size: 12.5px; }
+}
 
 .toc {
   border-top: 1px solid var(--rule-2);
