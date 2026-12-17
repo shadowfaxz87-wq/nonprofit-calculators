@@ -2047,3 +2047,20 @@ input[type="range"].range:focus-visible { outline: 2px solid var(--green); outli
 .c-bar--last { fill: var(--green-deep); opacity: 0.42; }
 .c-end--bar { font: 500 11.5px var(--sans); fill: var(--ink-2); }
 .chart__key--dot i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+
+/* Directory badges: one quiet row at the very bottom of the footer --------- */
+.foot__badges {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 2px;
+}
+.foot__badges a { display: inline-flex; line-height: 0; opacity: 0.86; transition: opacity 0.15s ease; }
+.foot__badges a:hover, .foot__badges a:focus-visible { opacity: 1; }
+.foot__badges img { display: block; height: 30px; width: auto; max-width: 100%; }
+@media (max-width: 640px) {
+  .foot__badges { gap: 8px 10px; }
+  .foot__badges img { height: 26px; }
+}
