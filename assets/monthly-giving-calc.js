@@ -70,10 +70,14 @@
   }
 
   /* Expected monthly payments a new sustainer makes in year y (1-based):
-     the sum of the survival probability at each month of that year.       */
+     the sum of the survival probability at each month of that year.
+     Month 0 is the sign-up payment — the card is charged when the donor
+     says yes, and the month-0 anchor is 100% because nobody has lapsed yet.
+     So year 1 is months 0–11, year 2 is months 12–23, and so on: twelve
+     payment dates a year, the first of them taken in full.               */
   function paymentsInYear(year) {
     var total = 0;
-    var first = (year - 1) * 12 + 1;
+    var first = (year - 1) * 12;
     for (var m = first; m < first + 12; m++) total += survivalAt(m);
     return total;
   }

@@ -117,8 +117,8 @@
       key: "none",
       tone: "is-mid",
       label: "No gifts at these rates",
-      headline: "No gift comes out of the funnel at these inputs, so the cost is a pure loss.",
-      body: "{sends} emails at {clickRate} click-through and {giftConv} of clickers giving round to fewer than one gift. Covering {cost} at {avgGift} a gift needs {giftsNeeded} gifts, so the campaign has to find that many before it costs nothing at all — from more clicks, a higher share of clickers giving, or a bigger average gift.",
+      headline: "No gift comes out of the funnel at these inputs, {lossLine}.",
+      body: "{sends} emails at {clickRate} click-through and {giftConv} of clickers giving round to fewer than one gift. {costSentence} {routeSentence}",
       actions: [
         "<b>Test on a slice before the whole list.</b> A click rate of {clickRate} on the full file is a guess; on 2,000 names it is a measurement, and it costs a fraction of {cost}.",
         "<b>Look at the last email that worked.</b> Its subject line, its ask and its landing page are the only evidence you have. Rebuild the series from that one rather than from a template.",
@@ -253,6 +253,16 @@
       beCtr: beClickRate !== null ? beClickRate.toFixed(2) + "%" : "—",
       beGiftConv: beGiftConv !== null ? Math.min(100, beGiftConv).toFixed(1) + "%" : "—",
       giftsNeeded: giftsNeeded >= 10 ? Math.round(giftsNeeded).toLocaleString("en-US") : giftsNeeded.toFixed(1),
+      /* With no cost entered there is nothing to cover, so the loss language
+         of the no-gifts tier would be describing a spend that does not
+         exist. */
+      lossLine: cost > 0 ? "so the cost is a pure loss" : "and nothing has been spent on it",
+      costSentence: cost > 0
+        ? "Covering " + money(cost) + " at " + money2(avgGift) + " a gift needs " + (giftsNeeded >= 10 ? Math.round(giftsNeeded).toLocaleString("en-US") : giftsNeeded.toFixed(1)) + " gifts, so the campaign has to find that many before it costs nothing at all."
+        : "Nothing has been spent on it, so there is no cost to cover — and no revenue either.",
+      routeSentence: cost > 0
+        ? "The routes back are more clicks, a higher share of clickers giving, or a bigger average gift."
+        : "Enter the click-through rate, the share of clickers who give and the average gift as you expect them, and the funnel will price them.",
       tenBp: money(sends * 0.001 * (giftConv / 100) * avgGift),
       fundraisingEmails: String(BENCH.fundraisingEmailsPerSub),
       messages: String(BENCH.messagesPerSub),

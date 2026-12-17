@@ -405,14 +405,20 @@
       rateBlock.hidden = false;
       var rateSum = $("rateSum");
       if (rateSum) {
+        /* The ceiling is 15% of MTDC whichever base the reader charges on,
+           so the comparison is in dollars against MTDC, not rate against
+           rate on the chosen base. */
+        var vsDeMinimis;
+        if (result.indirect > result.deMinimisDollars + 0.005) {
+          vsDeMinimis = money0.format(result.above) + " above what the ceiling would recover, and that difference needs a negotiated rate or the funder's written policy.";
+        } else if (Math.abs(result.indirect - result.deMinimisDollars) <= 0.005) {
+          vsDeMinimis = "the same figure, with no rate agreement to document.";
+        } else {
+          vsDeMinimis = money0.format(result.foregone) + " more than you are charging — recoverable without a rate agreement or a justification.";
+        }
         rateSum.innerHTML = "<b>" + money0.format(result.indirect) + "</b> of indirect cost at " +
-          pct1(result.indirectRate) + " of " + result.baseShort + ". The federal de minimis ceiling would allow " +
-          money0.format(result.deMinimisDollars) + " on the same base — " +
-          (result.indirectRate > Calc.DE_MINIMIS
-            ? money0.format(result.above) + " less, and no justification needed."
-            : result.indirectRate === Calc.DE_MINIMIS
-              ? "the same figure, with no rate agreement to document."
-              : money0.format(result.foregone) + " more than you are charging, without a negotiated rate.");
+          pct1(result.indirectRate) + " of " + result.baseShort + ". The federal de minimis ceiling is 15% of MTDC, " +
+          "which on this budget is " + money0.format(result.deMinimisDollars) + ": " + vsDeMinimis;
       }
     }
 

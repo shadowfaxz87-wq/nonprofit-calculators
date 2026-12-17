@@ -176,7 +176,7 @@
     lines.push("Donor retention: " + pct1(r.retention) + "  (FEP 2025 sector average 43.3%; " + signed(r.fepGap) + " pp)");
     lines.push("Churn: " + pct1(r.churn) + " of last year's donors did not give again");
     lines.push("Expected donor lifetime: " + (r.lifetime ? r.lifetime.toFixed(1) + " years" : "no churn"));
-    lines.push("Donor lifetime value: " + money0.format(r.ltv || 0) + "  (average annual giving " + money2.format(r.annualValue) + ")");
+    lines.push("Donor lifetime value: " + (r.ltv === null || !isFinite(r.ltv) ? "not defined at 0% churn" : money0.format(r.ltv)) + "  (average annual giving " + money2.format(r.annualValue) + ")");
     lines.push("+5 points of retention, three years: +" + money0.format(r.scenario.deltaRevenue) +
                " on a " + int.format(r.inputs.lastYear) + "-donor base");
     if (r.newRetention) {
@@ -385,7 +385,10 @@
 
     setText("out-churn", result.churn.toFixed(1) + "%");
     setText("out-lifetime", result.lifetime ? result.lifetime.toFixed(1) : "\u221e");
-    setText("out-ltv", money0.format(result.ltv || 0));
+    /* At 100% retention there is no finite expected lifetime, so lifetime
+       value is undefined rather than zero — showing $0 would say the
+       opposite of what the rate means. */
+    setText("out-ltv", result.ltv === null || !isFinite(result.ltv) ? "\u2014" : money0.format(result.ltv));
 
     remember(result);
     placeBriefLink();

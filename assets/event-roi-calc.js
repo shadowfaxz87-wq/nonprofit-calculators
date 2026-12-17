@@ -271,7 +271,9 @@
       ticketNeed: money(Math.max(0, need)),
       ticketSentence: need > 0
         ? "The ticket line has to bring in " + money(need) + " in total to cover everything else"
-        : "Sponsorship and other income already cover the full cost, so every ticket sold is surplus",
+        : (sponsorship + otherRevenue > 0
+          ? "Sponsorship and other income already cover the full cost, so every ticket sold is surplus"
+          : "No ticket, sponsorship or other income is entered yet, so the whole cost is still to be raised"),
       ticketsShort: ticketsShort !== null ? Math.ceil(ticketsShort).toLocaleString("en-US") : "—"
     };
 

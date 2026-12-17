@@ -19,6 +19,7 @@
     fepNew: 18.9,            // FEP Q4 2025, new donors
     fepRepeat: 59.3,         // FEP Q4 2025, repeat donors
     fepRecapture: 3.0,       // FEP Q4 2025
+    fepTopBand: 69.5,        // FEP Q4 2025: the highest band ($50K +), the top of the reported range
     mrOverall: 48,           // M+R Benchmarks 2026, online one-time donors
     mrNew: 24,               // M+R Benchmarks 2026
     mrPrior: 66,             // M+R Benchmarks 2026
@@ -80,7 +81,7 @@
     },
     {
       key: "above",
-      max: BENCH.fepOverall + 20,
+      max: BENCH.fepTopBand,
       tone: "is-high",
       label: "Above the sector",
       headline: "Above the average. The next risk is composition, not the rate.",

@@ -130,7 +130,8 @@
   }
 
   function money(n) {
-    return "$" + Math.round(n).toLocaleString("en-US");
+    var r = Math.round(n);
+    return (r < 0 ? "−$" : "$") + Math.abs(r).toLocaleString("en-US");
   }
 
   function money2(n) {
@@ -260,7 +261,7 @@
       cost: money(cost),
       donors: Math.round(donors).toLocaleString("en-US"),
       net: (campaignNet >= 0 ? "" : "−") + money(Math.abs(campaignNet)),
-      roi: (roi >= 0 ? "+" : "−") + roi.toFixed(0) + "%",
+      roi: (roi >= 0 ? "+" : "−") + Math.abs(roi).toFixed(0) + "%",
       payback: monthsLabel(paybackMonths),
       shareInYear: paybackMonths === null ? "never" : (function () {
         var m = paybackMonths % 12;

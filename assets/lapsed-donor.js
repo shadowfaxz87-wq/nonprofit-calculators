@@ -40,6 +40,10 @@
 
   function $(id) { return document.getElementById(id); }
   function setText(id, value) { var el = $(id); if (el) el.textContent = value; }
+  /* A net of a few cents rounds to "-$0" in the currency formatter, which
+     reads as an error; anything under half a dollar is shown as $0. */
+  function netText(n) { return Math.abs(n) < 0.5 ? money0.format(0) : money0.format(n); }
+  function perDonorText(n) { return isFinite(n) ? money2.format(n) : "\u2014"; }
   function pct1(n) {
     var r = Math.round(n * 10) / 10;
     return (r % 1 === 0 ? String(r) : r.toFixed(1)) + "%";
@@ -103,9 +107,9 @@
     L.push("Recovered revenue:  " + money0.format(r.revenue) + " (average gift " + money2.format(r.blendedGift) + ")");
     L.push("Campaign cost:      " + money0.format(r.cost) + " (" + intFmt.format(r.inputs.lybunt + r.inputs.sybunt) + " donors × " +
       r.inputs.contacts + " contacts × " + money2.format(r.inputs.costPerContact) + " + " + money0.format(r.inputs.fixedCost) + " fixed)");
-    L.push("Net:                " + money0.format(r.net) + " · " + multiple(r.roi) + " recovered per $1 spent");
-    L.push("Cost per reactivated donor: " + money2.format(r.costPerDonor));
-    L.push("Break-even LYBUNT rate: " + (isFinite(r.breakEvenRate) ? pct1(r.breakEvenRate) : "—") + " with the SYBUNT rate held at the same ratio");
+    L.push("Net:                " + netText(r.net) + " · " + multiple(r.roi) + " recovered per $1 spent");
+    L.push("Cost per reactivated donor: " + perDonorText(r.costPerDonor));
+    L.push("Break-even LYBUNT rate: " + (!isFinite(r.breakEvenRate) ? "—" : (r.breakEvenRate > 100 ? "over 100%" : pct1(r.breakEvenRate))) + " with the SYBUNT rate held at the same ratio");
     L.push("");
     L.push("Three-year view if reactivated donors then behave like the FEP's repeat donors (" + pct1(Calc.REPEAT_RETENTION) + " give again), same average gift, no further campaign cost: " +
       money0.format(r.threeYear.y1) + " + " + money0.format(r.threeYear.y2) + " + " + money0.format(r.threeYear.y3) + " = " + money0.format(r.threeYear.total) + ".");
@@ -317,13 +321,13 @@
     setText("out-reactivatedLabel", intFmt.format(result.lybuntReactivated) + " LYBUNT · " + intFmt.format(result.sybuntReactivated) + " SYBUNT");
     setText("out-cost", money0.format(result.cost));
     setText("out-costLabel", intFmt.format(result.lapsedDonors) + " donors × " + result.inputs.contacts + " contacts");
-    setText("out-net", money0.format(result.net));
+    setText("out-net", netText(result.net));
     setText("out-netLabel", result.net >= 0 ? "recovered over cost" : "short of breaking even");
-    setText("out-perdonor", money2.format(result.costPerDonor));
-    setText("out-perdonorLabel", "average gift " + money2.format(result.blendedGift));
+    setText("out-perdonor", perDonorText(result.costPerDonor));
+    setText("out-perdonorLabel", result.reactivated > 0 ? "average gift " + money2.format(result.blendedGift) : "no donor reactivated");
     setText("out-roi", multiple(result.roi));
     setText("out-roiLabel", "recovered per $1 spent");
-    setText("out-breakeven", isFinite(result.breakEvenRate) ? pct1(result.breakEvenRate) : "\u2014");
+    setText("out-breakeven", !isFinite(result.breakEvenRate) ? "\u2014" : (result.breakEvenRate > 100 ? "over 100%" : pct1(result.breakEvenRate)));
     setText("out-breakevenLabel", "with SYBUNT at the same ratio");
 
     var tierEl = $("verdictTier");
@@ -358,10 +362,10 @@
       stepBlock.hidden = false;
       var stepSum = $("stepSum");
       if (stepSum) {
-        stepSum.innerHTML = "<b>" + (isFinite(result.breakEvenRate) ? pct1(result.breakEvenRate) : "—") +
+        stepSum.innerHTML = "<b>" + (!isFinite(result.breakEvenRate) ? "—" : (result.breakEvenRate > 100 ? "over 100%" : pct1(result.breakEvenRate))) +
           "</b> is the LYBUNT rate at which the campaign pays for itself, with the SYBUNT rate held at the same ratio. At the " +
           pct1(result.inputs.lybuntRate) + " modelled above, the appeal returns " + multiple(result.roi) +
-          " per $1 spent and " + money2.format(result.costPerDonor) + " per reactivated donor.";
+          " per $1 spent and " + perDonorText(result.costPerDonor) + " per reactivated donor.";
       }
     }
 

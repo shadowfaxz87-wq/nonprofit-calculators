@@ -75,7 +75,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "What is the break-even monthly gift for a sustainer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Break-even monthly gift = annual one-time giving × (1 + one-time retention + one-time retention squared) ÷ the expected number of monthly payments over three years. On the default inputs — $183 a year from a one-time donor, M+R's 48% online one-time retention, and M+R's sustainer survival curve — a three-year sustainer makes about 22.1 monthly payments, so the break-even gift is about $14.16 a month. Below that line, three years of monthly giving earns less than the one-time giving it replaces."
+        "text": "Break-even monthly gift = annual one-time giving × (1 + one-time retention + one-time retention squared) ÷ the expected number of monthly payments over three years. On the default inputs — $183 a year from a one-time donor, M+R's 48% online one-time retention, and M+R's sustainer survival curve — a three-year sustainer makes about 22.75 monthly payments — the first is taken at sign-up (month 0) and each later month is weighted by the share still giving, so year 1 carries 10.12 of them — which puts the break-even gift at about $13.76 a month. Below that line, three years of monthly giving earns less than the one-time giving it replaces."
       }
     },
     {
@@ -91,7 +91,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Is monthly giving better than one-time giving?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Over three years it depends on the monthly amount, the share who switch and what the one-time donor would have given anyway. At the default inputs — $25 a month, 10% of 1,000 one-time donors switching, $183 a year per one-time donor at 48% retention — three years of monthly giving is worth about $553 per donor who switches against $313 on the one-time path: a net gain of about $240 per donor, because the monthly ask clears the $14.16 break-even gift. Under the break-even gift, switching loses money over three years."
+        "text": "Over three years it depends on the monthly amount, the share who switch and what the one-time donor would have given anyway. At the default inputs — $25 a month, 10% of 1,000 one-time donors switching, $183 a year per one-time donor at 48% retention — three years of monthly giving is worth about $569 per donor who switches against $313 on the one-time path: a net gain of about $256 per donor, because the monthly ask clears the $13.76 break-even gift. Under the break-even gift, switching loses money over three years."
       }
     },
     {
@@ -238,15 +238,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="result-top">
           <p class="result-top__label">Three-year net gain from switching</p>
           <div class="result-top__row">
-            <span class="big big--money" id="out-net3">+$23,976</span>
-            <span class="delta delta--good" id="out-delta"><b>+$240</b>per donor who switches</span>
+            <span class="big big--money" id="out-net3">+$25,581</span>
+            <span class="delta delta--good" id="out-delta"><b>+$256</b>per donor who switches</span>
           </div>
         </div>
 
         <dl class="minor">
           <div>
             <dt>Year 1 net gain</dt>
-            <dd><span id="out-net1">+$6,275</span><small>against staying one-time</small></dd>
+            <dd><span id="out-net1">+$7,000</span><small>against staying one-time</small></dd>
           </div>
           <div>
             <dt>Sustainers still giving at 12 months</dt>
@@ -254,14 +254,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div>
             <dt>Break-even monthly gift</dt>
-            <dd><span id="out-breakeven">$14.16</span><small>your ask vs break-even</small></dd>
+            <dd><span id="out-breakeven">$13.76</span><small>your ask vs break-even</small></dd>
           </div>
         </dl>
 
         <div class="verdict">
           <span class="verdict__tier is-high" id="verdictTier">Comfortably above break-even</span>
           <h3 id="verdictHeadline">At $25 a month, a donor who switches is worth 1.77× the break-even point.</h3>
-          <p id="verdictBody">For every donor who says yes, three years of monthly gifts — on the sector's reported survival curve — come to $553, against $313 if they stayed a one-time donor. At a 10% conversion rate across 1,000 donors, that is +$23,976 in net additional giving over three years, or +$240 per donor who switches.</p>
+          <p id="verdictBody">For every donor who says yes, three years of monthly gifts — on the sector's reported survival curve — come to $569, against $313 if they stayed a one-time donor. At a 10% conversion rate across 1,000 donors, that is +$25,581 in net additional giving over three years, or +$256 per donor who switches.</p>
           <ol id="verdictActions"></ol>
           <p class="verdict__note">The five bands are ours, not M+R's: a reading aid set around the break-even monthly gift (within ±5%, above, and 1.5× and over). <a href="methodology.html#derived">How they are set</a></p>
         </div>
@@ -368,8 +368,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div>
           <dt>Expected monthly payments</dt>
           <dd>
-            A new sustainer does not make 36 payments in three years. M+R Benchmarks 2026 reports that 10% stop within two months, 81% are still giving at seven months and 71% after a full year. Reading those points as a straight-line survival curve gives about <b>9.83 payments in year 1</b>, <b>7.18 in year 2</b> and <b>5.10 in year 3</b> — 22.1 in all. Years after the first are a derived extension: applying the 71% twelve-month rate again gives 50.4% at 24 months and 35.8% at 36 months, close to M+R's "a little more than half" after two full years.
-            <div class="formula"><b>year 1</b> = $25 × 9.83 ≈ $246 per sustainer · <b>three years</b> = $25 × 22.11 ≈ $553</div>
+            A new sustainer does not make 36 payments in three years. M+R Benchmarks 2026 reports that 10% stop within two months, 81% are still giving at seven months and 71% after a full year. The first payment is taken at sign-up, before anyone has lapsed, so it counts in full: reading the published points as a straight-line survival curve gives about <b>10.12 payments in year 1</b>, <b>7.39 in year 2</b> and <b>5.25 in year 3</b> — 22.75 in all. Years after the first are a derived extension: applying the 71% twelve-month rate again gives 50.4% at 24 months and 35.8% at 36 months, close to M+R's "a little more than half" after two full years.
+            <div class="formula"><b>year 1</b> = $25 × 10.12 ≈ $253 per sustainer · <b>three years</b> = $25 × 22.75 ≈ $569</div>
           </dd>
         </div>
 
@@ -495,13 +495,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p>Neither the FEP nor M+R publishes a rate for one-time donors switching to monthly giving, and this site does not invent one. The calculator leaves the conversion share as your own assumption. What M+R Benchmarks 2026 does report is the result: monthly giving was 27% of all online revenue in 2025, 22% at organisations under $1M and 37% at those over $10M. Use that as a mix to compare against, not as a conversion target.</p>
 
         <h3>What is the break-even monthly gift for a sustainer?</h3>
-        <p>Break-even monthly gift = annual one-time giving × (1 + one-time retention + one-time retention squared) ÷ the expected number of monthly payments over three years. On the default inputs — $183 a year from a one-time donor, M+R's 48% online one-time retention, and M+R's sustainer survival curve — a three-year sustainer makes about 22.1 monthly payments, so the break-even gift is about $14.16 a month. Below that line, three years of monthly giving earns less than the one-time giving it replaces.</p>
+        <p>Break-even monthly gift = annual one-time giving × (1 + one-time retention + one-time retention squared) ÷ the expected number of monthly payments over three years. On the default inputs — $183 a year from a one-time donor, M+R's 48% online one-time retention, and M+R's sustainer survival curve — a three-year sustainer makes about 22.75 monthly payments — the first is taken at sign-up (month 0) and each later month is weighted by the share still giving, so year 1 carries 10.12 of them — which puts the break-even gift at about $13.76 a month. Below that line, three years of monthly giving earns less than the one-time giving it replaces.</p>
 
         <h3>How long does a monthly donor stay?</h3>
         <p>M+R Benchmarks 2026 reports that 10% of sustainers stop giving within two months of setting up a monthly gift, 81% are still giving after seven months, and 71% are still active after a full year; a little more than half are still active after two full years. The calculator uses the published points and extends the 12-month 71% rate to 24 and 36 months (50.4% and 35.8%), which the page labels as derived.</p>
 
         <h3>Is monthly giving better than one-time giving?</h3>
-        <p>Over three years it depends on the monthly amount, the share who switch and what the one-time donor would have given anyway. At the default inputs — $25 a month, 10% of 1,000 one-time donors switching, $183 a year per one-time donor at 48% retention — three years of monthly giving is worth about $553 per donor who switches against $313 on the one-time path: a net gain of about $240 per donor, because the monthly ask clears the $14.16 break-even gift. Under the break-even gift, switching loses money over three years.</p>
+        <p>Over three years it depends on the monthly amount, the share who switch and what the one-time donor would have given anyway. At the default inputs — $25 a month, 10% of 1,000 one-time donors switching, $183 a year per one-time donor at 48% retention — three years of monthly giving is worth about $569 per donor who switches against $313 on the one-time path: a net gain of about $256 per donor, because the monthly ask clears the $13.76 break-even gift. Under the break-even gift, switching loses money over three years.</p>
 
         <h3>What share of online revenue comes from monthly giving?</h3>
         <p>27% of all online revenue in 2025, according to M+R Benchmarks 2026. It varies by size: 22% at organisations under $1M in annual revenue and 37% at organisations over $10M. It is a share of online revenue, not of donors, and not a target for any one campaign.</p>

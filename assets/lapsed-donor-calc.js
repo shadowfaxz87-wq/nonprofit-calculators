@@ -312,7 +312,9 @@
       costToRaise: isFinite(costToRaise) ? money2(costToRaise) : "—",
       costPerDonor: isFinite(costPerDonor) ? money2(costPerDonor) : "—",
       blendedGift: money2(blendedGift),
-      breakEvenRate: isFinite(breakEvenRate) ? pctLabel(breakEvenRate) : "—",
+      /* A rate above 100% is not a rate — it means no possible reactivation
+         rate covers the cost, so say that rather than print 61,440%. */
+      breakEvenRate: !isFinite(breakEvenRate) ? "—" : (breakEvenRate > 100 ? "over 100%" : pctLabel(breakEvenRate)),
       perContactRound: money(perContactRound),
       contactsBreakEven: int(contactsBreakEven),
       contacts: String(contacts),

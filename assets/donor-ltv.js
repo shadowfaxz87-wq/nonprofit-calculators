@@ -23,6 +23,13 @@
   function $(id) { return document.getElementById(id); }
   function pct1(n) { return n.toFixed(1) + "%"; }
   function signed(n) { return (n >= 0 ? "+" : "\u2212") + Math.abs(n).toFixed(0) + "%"; }
+  /* Two decimals, with a negative ratio only when it is actually negative:
+     -15 over 10,000 rounds to -0.00, which reads as a typo. */
+  function ratio2(n) {
+    if (!isFinite(n)) return "\u2014";
+    var v = Math.abs(n) < 0.005 ? 0 : n;
+    return (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(2);
+  }
 
   function getValues() {
     var out = {};
@@ -78,7 +85,7 @@
     var lines = [];
     lines.push("Donor lifetime value (net of ongoing cost): " + money0.format(r.netLtv) + " per donor");
     lines.push("Cost to acquire a donor (CAC): " + money0.format(r.cac) + "  (" + money0.format(r.inputs.campaignCost) + " / " + int.format(r.inputs.donorsAcquired) + " donors)");
-    lines.push("LTV : CAC = " + r.ltvCac.toFixed(2) + "x   Campaign ROI: " + signed(r.roi) + " (" + (r.campaignNet >= 0 ? "+" : "\u2212") + money0.format(Math.abs(r.campaignNet)) + " over cost)");
+    lines.push("LTV : CAC = " + ratio2(r.ltvCac) + "x   Campaign ROI: " + signed(r.roi) + " (" + (r.campaignNet >= 0 ? "+" : "\u2212") + money0.format(Math.abs(r.campaignNet)) + " over cost)");
     lines.push("CAC payback: " + Calc.monthsLabel(r.paybackMonths));
     lines.push("Expected giving life: " + r.lifetimeYears.toFixed(2) + " years at " + pct1(r.inputs.newRetention) + " new-donor and " + pct1(r.inputs.repeatRetention) + " repeat-donor retention");
     lines.push("");
@@ -266,7 +273,7 @@
     }
     val.textContent = money0.format(result.netLtv);
     if (d) {
-      d.textContent = result.ltvCac.toFixed(2) + "\u00d7 CAC";
+      d.textContent = ratio2(result.ltvCac) + "\u00d7 CAC";
       d.className = "livebar__d " + (result.ltvCac >= 1 ? "is-up" : "is-down");
     }
   }
@@ -314,7 +321,7 @@
     var delta = $("out-delta");
     if (delta) {
       delta.className = "delta " + (result.ltvCac >= 1 ? "delta--good" : "delta--bad");
-      delta.innerHTML = "<b>" + result.ltvCac.toFixed(2) + "\u00d7</b>return on cost to acquire";
+      delta.innerHTML = "<b>" + ratio2(result.ltvCac) + "\u00d7</b>return on cost to acquire";
     }
 
     setText("out-cac", money0.format(result.cac));

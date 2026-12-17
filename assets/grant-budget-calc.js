@@ -102,7 +102,7 @@
       tone: "is-mid",
       label: "No indirect cost is charged",
       headline: "The budget recovers no indirect cost — {foregone} at the de minimis rate is being donated with the grant.",
-      body: "{directCosts} of direct costs and no indirect cost make {totalCost}, requested in full at {request}, with the {matchPct} match requirement met by {documented}. The de minimis rate is {deMinimis} of {baseName}; on this budget it would be {deMinimisDollars}. Charging it is a decision the funder must accept, not a favour the organisation owes.",
+      body: "{directCosts} of direct costs and no indirect cost make {totalCost}, requested in full at {request}, with the {matchPct} match requirement met by {documented}. The de minimis rate is {deMinimis} of MTDC, which on this budget is {deMinimisDollars}. Charging it is a decision the funder must accept, not a favour the organisation owes.",
       actions: [
         "<b>Charge the de minimis rate unless a funder forbids it.</b> 2 CFR 200.414(f) lets a recipient elect up to {deMinimis} of MTDC without documenting a rate, and says a federal agency or pass-through may not require a lower one. That is {deMinimisDollars} on this budget.",
         "<b>Price what the grant actually uses.</b> Rent, finance, HR and the executive director's time are not free; leaving them out of every budget is how a programme becomes quietly subsidised by the organisation.",
@@ -113,11 +113,11 @@
       key: "above",
       tone: "is-mid",
       label: "Above the federal de minimis rate",
-      headline: "At {rate} of {baseName} the indirect line is {indirect} — more than the 15% de minimis, so it needs a documented basis.",
-      body: "{directCosts} of direct costs plus {indirect} of indirect make {totalCost}. The de minimis rate is {deMinimis}; anything above it is allowed only with a negotiated rate agreement or the funder's own written policy, and {above} of the line is above it.",
+      headline: "At {rate} of {baseName} the indirect line is {indirect} — more than the 15% de minimis would recover, so it needs a documented basis.",
+      body: "{directCosts} of direct costs plus {indirect} of indirect make {totalCost}. The de minimis rate is {deMinimis} of MTDC, which would recover {deMinimisDollars} on this budget; anything above that is allowed only with a negotiated rate agreement or the funder's own written policy, and {above} of the line is above it.",
       actions: [
         "<b>Name the basis in the budget notes.</b> A negotiated indirect cost rate agreement, a funder policy that allows the higher rate, or a cost allocation plan. Without one, a reviewer will strike the difference and read the rest of the budget more closely.",
-        "<b>Offer the de minimis rate instead.</b> At {deMinimis} the indirect line would be {deMinimisDollars}, {above} less, and the budget would need no justification at all.",
+        "<b>Offer the de minimis rate instead.</b> At {deMinimis} of MTDC the indirect line would be {deMinimisDollars}, {above} less, and the budget would need no justification at all.",
         "<b>Check what the notice says.</b> Many foundations cap indirect at 10% or 15% of direct costs regardless of a federal agreement; the lower of the two rules is the one that applies."
       ]
     },
@@ -138,7 +138,10 @@
   function tierFor(r) {
     if (r.gap > 0.005) return TIERS[0];
     if (r.indirect <= 0.005 && r.baseAmount > 0) return TIERS[1];
-    if (r.indirectRate > DE_MINIMIS + 1e-9) return TIERS[2];
+    /* Above the de minimis means either a rate above 15% or a line larger
+       than 15% of MTDC would yield — 15% charged on total direct costs is
+       the second case even though the rate itself is not over the line.   */
+    if (r.indirectRate > DE_MINIMIS + 1e-9 || r.indirect > r.deMinimisDollars + 0.005) return TIERS[2];
     return TIERS[3];
   }
 
@@ -229,7 +232,12 @@
       : Infinity;
     var cutNeeded = isFinite(supportedTotal) ? Math.max(0, total - supportedTotal) : 0;
 
-    var deMinimisDollars = baseAmount * DE_MINIMIS / 100;
+    /* The de minimis rate is 15% of MTDC, whatever base the reader charges
+       their own rate on (2 CFR 200.414(f)). Comparing it with the indirect
+       line therefore needs the MTDC figure, not the chosen base: with the
+       rate charged on total direct costs a 15% line is already far above
+       what the de minimis would recover.                                    */
+    var deMinimisDollars = mtdc * DE_MINIMIS / 100;
     var foregone = Math.max(0, deMinimisDollars - indirect);
     var above = Math.max(0, indirect - deMinimisDollars);
     var unrecoveredIndirect = documentedUsed * indirectRate / 100;
