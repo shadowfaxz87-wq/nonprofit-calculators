@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N5453JBL');</script>
+<!-- End Google Tag Manager -->
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9606778919869983" crossorigin="anonymous"></script>
+<!-- End Google AdSense -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant Budget &amp; Indirect Cost Calculator — MTDC, de minimis rate and match — Nonprofit Calculators</title>
+<meta name="description" content="Build a grant budget from personnel, other direct costs and subawards: indirect cost at the 15% de minimis rate or your own rate on MTDC, the funder's match requirement and the gap — with a summary table to copy into the application.">
+<link rel="canonical" href="https://nonprofitcalculators.com/grant-budget-calculator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Grant Budget &amp; Indirect Cost Calculator — MTDC, de minimis and match">
+<meta property="og:description" content="Personnel, direct costs and subawards become a funder-ready budget: indirect on MTDC at the de minimis rate, the match requirement, the gap, and a table to copy.">
+<meta property="og:url" content="https://nonprofitcalculators.com/grant-budget-calculator">
+<meta property="og:image" content="https://nonprofitcalculators.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nonprofit Calculators — fundraising tools, sourced. Built by Peter’s LaB.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grant Budget &amp; Indirect Cost Calculator — MTDC, de minimis and match">
+<meta name="twitter:description" content="A grant budget with the indirect rate on MTDC, the de minimis ceiling named, the match gap in dollars and a summary table to paste into the application.">
+<meta name="twitter:image" content="https://nonprofitcalculators.com/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Grant Budget & Indirect Cost Calculator — MTDC, de minimis rate and cost share",
+  "url": "https://nonprofitcalculators.com/grant-budget-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Builds a grant budget from salaries, fringe, other direct costs and subawards; charges indirect cost on modified total direct costs, total direct costs or personnel; applies the funder's match requirement and reports the gap, with a summary table to copy.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Peter Song",
+    "jobTitle": "Nonprofit fundraising and marketing lead"
+  }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/grant-budget-calculator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the de minimis indirect cost rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 15% of modified total direct costs, available to any recipient or subrecipient that does not have a current federally negotiated indirect cost rate. 2 CFR 200.414(f) says the organisation may choose the rate up to that limit, that a federal agency or pass-through may not require a lower one, and that the rate needs no documentation and may be used indefinitely. On this page's default budget that is 15% of a $236,000 MTDC base, or $35,400."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is equipment left out of the indirect base?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because 2 CFR 200.1 excludes it from modified total direct costs, along with capital expenditures, patient care charges, rental costs, tuition remission, scholarships and fellowships, and participant support costs. Equipment is still a direct cost and still part of the project; it simply does not earn indirect. Charging indirect on it is the most common way a federal budget gets sent back, and it is usually an honest mistake rather than an attempt to inflate the ask."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the subaward ceiling applied?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the first $50,000 of each subaward is in MTDC, regardless of the period of performance. A $60,000 subaward puts $50,000 into the base and leaves $10,000 outside it. On the defaults, that single rule moves $1,500 of indirect — 15% of the $10,000 — out of the budget, and it is the sort of number a reviewer checks first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the match be a share of the request or of the total project cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Whichever the funder wrote. A “1:1 match” almost always means the match must equal the amount requested, which makes the funder half of the project. “25% of total project cost” means the funder pays 75%. On this page's default budget the same 100% requirement is $273,400 against the request or $313,400 against the total — a $40,000 difference in the match you have to find, purely from how the sentence is worded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as cost share?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cash and third-party in-kind contributions that are verifiable in your records, not already counted against another federal award, necessary and reasonable for the programme, allowable, and provided for in the approved budget when the funder requires it (2 CFR 200.306). Board gifts, donated space valued at fair rental value, and volunteer time at a documented rate can all count. A promise not yet booked usually cannot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can unrecovered indirect costs count toward the match?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with the funder's prior approval. 2 CFR 200.306(c) allows unrecovered indirect costs — the difference between what you charged and what your approved rate would have allowed — to be included as cost sharing. If your rate is 15% and you are charging 10% on cost-shared direct costs, the 5 points you did not charge can be offered as match. The page reports that figure next to the verdict rather than adding it in, because approval is the funder's decision, not arithmetic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the numbers come from, and does the page store what I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The rate ceiling, the MTDC definition and the subaward ceiling are quoted from eCFR (2 CFR 200.414(f), 200.1) and the cost-sharing rule from 2 CFR 200.306. The fringe rate, the other direct costs, the base and the match requirement are your inputs, not benchmarks, and the page says so next to each field. The arithmetic runs in your browser: nothing is transmitted, no local storage is used, and closing the tab clears it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N5453JBL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="../" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../board-brief-generator/">Documents</a>
+      <a href="../methodology/">Method</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">Home</a><span>/</span><a href="../#tools">Tools</a><span>/</span>07 — Grant budget &amp; indirect cost</p>
+      <p class="eyebrow"><span class="num">Tool 07</span><span class="dot">—</span><span>Grant budget &amp; indirect cost</span></p>
+      <h1>A grant budget that survives the funder's arithmetic</h1>
+      <p class="lede">Enter the salaries, the other direct costs and the subawards. You get the total project cost, the indirect line at whatever rate and base the funder allows, the match the funder requires, what you can document against it, and a summary table built to be pasted into the application.</p>
+      <p class="fineprint mt-m">Your figures only · Two published rules, named: the 15% de minimis rate (2 CFR 200.414(f)) and the $50,000 subaward ceiling in MTDC (2 CFR 200.1) · Reviewed 17 December 2026 · Calculator inputs stay in your browser</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="calc__inputs" id="calcForm" novalidate autocomplete="off">
+
+        <fieldset class="group">
+          <legend>Personnel</legend>
+
+          <div class="field">
+            <label for="f-salaries">Salaries charged to the grant</label>
+            <span class="hint" id="h-salaries">The share of each salary this grant pays for, added up. A person at 50% effort on a $60,000 salary is $30,000.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-salaries" name="salaries" type="number" min="0" step="100" inputmode="decimal" value="120000" aria-describedby="h-salaries err-salaries">
+            </span>
+            <span class="field__error" id="err-salaries"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-fringeRate">Fringe benefits rate</label>
+            <span class="hint" id="h-fringeRate">Your organisation's rate on salaries: payroll taxes, health cover, retirement. It is an input, not a sector figure — use the rate your finance office charges to programmes.</span>
+            <span class="entry entry--suffix">
+              <input id="f-fringeRate" name="fringeRate" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="25" aria-describedby="h-fringeRate err-fringeRate">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-fringeRate"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Other direct costs</legend>
+
+          <div class="field">
+            <label for="f-supplies">Supplies and materials</label>
+            <span class="hint" id="h-supplies">Programme consumables. In the indirect base.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-supplies" name="supplies" type="number" min="0" step="100" inputmode="decimal" value="12000" aria-describedby="h-supplies err-supplies">
+            </span>
+            <span class="field__error" id="err-supplies"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-travel">Travel</label>
+            <span class="hint" id="h-travel">Staff and volunteer travel charged to the grant. In the indirect base.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-travel" name="travel" type="number" min="0" step="100" inputmode="decimal" value="6000" aria-describedby="h-travel err-travel">
+            </span>
+            <span class="field__error" id="err-travel"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-services">Contracted services</label>
+            <span class="hint" id="h-services">Consultants, evaluators, facilitators. In the indirect base.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-services" name="services" type="number" min="0" step="100" inputmode="decimal" value="18000" aria-describedby="h-services err-services">
+            </span>
+            <span class="field__error" id="err-services"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-equipment">Equipment</label>
+            <span class="hint" id="h-equipment">Items at or above your capitalisation threshold. Outside MTDC: it is paid for directly and earns no indirect.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-equipment" name="equipment" type="number" min="0" step="100" inputmode="decimal" value="15000" aria-describedby="h-equipment err-equipment">
+            </span>
+            <span class="field__error" id="err-equipment"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-participant">Participant support costs</label>
+            <span class="hint" id="h-participant">Stipends, travel and subsistence paid to participants. Outside MTDC.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-participant" name="participant" type="number" min="0" step="100" inputmode="decimal" value="8000" aria-describedby="h-participant err-participant">
+            </span>
+            <span class="field__error" id="err-participant"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-rental">Rental and facilities</label>
+            <span class="hint" id="h-rental">Space and equipment rental. Outside MTDC: rent is already an indirect cost of running the place.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-rental" name="rental" type="number" min="0" step="100" inputmode="decimal" value="9000" aria-describedby="h-rental err-rental">
+            </span>
+            <span class="field__error" id="err-rental"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-subaward">Subawards to partner organisations</label>
+            <span class="hint" id="h-subaward">Only the first $50,000 of each subaward is in MTDC (2 CFR 200.1). The rest is still a direct cost; it just earns no indirect.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-subaward" name="subaward" type="number" min="0" step="100" inputmode="decimal" value="60000" aria-describedby="h-subaward err-subaward">
+            </span>
+            <span class="field__error" id="err-subaward"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Indirect costs</legend>
+
+          <div class="field">
+            <div class="field__row">
+              <label for="f-indirectRate">Indirect cost rate</label>
+              <output class="field__out" id="indirectRateVal" for="f-indirectRate">15%</output>
+            </div>
+            <span class="hint" id="h-indirectRate">15% is the federal de minimis rate of up to 15% of MTDC (2 CFR 200.414(f)) — the one rate a small organisation can charge without a negotiated agreement. Replace it with your negotiated rate or the funder's cap.</span>
+            <span class="entry entry--suffix">
+              <input id="f-indirectRate" name="indirectRate" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="15" aria-describedby="h-indirectRate err-indirectRate">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-indirectRate"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-base">What the rate is charged on</label>
+            <span class="hint" id="h-base">The base changes the indirect line more than the rate does. Federal awards use MTDC; some foundations allow total direct costs or cap the base at personnel.</span>
+            <span class="entry entry--select">
+              <select id="f-base" name="base" aria-describedby="h-base err-base">
+                <option value="mtdc" selected>Modified total direct costs (MTDC)</option>
+                <option value="tdc">Total direct costs</option>
+                <option value="personnel">Personnel costs only</option>
+              </select>
+            </span>
+            <span class="field__error" id="err-base"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>The funder's match requirement</legend>
+
+          <div class="field">
+            <label for="f-matchMode">The requirement is written as</label>
+            <span class="hint" id="h-matchMode">“1:1 match” usually means the match must equal the request; “25% of total project cost” is the other common form. The two give different dollar answers on the same budget, so use the funder's own wording.</span>
+            <span class="entry entry--select">
+              <select id="f-matchMode" name="matchMode" aria-describedby="h-matchMode err-matchMode">
+                <option value="request" selected>A share of the amount requested</option>
+                <option value="total">A share of the total project cost</option>
+              </select>
+            </span>
+            <span class="field__error" id="err-matchMode"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-matchPct">Match required</label>
+            <span class="hint" id="h-matchPct">Set 100% for a 1:1 match, 0% for a funder that requires none. The default demonstrates the strictest common form; it is not a sector norm.</span>
+            <span class="entry entry--suffix">
+              <input id="f-matchPct" name="matchPct" type="number" min="0" max="500" step="5" inputmode="decimal" value="100" aria-describedby="h-matchPct err-matchPct">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-matchPct"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-documentedMatch">Cost share you can document</label>
+            <span class="hint" id="h-documentedMatch">Cash and in-kind contributions you can evidence in your records: board gifts, donated space at fair rental value, volunteer time at a documented rate (2 CFR 200.306).</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-documentedMatch" name="documentedMatch" type="number" min="0" step="500" inputmode="decimal" value="40000" aria-describedby="h-documentedMatch err-documentedMatch">
+            </span>
+            <span class="field__error" id="err-documentedMatch"></span>
+          </div>
+        </fieldset>
+
+        <div class="presets">
+          <span class="presets__label">Load a starting point</span>
+          <button type="button" class="btn-chip" data-preset="base">1:1 match, $40k cost share</button>
+          <button type="button" class="btn-chip" data-preset="nomeet">No match required</button>
+          <button type="button" class="btn-chip" data-preset="zero">No indirect, no match</button>
+          <button type="button" class="btn-chip" data-preset="negotiated">22% rate, no match</button>
+          <button type="button" class="btn-chip" id="clearAll">Clear</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="calc__results" id="results">
+
+        <div class="result-top">
+          <p class="result-top__label">Total project cost</p>
+          <div class="result-top__row">
+            <span class="big big--money" id="out-total">$313,400</span>
+            <span class="delta" id="out-delta"><b>87.2%</b>of the project paid by the funder</span>
+          </div>
+        </div>
+
+        <dl class="minor">
+          <div>
+            <dt>Total direct costs</dt>
+            <dd><span id="out-direct">$278,000</span><small id="out-directLabel">$236,000 MTDC</small></dd>
+          </div>
+          <div>
+            <dt>Indirect cost</dt>
+            <dd><span id="out-indirect">$35,400</span><small id="out-indirectLabel">15% of MTDC</small></dd>
+          </div>
+          <div>
+            <dt>Request from the funder</dt>
+            <dd><span id="out-request">$273,400</span><small id="out-requestLabel">after $40,000 of cost share</small></dd>
+          </div>
+        </dl>
+
+        <dl class="minor">
+          <div>
+            <dt>Match required</dt>
+            <dd><span id="out-required">$273,400</span><small id="out-requiredLabel">100% of the amount requested</small></dd>
+          </div>
+          <div>
+            <dt>Cost share documented</dt>
+            <dd><span id="out-documented">$40,000</span><small id="out-documentedLabel">cash and in-kind</small></dd>
+          </div>
+          <div>
+            <dt>Match gap</dt>
+            <dd><span id="out-gap">$233,400</span><small id="out-gapLabel">still to document</small></dd>
+          </div>
+        </dl>
+
+        <div class="verdict">
+          <span class="verdict__tier is-low" id="verdictTier">The match is short</span>
+          <h3 id="verdictHeadline">The budget is $313,400, but the documented match is $233,400 short of the $273,400 the funder asks for.</h3>
+          <p id="verdictBody">$278,000 of direct costs plus $35,400 of indirect at 15% of Modified total direct costs (MTDC) make $313,400. Against a match requirement of 100% of the amount requested, that budget needs $273,400 in cost share; you can document $40,000. The request to the funder would be $273,400. With $40,000 documented, the same requirement supports a project of at most $80,000 — $233,400 smaller than this one.</p>
+          <ol id="verdictActions">
+            <li><b>Decide which side moves.</b> Either document $233,400 more cost share — cash from the board, in-kind space, volunteer time at a documented rate (2 CFR 200.306) — or cut $233,400 from the budget so the documented match covers the requirement.</li>
+            <li><b>Check the requirement's base before cutting.</b> The match is computed here on the amount requested. Read the notice of funding opportunity: some funders ask for a share of the request, some a share of the total project cost, and the difference on this budget is $273,400 against $313,400.</li>
+            <li><b>Ask about unrecovered indirect.</b> If the funder allows it (2 CFR 200.306(c) requires prior approval), the indirect your rate would have earned on the cost-shared costs — about $6,000 at 15% — can count toward the match instead of new cash.</li>
+          </ol>
+          <p class="verdict__note">The match rule is the funder's; the rate, the base and the cost share are yours. <a href="../methodology/#derived">How the bands are set</a></p>
+        </div>
+
+        <p class="note mt-m" id="benchmarkNote" hidden></p>
+
+        <div class="scenario" id="curveBlock" hidden>
+          <h3>What each point of indirect rate is worth</h3>
+          <p class="scenario__sub">Indirect cost, total project cost and the match that follows from it at each rate on the same base. The line stops being free at 15%: above the de minimis rate a federal funder needs a negotiated rate or its own written policy.</p>
+          <figure class="chart" id="grantFigure">
+            <div class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--up"><i></i>Indirect cost <em id="grantLegendSub"></em></span>
+              <span class="chart__key chart__key--dot"><i></i>Your rate</span>
+            </div>
+            <div class="chart__plot" id="grantPlot">
+              <svg id="grantChart" role="img" aria-label="Indirect cost and total project cost against the indirect cost rate"></svg>
+              <div class="chart__tip" id="grantTip" hidden></div>
+            </div>
+            <figcaption class="chart__cap">Hover or focus a point for the indirect line and the match it implies at that rate.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Indirect rate</th>
+                  <th scope="col" class="r">Indirect cost</th>
+                  <th scope="col" class="r">Total project cost</th>
+                  <th scope="col" class="r">Match required</th>
+                  <th scope="col" class="r">Match position</th>
+                </tr>
+              </thead>
+              <tbody id="curveBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="scenario" id="rateBlock" hidden>
+          <h3>The rate against the de minimis ceiling</h3>
+          <p class="scenario__sub">The same budget with indirect charged at 0%, 10%, the 15% de minimis and 20%, before any negotiated rate. The ceiling is what a federal funder will pay without a rate agreement.</p>
+          <div class="scenario__sum" id="rateSum"></div>
+        </div>
+
+        <div class="scenario" id="tableBlock" hidden>
+          <h3>The summary table</h3>
+          <p class="scenario__sub">Every line, the base the indirect was charged on and the match on its own line — the shape a programme officer reads first. Copy it as text into an application, or copy the table itself.</p>
+          <div class="table-wrap">
+            <table class="data" id="budgetTable">
+              <thead>
+                <tr>
+                  <th scope="col">Budget line</th>
+                  <th scope="col" class="r">Amount</th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody id="budgetBody"></tbody>
+            </table>
+          </div>
+          <p class="summary__head" style="margin-top:14px"><span></span><span><span class="copied" id="copyTableFlag">Copied</span><button type="button" class="btn btn--ghost btn--sm" id="copyTable">Copy the table</button></span></p>
+        </div>
+
+        <div class="summary" id="summaryBlock" hidden>
+          <div class="summary__head">
+            <h4>Summary — paste into the application</h4>
+            <div>
+              <span class="copied" id="copyFlag">Copied</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySummary">Copy</button>
+            </div>
+          </div>
+          <pre id="summaryText"></pre>
+          <p class="summary__next"><a id="toLapsed" href="../lapsed-donor-calculator/">Price the lapsed donors that pay the match →</a><span id="handoffNote">Opens the recovery calculator. Nothing from this page is carried over.</span></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <a class="livebar" id="liveBar" href="#results" hidden>
+    <span class="livebar__k">Total cost</span>
+    <b class="livebar__v" id="liveVal">—</b>
+    <span class="livebar__d" id="liveDelta"></span>
+    <span class="livebar__go">See result ↓</span>
+  </a>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The arithmetic</span></p>
+        <h2>What each line is, and where it lands.</h2>
+      </div>
+
+      <dl class="defs">
+        <div>
+          <dt>Fringe and personnel</dt>
+          <dd>Fringe on the salaries charged, then personnel as a line of its own.
+            <div class="formula"><b>fringe</b> = salaries × fringe rate</div>
+            <div class="formula"><b>personnel</b> = salaries + fringe</div>
+          </dd>
+        </div>
+        <div>
+          <dt>Total direct costs</dt>
+          <dd>Every direct line, including the ones that will be left out of the indirect base.
+            <div class="formula"><b>direct</b> = personnel + supplies + travel + services + equipment + participant support + rental + subawards</div>
+          </dd>
+        </div>
+        <div>
+          <dt>The indirect base</dt>
+          <dd>MTDC by default: the direct lines an indirect rate may be charged on under 2 CFR 200.1.
+            <div class="formula"><b>MTDC</b> = direct − equipment − participant support − rental − (subawards − first $50,000 of each)</div>
+          </dd>
+        </div>
+        <div>
+          <dt>Indirect cost</dt>
+          <dd>The rate applied to whichever base the funder allows.
+            <div class="formula"><b>indirect</b> = rate × base (MTDC, total direct costs, or personnel)</div>
+          </dd>
+        </div>
+        <div>
+          <dt>Total project cost</dt>
+          <dd>Direct and indirect together — the number the funder sees as the size of the ask.
+            <div class="formula"><b>total</b> = direct + indirect</div>
+          </dd>
+        </div>
+        <div>
+          <dt>The request and the match</dt>
+          <dd>What is left for the funder after your documented cost share, and what the funder's rule requires of you.
+            <div class="formula"><b>request</b> = total − documented cost share</div>
+            <div class="formula"><b>match required</b> = rate% × request <i>or</i> rate% × total, whichever way the funder writes it</div>
+            <div class="formula"><b>gap</b> = match required − documented cost share</div>
+          </dd>
+        </div>
+        <div>
+          <dt>The largest project your match supports</dt>
+          <dd>When the gap is negative the budget is compliant; when it is positive, this is the size the documented match can carry.
+            <div class="formula"><b>share of the request:</b> total supported = documented × (100 + rate) ÷ rate</div>
+            <div class="formula"><b>share of total cost:</b> total supported = documented × 100 ÷ rate</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= WHAT IS USED ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>Two published rules</span></p>
+        <h2>The 15% and the $50,000 are in the regulation, not in a blog.</h2>
+      </div>
+
+      <div class="prose">
+        <p>Two numbers on this page come from outside, and both are read at eCFR rather than quoted second-hand. <a href="https://www.ecfr.gov/current/title-2/section-200.414" rel="noopener">2 CFR 200.414(f)</a> lets a recipient or subrecipient without a current negotiated rate elect a <strong>de minimis rate of up to 15% of modified total direct costs</strong>, says the organisation may choose the rate up to that limit, and says a federal agency or pass-through may not require a lower one. It also says the rate needs no documentation and may be used indefinitely — which is why a small organisation with no rate agreement is not supposed to be running its federal grants at zero indirect.</p>
+        <p>The base is defined too. <a href="https://www.ecfr.gov/current/title-2/section-200.1" rel="noopener">2 CFR 200.1</a> defines MTDC as direct salaries and wages, applicable fringe, materials and supplies, services, travel, and <strong>up to the first $50,000 of each subaward</strong> — and excludes equipment, capital expenditures, patient care, rental costs, tuition remission, scholarships and fellowships, and participant support costs. That is why the equipment and subaward fields on this page carry a note: they are real costs, they are just not in the base.</p>
+        <p>The match rule is the third published rule and the loosest. <a href="https://www.ecfr.gov/current/title-2/section-200.306" rel="noopener">2 CFR 200.306</a> sets what counts as cost sharing — verifiable in your records, not counted against another federal award, allowable, necessary — and its paragraph (c) allows <strong>unrecovered indirect costs, including indirect on cost-shared costs, to count as cost share with the funder's prior approval</strong>. That clause is worth asking about by name: on this page's default budget it turns $40,000 of cost share into $46,000 of countable match without a new dollar being raised.</p>
+        <p>What is not published, and therefore not claimed here: a fringe rate, a typical foundation match requirement, or a normal indirect rate for a nonprofit of your size. Those fields start at plausible values and are meant to be replaced. <a href="../methodology/">How figures are sourced</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>Limits</span></p>
+        <h2>What this calculator cannot see.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>One subaward, averaged.</strong> The $50,000 ceiling applies to each subaward separately. The page takes a single subaward total and lets $50,000 of it into the base, so several small subawards will each get their own $50,000 in the real budget and the MTDC here understates it.</li>
+          <li><strong>The indirect rate is not negotiated here.</strong> It is a number you type. A negotiated rate agreement, a cost allocation plan or a funder's written cap is what makes a rate defensible, and none of that happens in this page.</li>
+          <li><strong>Some funders compute the match on the federal share, some on the total.</strong> The page models both and makes you choose. Neither is a default that survives contact with a notice of funding opportunity.</li>
+          <li><strong>Cost share has rules of its own.</strong> It has to be verifiable, allowable, necessary, and not already counted against another federal award. The page adds your documented figure at face value.</li>
+          <li><strong>Indirect on cost share needs approval.</strong> 2 CFR 200.306(c) allows unrecovered indirect to count as match only with the funder's prior approval; the page mentions the figure in the verdict but does not add it to the match.</li>
+          <li><strong>It is a budget, not an accounting system.</strong> Personnel effort certification, allowable-cost rules, prior approval for re-budgeting and the audit trail all happen after the award.</li>
+          <li><strong>US federal rules, and no tax or legal advice.</strong> Foundations and state funders set their own rules and often cap indirect below 15%; where two rules apply, the stricter one wins.</li>
+        </ul>
+        <p>None of that makes the number useless. It makes it a working draft: the total, the base and the gap are what a programme officer will ask about first, and having them before the application is written is the point.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Seven questions about this budget.</h2>
+      </div>
+      <div class="prose">
+        <h3>What is the de minimis indirect cost rate?</h3>
+        <p>Up to 15% of modified total direct costs, available to any recipient or subrecipient that does not have a current federally negotiated indirect cost rate. 2 CFR 200.414(f) says the organisation may choose the rate up to that limit, that a federal agency or pass-through may not require a lower one, and that the rate needs no documentation and may be used indefinitely. On this page's default budget that is 15% of a $236,000 MTDC base, or $35,400.</p>
+
+        <h3>Why is equipment left out of the indirect base?</h3>
+        <p>Because 2 CFR 200.1 excludes it from modified total direct costs, along with capital expenditures, patient care charges, rental costs, tuition remission, scholarships and fellowships, and participant support costs. Equipment is still a direct cost and still part of the project; it simply does not earn indirect. Charging indirect on it is the most common way a federal budget gets sent back, and it is usually an honest mistake rather than an attempt to inflate the ask.</p>
+
+        <h3>How is the subaward ceiling applied?</h3>
+        <p>Only the first $50,000 of each subaward is in MTDC, regardless of the period of performance. A $60,000 subaward puts $50,000 into the base and leaves $10,000 outside it. On the defaults, that single rule moves $1,500 of indirect — 15% of the $10,000 — out of the budget, and it is the sort of number a reviewer checks first.</p>
+
+        <h3>Should the match be a share of the request or of the total project cost?</h3>
+        <p>Whichever the funder wrote. A “1:1 match” almost always means the match must equal the amount requested, which makes the funder half of the project. “25% of total project cost” means the funder pays 75%. On this page's default budget the same 100% requirement is $273,400 against the request or $313,400 against the total — a $40,000 difference in the match you have to find, purely from how the sentence is worded.</p>
+
+        <h3>What counts as cost share?</h3>
+        <p>Cash and third-party in-kind contributions that are verifiable in your records, not already counted against another federal award, necessary and reasonable for the programme, allowable, and provided for in the approved budget when the funder requires it (2 CFR 200.306). Board gifts, donated space valued at fair rental value, and volunteer time at a documented rate can all count. A promise not yet booked usually cannot.</p>
+
+        <h3>Can unrecovered indirect costs count toward the match?</h3>
+        <p>Yes, with the funder's prior approval. 2 CFR 200.306(c) allows unrecovered indirect costs — the difference between what you charged and what your approved rate would have allowed — to be included as cost sharing. If your rate is 15% and you are charging 10% on cost-shared direct costs, the 5 points you did not charge can be offered as match. The page reports that figure next to the verdict rather than adding it in, because approval is the funder's decision, not arithmetic.</p>
+
+        <h3>Where do the numbers come from, and does the page store what I type?</h3>
+        <p>The rate ceiling, the MTDC definition and the subaward ceiling are quoted from eCFR (2 CFR 200.414(f), 200.1) and the cost-sharing rule from 2 CFR 200.306. The fringe rate, the other direct costs, the base and the match requirement are your inputs, not benchmarks, and the page says so next to each field. The arithmetic runs in your browser: nothing is transmitted, no local storage is used, and closing the tab clears it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. Grant budgets go wrong in the same three places every time: the base, the subaward ceiling and the way the funder worded the match. I wanted a page that showed all three at once, before an application is written around a number that cannot survive review.</p>
+          <p class="meta">Reviewed 17 December 2026 · <a href="../about/">About the author</a> · <a href="../methodology/">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">Find the cost share in the file you already have</h2>
+      <p>A match usually comes out of donors who stopped giving, not out of a new appeal: price the LYBUNT and SYBUNT segments in <a href="../lapsed-donor-calculator/">Lapsed donor recovery calculator</a>. If the budget has to show what a grant buys in donors, <a href="../donor-ltv-calculator/">Donor lifetime value &amp; campaign payback</a> puts a cost against each one.</p>
+      <p class="mt-m"><a href="../#tools">See the full tool list →</a></p>
+    </div>
+  </section>
+
+</main>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="letter" aria-labelledby="letterTitle">
+    <div class="wrap">
+      <div class="letter__inner">
+        <div>
+          <p class="letter__kicker">Monthly note <span>—</span> free</p>
+          <h2 id="letterTitle">New calculators and the next benchmark editions, once a month.</h2>
+          <p class="letter__lede">When FEP or M&amp;R publishes a new edition, or a calculator is added here, you get one short email with what changed and what it means for the numbers you report. No pitches, no sponsored lines.</p>
+        </div>
+        <div data-nl>
+          <form class="letter__form" data-nl-form novalidate>
+            <label class="visually-hidden" for="nlEmail">Email address</label>
+            <input id="nlEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@organisation.org" required>
+            <input class="letter__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit" data-nl-submit>Subscribe</button>
+          </form>
+          <p class="letter__status" data-nl-status role="status" aria-live="polite"></p>
+          <p class="letter__fine">Monthly, free, one click to unsubscribe. Only the address you type here is stored — by our email provider, Resend, for this list alone. Calculator inputs still never leave your browser. <a href="../privacy/">Privacy &amp; cookies</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="../">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../donor-retention-calculator/">Donor retention &amp; LTV</a></li>
+          <li><a href="../monthly-giving-calculator/">Monthly giving switch</a></li>
+          <li><a href="../donor-ltv-calculator/">Donor LTV &amp; campaign payback</a></li>
+          <li><a href="../campaign-roi-calculator/">Email &amp; year-end campaign ROI</a></li>
+          <li><a href="../event-roi-calculator/">Event ROI &amp; cost per dollar</a></li>
+          <li><a href="../gift-range-chart-calculator/">Gift range chart</a></li>
+          <li><a href="../matching-gift-calculator/">Matching gift potential</a></li>
+          <li><a href="../board-brief-generator/">Board brief &amp; donor letters</a></li>
+          <li><a href="../grant-budget-calculator/">Grant budget &amp; indirect cost</a></li>
+          <li><a href="../lapsed-donor-calculator/">Lapsed donor recovery</a></li>
+          <li><a href="../#tools">All fifteen tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About &amp; author</a></li>
+          <li><a href="../methodology/">Methodology</a></li>
+          <li><a href="../how-to-present-donor-retention-to-your-board/">Board retention guide</a></li>
+          <li><a href="../donorbox-vs-givebutter-fees-2026/">Platform fee arithmetic</a></li>
+          <li><a href="../affiliate-disclosure/">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../privacy/">Privacy &amp; cookies</a></li>
+          <li><a href="../terms/">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
+      <p>No account needed. Calculator inputs stay in your browser.</p>
+      <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
+      <div class="foot__badges" aria-label="Featured on">
+        <a href="https://fazier.online/tools/nonprofit-calculators"><img src="https://fazier.online/badge.svg" alt="Featured on Fazier" width="210" height="56" loading="lazy" decoding="async"></a>
+        <a href="https://thesaasdir.com/product/nonprofit-calculators?ref=badge" rel="dofollow"><img src="https://thesaasdir.com/badge/nonprofit-calculators.svg" alt="Featured on TheSaaSDir" width="160" height="44" loading="lazy" decoding="async"></a>
+        <a href="https://saaslineup.com/product/nonprofit-calculators?ref=badge" rel="dofollow"><img src="https://saaslineup.com/badge/nonprofit-calculators.svg" alt="Featured on SaaSLineup" width="160" height="44" loading="lazy" decoding="async"></a>
+        <a class="hypestar-badge hypestar-badge--auto" data-hypestar-theme="auto" href="https://hypestar.org/?utm_source=supporter_badge&utm_medium=referral&utm_campaign=hype_star_badge" target="_blank" rel="noopener nofollow"><img class="hypestar-badge__image" src="https://hypestar.org/badges/support-hype-star-auto-v2.svg" alt="Verified" width="140" height="24" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+<script src="../assets/newsletter.js" defer></script>
+<script src="../assets/grant-budget-calc.js" defer></script>
+<script src="../assets/grant-budget.js" defer></script>
+</body>
+</html>

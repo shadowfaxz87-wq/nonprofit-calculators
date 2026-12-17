@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N5453JBL');</script>
+<!-- End Google Tag Manager -->
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9606778919869983" crossorigin="anonymous"></script>
+<!-- End Google AdSense -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYBUNT / SYBUNT Lapsed Donor Recovery Calculator — reactivation revenue and campaign ROI — Nonprofit Calculators</title>
+<meta name="description" content="LYBUNT and SYBUNT counts, average gifts and a reactivation rate become recovered revenue, campaign cost, net and return — with the break-even rate, a sensitivity table and the FEP's 3.0% recapture rate named as the starting point.">
+<link rel="canonical" href="https://nonprofitcalculators.com/lapsed-donor-calculator">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nonprofit Calculators">
+<meta property="og:title" content="Lapsed Donor Recovery Calculator — what LYBUNT and SYBUNT names are worth">
+<meta property="og:description" content="The donors who stopped giving, priced two ways: LYBUNT and SYBUNT counts, a reactivation rate, the cost of the appeal, the net and the break-even rate.">
+<meta property="og:url" content="https://nonprofitcalculators.com/lapsed-donor-calculator">
+<meta property="og:image" content="https://nonprofitcalculators.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nonprofit Calculators — fundraising tools, sourced. Built by Peter’s LaB.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lapsed Donor Recovery Calculator — LYBUNT and SYBUNT">
+<meta name="twitter:description" content="Recovered revenue, campaign cost, net, break-even rate and a three-year view, from the two lapsed segments and the rate you plan on.">
+<meta name="twitter:image" content="https://nonprofitcalculators.com/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LYBUNT / SYBUNT Lapsed Donor Recovery Calculator",
+  "url": "https://nonprofitcalculators.com/lapsed-donor-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Turns LYBUNT and SYBUNT donor counts, average gifts, a reactivation rate and the cost of the appeal into recovered revenue, net, return per dollar, cost per reactivated donor, the break-even rate and a three-year view.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Peter Song",
+    "jobTitle": "Nonprofit fundraising and marketing lead"
+  }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://nonprofitcalculators.com/lapsed-donor-calculator",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nonprofit Calculators",
+    "url": "https://nonprofitcalculators.com/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What do LYBUNT and SYBUNT mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LYBUNT is “last year but unfortunately not this year”: donors who gave in the previous year and have not given in the current one. SYBUNT is “some year but unfortunately not this year”: donors who gave in an earlier year but not last year and not this. Both are donor-database report names rather than published terms, and systems draw the boundary differently — check the definition behind the count before you use it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the 3% reactivation rate come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From the FEP Q4 2025 report's recapture rate of 3.0% — the share of previously inactive individuals who resumed donating in the year, down 0.2 points on the year before, across its panel of 15,102 organisations. It is a panel-wide rate for everyone who had stopped giving, not a response rate for a targeted lapsed appeal, so the page uses it as a starting point and lets you replace it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the SYBUNT rate half the LYBUNT rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because it is a working assumption and the page says so. No primary source we could open publishes a separate reactivation rate for donors who lapsed longer ago, and inventing a tidy table of rates by recency would look more authoritative than it is. Half is a starting ratio; your file's own last campaign is a better number, and the field is editable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts in the cost of the campaign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Everything that scales with the number of donors — printing, postage, the platform's fee per send — plus anything spent whether or not anyone responds: design, set-up fees, paid social, staff hours at a loaded rate. On the defaults, 2,000 donors at two contacts and 90 cents each is $3,600, plus $500 fixed, so $4,100. Leaving staff time out is the most common way an appeal looks profitable when it is not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good return on a lapsed-donor appeal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The page does not quote a sector figure, because no primary source we could open publishes one, and the bands it uses to describe the result are ours: under $1 back per $1 spent the appeal loses money, $1 to $1.50 it pays for itself and hardly more, $1.50 to $3 it pays, and above $3 it is worth repeating every year. What matters more than the band is the break-even rate, because that is the number the next campaign can be judged against."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I mail or email the segment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Whichever your file supports. Email costs a few cents a contact and reaches the donors whose addresses you have; mail costs nearer a dollar and reaches everyone, including the older donors who are often the most likely to come back. The presets let you compare two mailed letters with three emails on the same segment — the cost changes by an order of magnitude and the rate usually does too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the numbers come from, and does the page store what I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One published figure: the FEP Q4 2025 recapture rate of 3.0%, read in its retention-by-donor-type table, with the repeat-donor retention of 59.3% used only in the three-year view. The donor counts, average gifts, rates and costs are your inputs. The arithmetic runs in your browser: nothing is transmitted, no local storage is used, and closing the tab clears it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N5453JBL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="Nonprofit Calculators, home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+        <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+        <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+        <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+      </svg>
+      <span class="wordmark__text">Nonprofit Calculators<small>Fundraising tools, sourced</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#tools">Tools</a>
+      <a href="board-brief-generator.html">Documents</a>
+      <a href="methodology.html">Method</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+
+  <div class="toolhead">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span><a href="index.html#tools">Tools</a><span>/</span>15 — Lapsed donor recovery</p>
+      <p class="eyebrow"><span class="num">Tool 15</span><span class="dot">—</span><span>Lapsed donor recovery</span></p>
+      <h1>What the donors who stopped giving are still worth</h1>
+      <p class="lede">Enter your LYBUNT and SYBUNT counts, the average gift in each, the reactivation rate you are planning on and what the appeal costs to send. You get the revenue the segment returns, what the campaign costs, the net, the return per dollar, the break-even rate — and a three-year view if the donors you win back stay.</p>
+      <p class="fineprint mt-m">Your figures only · One published figure, named: the 3.0% recapture rate (FEP Q4 2025) · Reviewed 17 December 2026 · Calculator inputs stay in your browser</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="calc__inputs" id="calcForm" novalidate autocomplete="off">
+
+        <fieldset class="group">
+          <legend>The LYBUNT segment — gave last year, not this year</legend>
+
+          <div class="field">
+            <label for="f-lybunt">LYBUNT donors</label>
+            <span class="hint" id="h-lybunt">Everyone who gave in the previous year and has not given in the current one. A donor-file report name, not a regulation: “last year but unfortunately not this year”.</span>
+            <span class="entry">
+              <input id="f-lybunt" name="lybunt" type="number" min="0" step="1" inputmode="numeric" value="800" aria-describedby="h-lybunt err-lybunt">
+            </span>
+            <span class="field__error" id="err-lybunt"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-lybuntGift">Their average gift last year</label>
+            <span class="hint" id="h-lybuntGift">Total given by this segment last year ÷ the number of donors in it. Their last gift is the best predictor of what they give if they come back.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-lybuntGift" name="lybuntGift" type="number" min="1" step="1" inputmode="decimal" value="220" aria-describedby="h-lybuntGift err-lybuntGift">
+            </span>
+            <span class="field__error" id="err-lybuntGift"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>The SYBUNT segment — gave earlier, not last year</legend>
+
+          <div class="field">
+            <label for="f-sybunt">SYBUNT donors</label>
+            <span class="hint" id="h-sybunt">Everyone who gave in some earlier year but not in the previous year and not this one. Lapsed longer, and it shows in the rate.</span>
+            <span class="entry">
+              <input id="f-sybunt" name="sybunt" type="number" min="0" step="1" inputmode="numeric" value="1200" aria-describedby="h-sybunt err-sybunt">
+            </span>
+            <span class="field__error" id="err-sybunt"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-sybuntGift">Their average last gift</label>
+            <span class="hint" id="h-sybuntGift">Total given by this segment in their last active year ÷ the number of donors in it.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-sybuntGift" name="sybuntGift" type="number" min="1" step="1" inputmode="decimal" value="150" aria-describedby="h-sybuntGift err-sybuntGift">
+            </span>
+            <span class="field__error" id="err-sybuntGift"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>The rate you are planning on</legend>
+
+          <div class="field">
+            <div class="field__row">
+              <label for="f-lybuntRate">LYBUNT reactivation rate</label>
+              <output class="field__out" id="lybuntRateVal" for="f-lybuntRate">3%</output>
+            </div>
+            <span class="hint" id="h-lybuntRate">Starts at 3.0%, the FEP Q4 2025 recapture rate — the share of previously inactive donors who resumed giving in the year, across its whole panel. That is not the response rate of a targeted lapsed appeal, so move it to your own last result.</span>
+            <span class="range-wrap">
+              <input class="range" id="f-lybuntRate" name="lybuntRate" type="range" min="0" max="20" step="0.5" value="3" aria-describedby="h-lybuntRate err-lybuntRate">
+            </span>
+            <span class="range-scale" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span></span>
+            <span class="field__error" id="err-lybuntRate"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-sybuntRate">SYBUNT reactivation rate</label>
+            <span class="hint" id="h-sybuntRate">Set at half the LYBUNT rate as a stated working assumption: no primary source we could open publishes a separate rate for donors who lapsed longer ago. If your file says otherwise, put your number in.</span>
+            <span class="entry entry--suffix">
+              <input id="f-sybuntRate" name="sybuntRate" type="number" min="0" max="20" step="0.5" inputmode="decimal" value="1.5" aria-describedby="h-sybuntRate err-sybuntRate">
+              <span class="affix affix--post">%</span>
+            </span>
+            <span class="field__error" id="err-sybuntRate"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>What the appeal costs</legend>
+
+          <div class="field">
+            <label for="f-contacts">Contacts per donor</label>
+            <span class="hint" id="h-contacts">How many times each lapsed donor hears from you: a letter, an email, a second email, a phone call if you have the number.</span>
+            <span class="entry">
+              <input id="f-contacts" name="contacts" type="number" min="0" max="12" step="1" inputmode="numeric" value="2" aria-describedby="h-contacts err-contacts">
+            </span>
+            <span class="field__error" id="err-contacts"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-costPerContact">Cost per contact</label>
+            <span class="hint" id="h-costPerContact">Printing, postage and the platform fee per piece. An email is close to zero but not free; a mailed letter is usually between fifty cents and a dollar.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-costPerContact" name="costPerContact" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0.90" aria-describedby="h-costPerContact err-costPerContact">
+            </span>
+            <span class="field__error" id="err-costPerContact"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-fixedCost">Fixed cost of the campaign</label>
+            <span class="hint" id="h-fixedCost">Design, the mailing house set-up, paid social, or staff hours at a loaded rate. Anything spent whether or not a donor responds.</span>
+            <span class="entry entry--prefix">
+              <span class="affix affix--pre">$</span>
+              <input id="f-fixedCost" name="fixedCost" type="number" min="0" step="10" inputmode="decimal" value="500" aria-describedby="h-fixedCost err-fixedCost">
+            </span>
+            <span class="field__error" id="err-fixedCost"></span>
+          </div>
+        </fieldset>
+
+        <div class="presets">
+          <span class="presets__label">Load a starting point</span>
+          <button type="button" class="btn-chip" data-preset="base">Two mailed letters</button>
+          <button type="button" class="btn-chip" data-preset="email">Three emails</button>
+          <button type="button" class="btn-chip" data-preset="optimistic">8% reactivation</button>
+          <button type="button" class="btn-chip" id="clearAll">Clear</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="calc__results" id="results">
+
+        <div class="result-top">
+          <p class="result-top__label">Recovered from the lapsed file, a year</p>
+          <div class="result-top__row">
+            <span class="big big--money" id="out-revenue">$7,980</span>
+            <span class="delta delta--good" id="out-delta"><b>$1.95</b>per $1 of campaign cost</span>
+          </div>
+        </div>
+
+        <dl class="minor">
+          <div>
+            <dt>Reactivated donors</dt>
+            <dd><span id="out-reactivated">42</span><small id="out-reactivatedLabel">24 LYBUNT · 18 SYBUNT</small></dd>
+          </div>
+          <div>
+            <dt>Campaign cost</dt>
+            <dd><span id="out-cost">$4,100</span><small id="out-costLabel">2,000 donors × 2 contacts</small></dd>
+          </div>
+          <div>
+            <dt>Net</dt>
+            <dd><span id="out-net">$3,880</span><small id="out-netLabel">recovered over cost</small></dd>
+          </div>
+        </dl>
+
+        <dl class="minor">
+          <div>
+            <dt>Cost per reactivated donor</dt>
+            <dd><span id="out-perdonor">$97.62</span><small id="out-perdonorLabel">average gift $190.00</small></dd>
+          </div>
+          <div>
+            <dt>Return per $1 spent</dt>
+            <dd><span id="out-roi">$1.95</span><small id="out-roiLabel">recovered per $1 spent</small></dd>
+          </div>
+          <div>
+            <dt>Break-even LYBUNT rate</dt>
+            <dd><span id="out-breakeven">1.5%</span><small id="out-breakevenLabel">with SYBUNT at the same ratio</small></dd>
+          </div>
+        </dl>
+
+        <div class="verdict">
+          <span class="verdict__tier is-high" id="verdictTier">The appeal pays for itself</span>
+          <h3 id="verdictHeadline">$7,980 recovered on $4,100 spent — $3,880 net, $1.95 per $1.</h3>
+          <p id="verdictBody">42 of 2,000 lapsed donors come back at these rates: 24 from LYBUNT at 3% and 18 from SYBUNT at 1.5%. They bring $7,980 at an average gift of $190.00 against $4,100 of cost ($3,600 of contacts and $500 fixed), which is $3,880 net, $1.95 per $1 spent and $97.62 per reactivated donor. Break-even sits at 1.5%.</p>
+          <ol id="verdictActions">
+            <li><b>Do it again next year, on purpose.</b> The segment refills itself: this year's non-renewing donors become next year's LYBUNT list. Put the appeal in the calendar rather than rediscovering the segment in November.</li>
+            <li><b>Spend the margin on retention, not acquisition.</b> At $1.95 per $1 the reactivation works; a donor who never lapses is cheaper still, and the FEP's repeat-donor retention of 59.3% is the number to move.</li>
+            <li><b>Test one thing per contact.</b> At 42 recoveries the sample is small, so change the ask or the channel, not both, and keep the same segment for the comparison.</li>
+          </ol>
+          <p class="verdict__note">The return bands are ours, set on the campaign's own return per dollar. <a href="methodology.html#derived">How they are set</a></p>
+        </div>
+
+        <p class="note mt-m" id="benchmarkNote" hidden></p>
+
+        <div class="scenario" id="curveBlock" hidden>
+          <h3>What each reactivation rate returns</h3>
+          <p class="scenario__sub">Recovered revenue against the flat cost of the campaign, as the LYBUNT rate moves and the SYBUNT rate is held at the same ratio to it. Where the two lines cross is the break-even rate.</p>
+          <figure class="chart" id="lapsedFigure">
+            <div class="chart__legend" aria-hidden="true">
+              <span class="chart__key chart__key--up"><i></i>Recovered revenue <em id="lapsedLegendSub"></em></span>
+              <span class="chart__key chart__key--now"><i></i>Campaign cost</span>
+              <span class="chart__key chart__key--dot"><i></i>Your rate</span>
+            </div>
+            <div class="chart__plot" id="lapsedPlot">
+              <svg id="lapsedChart" role="img" aria-label="Recovered revenue against the LYBUNT reactivation rate, with the flat campaign cost"></svg>
+              <div class="chart__tip" id="lapsedTip" hidden></div>
+            </div>
+            <figcaption class="chart__cap">Hover or focus a point for the reactivated donors, the revenue and the net at that rate.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">LYBUNT rate</th>
+                  <th scope="col" class="r">Reactivated</th>
+                  <th scope="col" class="r">Recovered</th>
+                  <th scope="col" class="r">Campaign cost</th>
+                  <th scope="col" class="r">Net</th>
+                  <th scope="col" class="r">Per $1</th>
+                </tr>
+              </thead>
+              <tbody id="curveBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="scenario" id="stepBlock" hidden>
+          <h3>Where the campaign breaks even</h3>
+          <p class="scenario__sub">The rate at which recovered revenue exactly pays for the campaign, with the SYBUNT rate held at the same ratio to the LYBUNT rate as you set it. Anything above it is margin.</p>
+          <div class="scenario__sum" id="stepSum"></div>
+        </div>
+
+        <div class="scenario" id="threeYearBlock" hidden>
+          <h3>Three years, if the donors you win back stay</h3>
+          <p class="scenario__sub">Year one is the appeal as modelled. Years two and three apply the FEP's repeat-donor retention to the donors you reactivated, at the same average gift, with no further campaign cost.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Year</th>
+                  <th scope="col" class="r">Revenue</th>
+                </tr>
+              </thead>
+              <tbody id="threeYearBody"></tbody>
+            </table>
+          </div>
+          <div class="scenario__sum" id="threeYearSum"></div>
+        </div>
+
+        <div class="summary" id="summaryBlock" hidden>
+          <div class="summary__head">
+            <h4>Result summary — paste into a plan or a board paper</h4>
+            <div>
+              <span class="copied" id="copyFlag">Copied</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySummary">Copy</button>
+            </div>
+          </div>
+          <pre id="summaryText"></pre>
+          <p class="summary__next"><a id="toRetention" href="donor-retention-calculator.html">See what retention does to the whole file →</a><span id="handoffNote">Opens the retention calculator. Nothing from this page is carried over.</span></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <a class="livebar" id="liveBar" href="#results" hidden>
+    <span class="livebar__k">Recovered</span>
+    <b class="livebar__v" id="liveVal">—</b>
+    <span class="livebar__d" id="liveDelta"></span>
+    <span class="livebar__go">See result ↓</span>
+  </a>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">A</span><span class="dot">—</span><span>The arithmetic</span></p>
+        <h2>What each line is, and where it lands.</h2>
+      </div>
+
+      <dl class="defs">
+        <div>
+          <dt>Reactivated donors</dt>
+          <dd>
+            Each lapsed segment × the rate you set for it, rounded to the nearest donor. Two segments, two rates: a donor who stopped last year and a donor who stopped four years ago do not answer the same letter at the same rate.
+            <div class="formula"><b>reactivated</b> = round(LYBUNT × LYBUNT rate) + round(SYBUNT × SYBUNT rate)</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Recovered revenue</dt>
+          <dd>
+            Each segment's reactivated donors at that segment's own average gift, not one blended average across the file.
+            <div class="formula"><b>recovered</b> = LYBUNT reactivated × their average gift + SYBUNT reactivated × theirs</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Campaign cost</dt>
+          <dd>
+            The cost of contacting everyone in the segment, whether or not they respond, plus anything spent regardless of response.
+            <div class="formula"><b>cost</b> = (LYBUNT + SYBUNT) × contacts per donor × cost per contact + fixed cost</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Net and return per dollar</dt>
+          <dd>
+            What the campaign leaves behind, and what each dollar spent brings back. The second figure is the one to compare with the next thing the team could do.
+            <div class="formula"><b>net</b> = recovered − cost</div>
+            <div class="formula"><b>per $1</b> = recovered ÷ cost</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Cost per reactivated donor</dt>
+          <dd>
+            What it costs to win one donor back, set against the average gift they bring. When this figure is above the average gift, the appeal is buying donors at a loss even if the year looks positive.
+            <div class="formula"><b>cost per donor</b> = cost ÷ reactivated donors</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Break-even rate</dt>
+          <dd>
+            The LYBUNT rate at which recovered revenue equals cost, with the SYBUNT rate held at the same ratio. Below it the appeal loses money; above it every point is margin.
+            <div class="formula"><b>break-even</b> = your LYBUNT rate × cost ÷ recovered</div>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Three-year view</dt>
+          <dd>
+            Year two and year three apply the FEP's repeat-donor retention to the reactivated donors, at the average gift they just gave, with no further campaign cost. It is an upper bound and the page says so.
+            <div class="formula"><b>year 2</b> = reactivated × 59.3% × average gift &nbsp;·&nbsp; <b>year 3</b> = the same rate applied again</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= WHAT IS USED ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">B</span><span class="dot">—</span><span>One published figure</span></p>
+        <h2>3.0% is the FEP's recapture rate. Your appeal is not the FEP's panel.</h2>
+      </div>
+
+      <div class="prose">
+        <p>The <a href="https://publications.fepreports.org/archive/2025-q4/retention-by-donor-type/" rel="noopener">FEP Q4 2025 report</a> puts its recapture rate at 3.0%, down 0.2 points year on year: “the percentage of previously inactive individuals who resumed donating in the current year.” That is the only figure on this page that comes from a publisher, and it is a panel-wide rate across 15,102 organisations for everyone who had stopped giving — not the response rate of a lapsed appeal with a letter, a deadline and a reason to give.</p>
+        <p>So the slider starts there and is meant to move. If your last lapsed appeal brought back 6% of the segment, put 6 in. If you have never run one, 3% is the defensible starting point and the chart shows what 5% or 10% would be worth before you commit to the cost.</p>
+        <p>The three-year view uses a second FEP figure, the repeat-donor retention rate of 59.3%, for a purpose the FEP did not intend: it applies that rate to donors who have just lapsed once. Reactivated donors usually behave worse than continuous repeat donors, so the three-year total is an upper bound, labelled as one wherever it appears.</p>
+        <p>Two names on this page are not published terms at all. LYBUNT and SYBUNT are report names used in donor databases — “last year but unfortunately not this year” and “some year but unfortunately not this year” — and different systems draw the boundary differently, especially on fiscal-year lags. Read the definition your database uses before you trust the counts.</p>
+        <p>Nothing here is a benchmark for the reactivation rate of a specific segment: no primary source we could open publishes one by segment, recency or gift size. <a href="methodology.html">How sources are used</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">C</span><span class="dot">—</span><span>Limits</span></p>
+        <h2>What this calculator cannot see.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>The rate is an assumption, not a forecast.</strong> It is the single number that decides the result, and the only source for it is your own history with this segment.</li>
+          <li><strong>The cost per contact is an average.</strong> A letter to a major lapsed donor costs the same postage as a letter to a $25 donor and deserves a phone call, which this model cannot price separately.</li>
+          <li><strong>One gift in year one.</strong> Reactivated donors are counted once at their average last gift; multiple gifts, upgrades and major-gift conversations are outside the model.</li>
+          <li><strong>Staff time is only in the fixed cost if you put it there.</strong> The hours spent building the list, writing the letter and answering the replies are real and usually the largest cost of a small appeal.</li>
+          <li><strong>The three-year view is an upper bound.</strong> It applies a continuous-repeat-donor retention rate to donors who have already lapsed once, and assumes the same average gift with no further appeals.</li>
+          <li><strong>Segments are not independent.</strong> The donor who responds to a LYBUNT letter may also be on the SYBUNT list if your reporting years overlap; this page adds the two segments without de-duplicating.</li>
+          <li><strong>US dollars only, and no tax advice.</strong> A gift that comes back is a gift; nothing here changes its treatment.</li>
+        </ul>
+        <p>None of that makes the number useless. It makes it a shortlist: the headline says whether the appeal is worth the postage, the chart shows what each point of reactivation is worth before you spend it, and the break-even rate is the number to hold the team to afterwards.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="section" id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">D</span><span class="dot">—</span><span>Questions</span></p>
+        <h2>Seven questions about lapsed donors.</h2>
+      </div>
+      <div class="prose">
+        <h3>What do LYBUNT and SYBUNT mean?</h3>
+        <p>LYBUNT is “last year but unfortunately not this year”: donors who gave in the previous year and have not given in the current one. SYBUNT is “some year but unfortunately not this year”: donors who gave in an earlier year but not last year and not this. Both are donor-database report names rather than published terms, and systems draw the boundary differently — check the definition behind the count before you use it.</p>
+
+        <h3>Where does the 3% reactivation rate come from?</h3>
+        <p>From the FEP Q4 2025 report's recapture rate of 3.0% — the share of previously inactive individuals who resumed donating in the year, down 0.2 points on the year before, across its panel of 15,102 organisations. It is a panel-wide rate for everyone who had stopped giving, not a response rate for a targeted lapsed appeal, so the page uses it as a starting point and lets you replace it.</p>
+
+        <h3>Why is the SYBUNT rate half the LYBUNT rate?</h3>
+        <p>Because it is a working assumption and the page says so. No primary source we could open publishes a separate reactivation rate for donors who lapsed longer ago, and inventing a tidy table of rates by recency would look more authoritative than it is. Half is a starting ratio; your file's own last campaign is a better number, and the field is editable.</p>
+
+        <h3>What counts in the cost of the campaign?</h3>
+        <p>Everything that scales with the number of donors — printing, postage, the platform's fee per send — plus anything spent whether or not anyone responds: design, set-up fees, paid social, staff hours at a loaded rate. On the defaults, 2,000 donors at two contacts and 90 cents each is $3,600, plus $500 fixed, so $4,100. Leaving staff time out is the most common way an appeal looks profitable when it is not.</p>
+
+        <h3>What is a good return on a lapsed-donor appeal?</h3>
+        <p>The page does not quote a sector figure, because no primary source we could open publishes one, and the bands it uses to describe the result are ours: under $1 back per $1 spent the appeal loses money, $1 to $1.50 it pays for itself and hardly more, $1.50 to $3 it pays, and above $3 it is worth repeating every year. What matters more than the band is the break-even rate, because that is the number the next campaign can be judged against.</p>
+
+        <h3>Should I mail or email the segment?</h3>
+        <p>Whichever your file supports. Email costs a few cents a contact and reaches the donors whose addresses you have; mail costs nearer a dollar and reaches everyone, including the older donors who are often the most likely to come back. The presets let you compare two mailed letters with three emails on the same segment — the cost changes by an order of magnitude and the rate usually does too.</p>
+
+        <h3>Where do the numbers come from, and does the page store what I type?</h3>
+        <p>One published figure: the FEP Q4 2025 recapture rate of 3.0%, read in its retention-by-donor-type table, with the repeat-donor retention of 59.3% used only in the three-year view. The donor counts, average gifts, rates and costs are your inputs. The arithmetic runs in your browser: nothing is transmitted, no local storage is used, and closing the tab clears it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="byline">
+        <div class="byline__mark" data-author="initials">PS</div>
+        <div>
+          <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. Every donor file is mostly people who stopped. The segment is free to select, the letter is not free to send, and the only honest way to decide is to price the two against each other before the print run rather than after it.</p>
+          <p class="meta">Reviewed 17 December 2026 · <a href="about.html">About the author</a> · <a href="methodology.html">How pages are reviewed</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow"><span>Next</span></p>
+      <h2 style="margin-bottom:18px">Fix the hole the lapsed donors fell through</h2>
+      <p>A recovered donor is the expensive way to keep a file the size it was. <a href="donor-retention-calculator.html">Donor retention, churn &amp; lifetime value</a> prices the donors who never lapse, and <a href="monthly-giving-calculator.html">Monthly giving switch</a> shows what happens when the ones who stay move to a monthly gift.</p>
+      <p class="mt-m"><a href="index.html#tools">See the full tool list →</a></p>
+    </div>
+  </section>
+
+</main>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="letter" aria-labelledby="letterTitle">
+    <div class="wrap">
+      <div class="letter__inner">
+        <div>
+          <p class="letter__kicker">Monthly note <span>—</span> free</p>
+          <h2 id="letterTitle">New calculators and the next benchmark editions, once a month.</h2>
+          <p class="letter__lede">When FEP or M&amp;R publishes a new edition, or a calculator is added here, you get one short email with what changed and what it means for the numbers you report. No pitches, no sponsored lines.</p>
+        </div>
+        <div data-nl>
+          <form class="letter__form" data-nl-form novalidate>
+            <label class="visually-hidden" for="nlEmail">Email address</label>
+            <input id="nlEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@organisation.org" required>
+            <input class="letter__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit" data-nl-submit>Subscribe</button>
+          </form>
+          <p class="letter__status" data-nl-status role="status" aria-live="polite"></p>
+          <p class="letter__fine">Monthly, free, one click to unsubscribe. Only the address you type here is stored — by our email provider, Resend, for this list alone. Calculator inputs still never leave your browser. <a href="privacy.html">Privacy &amp; cookies</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="wordmark" href="index.html">
+          <svg class="mark" width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1"/>
+            <rect x="4.6" y="10.2" width="2.6" height="7.4" fill="currentColor"/>
+            <rect x="9.7" y="6.6" width="2.6" height="11" fill="currentColor"/>
+            <rect x="14.8" y="3.9" width="2.6" height="13.7" fill="currentColor"/>
+          </svg>
+          <span class="wordmark__text">Nonprofit Calculators</span>
+        </a>
+        <p>Free, sourced calculators and document drafts for nonprofit fundraising teams. Independent, ad-supported, and built to be checked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="donor-retention-calculator.html">Donor retention &amp; LTV</a></li>
+          <li><a href="monthly-giving-calculator.html">Monthly giving switch</a></li>
+          <li><a href="donor-ltv-calculator.html">Donor LTV &amp; campaign payback</a></li>
+          <li><a href="campaign-roi-calculator.html">Email &amp; year-end campaign ROI</a></li>
+          <li><a href="event-roi-calculator.html">Event ROI &amp; cost per dollar</a></li>
+          <li><a href="gift-range-chart-calculator.html">Gift range chart</a></li>
+          <li><a href="matching-gift-calculator.html">Matching gift potential</a></li>
+          <li><a href="board-brief-generator.html">Board brief &amp; donor letters</a></li>
+          <li><a href="grant-budget-calculator.html">Grant budget &amp; indirect cost</a></li>
+          <li><a href="lapsed-donor-calculator.html">Lapsed donor recovery</a></li>
+          <li><a href="index.html#tools">All fifteen tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About &amp; author</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="how-to-present-donor-retention-to-your-board.html">Board retention guide</a></li>
+          <li><a href="donorbox-vs-givebutter-fees-2026.html">Platform fee arithmetic</a></li>
+          <li><a href="affiliate-disclosure.html">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy &amp; cookies</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© <span data-year>2026</span> Nonprofit Calculators. Results are estimates for planning — not financial, legal or tax advice.</p>
+      <p>No account needed. Calculator inputs stay in your browser.</p>
+      <p class="builtby" data-builtby>Built by <span class="builtby__name">Peter’s LaB<span class="builtby__dot">.</span></span></p>
+      <div class="foot__badges" aria-label="Featured on">
+        <a href="https://fazier.online/tools/nonprofit-calculators"><img src="https://fazier.online/badge.svg" alt="Featured on Fazier" width="210" height="56" loading="lazy" decoding="async"></a>
+        <a href="https://thesaasdir.com/product/nonprofit-calculators?ref=badge" rel="dofollow"><img src="https://thesaasdir.com/badge/nonprofit-calculators.svg" alt="Featured on TheSaaSDir" width="160" height="44" loading="lazy" decoding="async"></a>
+        <a href="https://saaslineup.com/product/nonprofit-calculators?ref=badge" rel="dofollow"><img src="https://saaslineup.com/badge/nonprofit-calculators.svg" alt="Featured on SaaSLineup" width="160" height="44" loading="lazy" decoding="async"></a>
+        <a class="hypestar-badge hypestar-badge--auto" data-hypestar-theme="auto" href="https://hypestar.org/?utm_source=supporter_badge&utm_medium=referral&utm_campaign=hype_star_badge" target="_blank" rel="noopener nofollow"><img class="hypestar-badge__image" src="https://hypestar.org/badges/support-hype-star-auto-v2.svg" alt="Verified" width="140" height="24" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/newsletter.js" defer></script>
+<script src="assets/lapsed-donor-calc.js" defer></script>
+<script src="assets/lapsed-donor.js" defer></script>
+</body>
+</html>

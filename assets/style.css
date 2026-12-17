@@ -787,6 +787,7 @@ details.optional .group { margin-top: 18px; }
   letter-spacing: -0.01em;
 }
 .minor dd small { font-family: var(--sans); font-size: 11.5px; color: var(--ink-3); letter-spacing: 0; display: block; margin-top: 5px; }
+.minor + .minor { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
 
 @media (max-width: 560px) {
   .minor { grid-template-columns: 1fr 1fr; row-gap: 16px; }

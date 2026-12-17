@@ -21,6 +21,8 @@ campaign-roi-calculator.html    Tool 09 (email & year-end campaign ROI)
 event-roi-calculator.html       Tool 10 (event ROI & cost per dollar)
 gift-range-chart-calculator.html Tool 13 (gift range chart)
 matching-gift-calculator.html   Tool 14 (matching gift potential)
+grant-budget-calculator.html    Tool 07 (grant budget & indirect cost)
+lapsed-donor-calculator.html    Tool 15 (lapsed donor recovery)
 board-brief-generator.html       Document tool 01 (board brief + donor letters)
 how-to-present-donor-retention-to-your-board.html  Guide: board retention report
 donorbox-vs-givebutter-fees-2026.html             Guide: platform fee arithmetic
@@ -34,6 +36,8 @@ assets/campaign-roi-calc.js  assets/campaign-roi.js
 assets/event-roi-calc.js  assets/event-roi.js
 assets/gift-range-calc.js  assets/gift-range.js
 assets/matching-gift-calc.js  assets/matching-gift.js
+assets/grant-budget-calc.js  assets/grant-budget.js
+assets/lapsed-donor-calc.js  assets/lapsed-donor.js
 assets/generator-doc.js  assets/generator.js  assets/exports-gate.js
 assets/og.png  assets/favicon.svg  assets/favicon.png  assets/apple-touch-icon.png
 assets/logo/                     Peter's LaB. logo SVG set (not used on pages;
