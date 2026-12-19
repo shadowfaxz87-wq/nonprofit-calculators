@@ -76,20 +76,27 @@
      Lead gift = goal × lead share.
      Level i asks for lead gift ÷ 2^(i−1) and needs 2^(i−1) gifts, so every
      full level carries the same total as the lead gift. The number of
-     levels is ceil(100 ÷ lead share), capped at eight. The last level
-     closes whatever the levels above have not raised: it needs
-     ceil(remaining ÷ half-step gift) gifts, and its gift amount is
+     levels is ceil(100 ÷ lead share), capped at eight. When the cap bites
+     (a lead share under 12.5% would need more than eight levels), eight
+     lead-gift levels would leave part of the goal unfunded, so the
+     leftover is spread evenly across the levels instead of landing on the
+     last rung: every level carries goal ÷ 8 and the top gift is raised to
+     that share. The last level closes whatever remains after rounding: it
+     needs ceil(remaining ÷ half-step gift) gifts, and its gift amount is
      remaining ÷ gifts so the ladder lands on the goal. Amounts are rounded
      to whole dollars, so every row multiplies out.                         */
 
   function buildLadder(goal, sharePct, ratio) {
     var share = sharePct / 100;
-    var leadGift = Math.max(1, Math.round(goal * share));
-    var levels = Math.max(2, Math.min(MAX_LEVELS, Math.ceil(100 / sharePct - 1e-6)));
+    var inputLeadGift = Math.max(1, Math.round(goal * share));
+    var natural = Math.max(2, Math.ceil(100 / sharePct - 1e-6));
+    var levels = Math.min(MAX_LEVELS, natural);
+    var capped = natural > MAX_LEVELS;
+    var perLevel = capped ? goal / levels : inputLeadGift;
     var rows = [];
     var raised = 0;
     for (var i = 1; i <= levels; i++) {
-      var amount = Math.max(1, Math.round(leadGift / Math.pow(2, i - 1)));
+      var amount = Math.max(1, Math.round(perLevel / Math.pow(2, i - 1)));
       var donors;
       if (i === levels) {
         var remaining = goal - raised;
@@ -113,7 +120,11 @@
     var totalProspects = 0;
     rows.forEach(function (r) { totalDonors += r.donors; totalProspects += r.prospects; });
     return {
-      leadGift: leadGift,
+      leadGift: rows.length ? rows[0].amount : inputLeadGift,
+      inputLeadGift: inputLeadGift,
+      perLevel: perLevel,
+      capped: capped,
+      natural: natural,
       levels: rows.length,
       rows: rows,
       totalDonors: totalDonors,
@@ -217,6 +228,7 @@
     var rows = ladder.rows;
     var levels = ladder.levels;
     var leadGift = ladder.leadGift;
+    var leadShareEffective = goal > 0 ? leadGift / goal * 100 : 0;
     var tiersTotal = ladder.tiersTotal;
     var over = Math.max(0, tiersTotal - goal);
     if (over < 0.5) over = 0;
@@ -229,13 +241,13 @@
     var topTwoDonors = first.donors + second.donors;
     var topTwoPct = goal > 0 ? (first.total + second.total) / goal * 100 : 0;
     var span = last.amount > 0 ? leadGift / last.amount : 0;
-    var natural = naturalLevels(leadShare);
-    var capped = natural > MAX_LEVELS;
+    var natural = ladder.natural;
+    var capped = ladder.capped;
 
     var copyMap = {
       goal: money(goal),
       leadGift: money(leadGift),
-      leadShare: pctLabel(leadShare),
+      leadShare: pctLabel(leadShareEffective),
       restGoal: money(Math.max(0, goal - leadGift)),
       halfLead: money(leadGift / 2),
       secondGift: money(second.amount),
@@ -249,11 +261,11 @@
       topTwoPct: pctLabel(topTwoPct),
       ratio: ratioLabel(prospectRatio),
       tiersTotal: money(tiersTotal),
-      overClause: over > 0 ? ", rounded to whole dollars by " + money(over) : (gap > 0 ? ", short of the goal by " + money(gap) + " after rounding" : ""),
+      overClause: over > 0 ? ", " + money(over) + " over the goal after rounding" : (gap > 0 ? ", " + money(gap) + " short of the goal after rounding" : ""),
       tierEachPct: pctLabel(goal > 0 ? leadGift / goal * 100 : 0)
     };
 
-    var tier = tierFor(leadShare);
+    var tier = tierFor(leadShareEffective);
 
     /* Sensitivity: the lead share five points either side, inside the bounds. */
     var stepsSeen = {};
@@ -285,6 +297,9 @@
         prospectRatio: prospectRatio
       },
       leadGift: leadGift,
+      inputLeadGift: ladder.inputLeadGift,
+      leadShareEffective: leadShareEffective,
+      cappedPerLevel: ladder.perLevel,
       levels: levels,
       rows: rows,
       totalDonors: ladder.totalDonors,

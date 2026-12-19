@@ -102,7 +102,7 @@
       tone: "is-mid",
       label: "No indirect cost is charged",
       headline: "The budget recovers no indirect cost — {foregone} at the de minimis rate is being donated with the grant.",
-      body: "{directCosts} of direct costs and no indirect cost make {totalCost}, requested in full at {request}, with the {matchPct} match requirement met by {documented}. The de minimis rate is {deMinimis} of MTDC, which on this budget is {deMinimisDollars}. Charging it is a decision the funder must accept, not a favour the organisation owes.",
+      body: "{directCosts} of direct costs and no indirect cost make {totalCost}, with {request} requested and the {matchPct} match requirement met by {documented}. The de minimis rate is {deMinimis} of MTDC, which on this budget is {deMinimisDollars}. Charging it is a decision the funder must accept, not a favour the organisation owes.",
       actions: [
         "<b>Charge the de minimis rate unless a funder forbids it.</b> 2 CFR 200.414(f) lets a recipient elect up to {deMinimis} of MTDC without documenting a rate, and says a federal agency or pass-through may not require a lower one. That is {deMinimisDollars} on this budget.",
         "<b>Price what the grant actually uses.</b> Rent, finance, HR and the executive director's time are not free; leaving them out of every budget is how a programme becomes quietly subsidised by the organisation.",
@@ -216,10 +216,29 @@
     var total = directTotal + indirect;
 
     var documentedUsed = Math.min(documented, total);
-    var request = total - documentedUsed;
 
-    var matchBaseAmount = matchMode === "request" ? request : total;
-    var required = matchPct > 0 ? matchBaseAmount * matchPct / 100 : 0;
+    /* The request is what the funder can be asked for once the match
+       requirement is read on the project's own numbers.
+         - A share of the request: request + match = total, and
+           match = rate% x request, so request = total / (1 + rate).
+           A 1:1 match means the funder pays half the project.
+         - A share of the total project cost: match = rate% x total and
+           the request is the rest.
+       The documented cost share is then compared with that requirement;
+       it does not change the size of the request.                        */
+    function matchAt(totalValue) {
+      if (matchPct <= 0) return { request: totalValue, required: 0 };
+      if (matchMode === "request") {
+        var rq = totalValue / (1 + matchPct / 100);
+        return { request: rq, required: totalValue - rq };
+      }
+      var rq2 = Math.max(0, totalValue - totalValue * matchPct / 100);
+      return { request: rq2, required: totalValue - rq2 };
+    }
+
+    var atTotal = matchAt(total);
+    var request = atTotal.request;
+    var required = atTotal.required;
     var requiredAlt = matchPct > 0
       ? (matchMode === "request" ? total : request) * matchPct / 100
       : 0;
@@ -288,15 +307,14 @@
     var curve = curveRates.map(function (rate) {
       var ind = baseAmount * rate / 100;
       var tot = directTotal + ind;
-      var req = matchMode === "request" ? tot - documentedUsed : tot;
-      var reqMatch = matchPct > 0 ? req * matchPct / 100 : 0;
+      var m = matchAt(tot);
       return {
         rate: rate,
         rateLabel: pctLabel(rate),
         indirect: ind,
         total: tot,
-        required: reqMatch,
-        gap: reqMatch - documentedUsed,
+        required: m.required,
+        gap: m.required - documentedUsed,
         current: Math.abs(rate - indirectRate) < 1e-9
       };
     });
@@ -308,15 +326,14 @@
     var rateSteps = tableRates.map(function (rate) {
       var ind = baseAmount * rate / 100;
       var tot = directTotal + ind;
-      var req = matchMode === "request" ? tot - documentedUsed : tot;
-      var reqMatch = matchPct > 0 ? req * matchPct / 100 : 0;
+      var m = matchAt(tot);
       return {
         rate: rate,
         rateLabel: pctLabel(rate),
         indirect: ind,
         total: tot,
-        required: reqMatch,
-        gap: reqMatch - documentedUsed,
+        required: m.required,
+        gap: m.required - documentedUsed,
         current: Math.abs(rate - indirectRate) < 1e-9
       };
     });

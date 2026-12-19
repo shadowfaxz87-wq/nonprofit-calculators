@@ -83,7 +83,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "How is CAC payback calculated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cost to acquire a donor (campaign cost ÷ donors acquired) divided by the net giving that arrives each year. The calculator walks the yearly expected giving — the first year in full, then 18.9% renewal, then 59.3% a year — and finds the month the cumulative net giving per donor reaches the acquisition cost. On the default inputs: $12,000 ÷ 150 donors = $80 to acquire a donor, against $183.30 in the first year, so payback comes in 5.2 months."
+        "text": "Payback in months = cost to acquire a donor ÷ (net giving per donor per year ÷ 12). On the default inputs, $12,000 ÷ 150 donors = $80 to acquire a donor against $183.30 of expected giving in the first year: $80 ÷ ($183.30 ÷ 12) = 5.2 months. The calculator generalises that walk: it spreads each year's expected giving evenly across its twelve months — the first year in full, then 18.9% at the first renewal, then 59.3% a year after that — and interpolates the month the cumulative net giving per donor reaches the acquisition cost. Spreading a year evenly is a convention, not a forecast: gifts arrive in lumps, so read the line as a comparison between campaigns rather than a date."
       }
     },
     {
@@ -157,7 +157,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow"><span class="num">Tool 12</span><span class="dot">—</span><span>Donor lifetime value</span></p>
       <h1>Donor lifetime value, campaign ROI and the month the cost comes back</h1>
       <p class="lede">Enter what the campaign cost, how many donors it acquired, the average gift and the two retention rates. You get the lifetime value of one donor, what it cost to acquire them, the return on the campaign — and the month the cost is recovered.</p>
-      <p class="fineprint mt-m">Data year 2025 · Benchmarks: FEP Q4 2025 and M+R Benchmarks 2026 · Reviewed 16 December 2026 · Calculator inputs stay in your browser</p>
+      <p class="fineprint mt-m">Data year 2025 · Benchmarks: FEP Q4 2025 and M+R Benchmarks 2026 · Reviewed 19 December 2026 · Calculator inputs stay in your browser</p>
     </div>
   </div>
 
@@ -290,7 +290,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="verdict">
           <span class="verdict__tier is-high" id="verdictTier">Pays back inside a year</span>
           <h3 id="verdictHeadline">The cost of this campaign comes back in 5.2 months — inside the first year.</h3>
-          <p id="verdictBody">Each donor costs $80 to acquire and is worth $268 in giving over their expected life, net of $0 a year in ongoing cost. The campaign spends $12,000, brings in 150 donors, and returns $28,263 more than it cost — a +236% return.</p>
+          <p id="verdictBody">Each donor costs $80 to acquire and is worth $268 in giving over their expected life, with no ongoing cost entered. The campaign spends $12,000, brings in 150 donors, and returns $28,263 more than it cost — a +236% return. Payback lands at 5.2 months, 44% of the way through the first year.</p>
           <ol id="verdictActions"></ol>
           <p class="verdict__note">The five bands are ours, not the FEP's or M+R's: a reading aid set at payback inside 12, 24 and 36 months. Neither body publishes an acquisition-cost benchmark. <a href="../methodology/#derived">How they are set</a></p>
         </div>
@@ -387,7 +387,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div>
           <dt>CAC payback period</dt>
           <dd>
-            How long it takes for one donor's cumulative net giving to equal what it cost to acquire them. The calculator walks the expected giving year by year and interpolates the month the cumulative line reaches CAC. Money spent now and given back over years costs something in between, so a payback in months is not the same thing as a profit today.
+            How long it takes for one donor's cumulative net giving to equal what it cost to acquire them. The calculator spreads each year's expected giving evenly across its twelve months — the first year in full, then 18.9% at the first renewal and 59.3% a year after — and interpolates the month the cumulative line reaches CAC. Gifts do not arrive evenly in real life (M+R reports 37% of online revenue in December), so this is an accrual measure: a donor whose first gift alone covers the CAC has paid it back on gift one. Money spent now and given back over years costs something in between, so a payback in months is not the same thing as a profit today.
             <div class="formula"><b>payback</b> = the month cumulative net giving per donor reaches CAC</div>
           </dd>
         </div>
@@ -487,6 +487,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><strong>It assumes the first renewal is your new-donor rate and everything after is the repeat rate.</strong> The FEP's 18.9% and 59.3% are panel averages for all donors. A campaign that acquires donors in December, or through a different channel, will not land on both.</li>
           <li><strong>It holds the gift flat.</strong> No inflation, no upgrades, no lapse in giving. It also ignores bequests, major gifts and donor-advised fund grants — real sources of lifetime value, and none of them predictable from a $141 first gift.</li>
           <li><strong>It discounts nothing.</strong> A dollar given in year five counts the same as a dollar today. At any realistic discount rate the lifetime value falls and the payback moves later, never earlier.</li>
+          <li><strong>Payback is spread evenly across each year.</strong> The month the line crosses CAC assumes a year's expected giving arrives in twelve equal instalments. Gifts do not land that way: a donor whose first gift alone clears the CAC has paid it back on gift one, and a campaign that acquires everyone in December collects later than the line shows. Use the figure to compare campaigns, not to promise a date.</li>
           <li><strong>It takes the campaign at its word on attribution.</strong> Donors who would have given anyway, or who came through an organic search on the same day, are counted here as acquired. Matched-control groups are the honest test; this calculator cannot supply one.</li>
           <li><strong>Ongoing cost is a flat amount per active donor.</strong> Real stewardship costs are lumpy — a renewal appeal, a receipt, a thank-you call — and are rarely counted per donor the same way twice. Leave the field at 0 to compare with gross giving.</li>
         </ul>
@@ -510,7 +511,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p>Neither the Fundraising Effectiveness Project, M+R Benchmarks nor Giving USA publishes a cost to acquire a donor or a lifetime value in dollars, so this site does not quote a sector benchmark for the ratio. The calculator shows your ratio and your payback period. The payback bands it uses — inside 12, 24 or 36 months — are ours, a reading aid, and the page says so.</p>
 
         <h3>How is CAC payback calculated?</h3>
-        <p>Cost to acquire a donor (campaign cost ÷ donors acquired) divided by the net giving that arrives each year. The calculator walks the yearly expected giving — the first year in full, then 18.9% renewal, then 59.3% a year — and finds the month the cumulative net giving per donor reaches the acquisition cost. On the default inputs: $12,000 ÷ 150 donors = $80 to acquire a donor, against $183.30 in the first year, so payback comes in 5.2 months.</p>
+        <p>Payback in months = cost to acquire a donor ÷ (net giving per donor per year ÷ 12). On the default inputs, $12,000 ÷ 150 donors = $80 to acquire a donor against $183.30 of expected giving in the first year: $80 ÷ ($183.30 ÷ 12) = 5.2 months. The calculator generalises that walk: it spreads each year's expected giving evenly across its twelve months — the first year in full, then 18.9% at the first renewal, then 59.3% a year after that — and interpolates the month the cumulative net giving per donor reaches the acquisition cost. Spreading a year evenly is a convention, not a forecast: gifts arrive in lumps, so read the line as a comparison between campaigns rather than a date.</p>
 
         <h3>What retention rates should I use for new donors?</h3>
         <p>The FEP Q4 2025 report gives 18.9% new-donor retention, 59.3% repeat-donor retention and 43.3% overall in its 2025 panel of 15,102 organisations. M+R Benchmarks 2026 gives 24% for online new donors, 66% for online prior donors and 48% overall for online one-time donors. Pick the population that matches your campaign: the two sources are never averaged here.</p>
@@ -533,7 +534,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="byline__mark" data-author="initials">PS</div>
         <div>
           <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. The number that settled acquisition arguments in my budget was never lifetime value; it was the month the cost came back. This calculator puts that month on the page, next to the retention rates it depends on.</p>
-          <p class="meta">Reviewed 16 December 2026 · <a href="../about/">About the author</a> · <a href="../methodology/">How pages are reviewed</a></p>
+          <p class="meta">Reviewed 19 December 2026 · <a href="../about/">About the author</a> · <a href="../methodology/">How pages are reviewed</a></p>
         </div>
       </div>
     </div>

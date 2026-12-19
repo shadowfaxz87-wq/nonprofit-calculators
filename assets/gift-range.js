@@ -72,8 +72,13 @@
   function buildSummary(r) {
     var lines = [];
     lines.push("Gift range chart — " + money0.format(r.inputs.goal) + " campaign goal");
-    lines.push("Lead gift: " + pct1(r.inputs.leadShare) + " of the goal = " + money0.format(r.leadGift) +
+    lines.push("Lead gift: " + pct1(r.leadShareEffective) + " of the goal = " + money0.format(r.leadGift) +
       " · halving ladder, " + r.levels + " levels · prospects per gift " + r.inputs.prospectRatio + ":1");
+    if (r.capped) {
+      lines.push("Capped at " + Calc.MAX_LEVELS + " levels: a " + pct1(r.inputs.leadShare) + " lead share would need " +
+        r.naturalLevels + " levels, so the goal is spread evenly — " + money0.format(r.cappedPerLevel) +
+        " a level instead of " + money0.format(r.inputLeadGift) + ".");
+    }
     lines.push("");
     r.rows.forEach(function (row) {
       lines.push("  Level " + row.level + ": " + money0.format(row.amount) + " × " + intFmt.format(row.donors) +
@@ -251,16 +256,19 @@
     if (!note) return;
     var parts = [];
     if (result.over > 0) {
-      parts.push("<strong>Rounding to whole dollars.</strong> The last level's gift is the remaining goal split across its gifts and rounded to the dollar, which takes the ladder " +
-        money0.format(result.over) + " over the " + money0.format(result.inputs.goal) + " goal. Trim the last gift by a dollar or leave it as a cushion.");
+      parts.push("<strong>Rounding to whole dollars.</strong> With whole-dollar gifts the ladder lands " +
+        money0.format(result.over) + " over the " + money0.format(result.inputs.goal) + " goal after rounding. Trim the last gift by a dollar or leave it as a cushion.");
     } else if (result.gap > 0) {
-      parts.push("<strong>Rounding to whole dollars.</strong> The last level's gift is the remaining goal split across its gifts and rounded down to the dollar, which leaves the ladder " +
-        money0.format(result.gap) + " short of the " + money0.format(result.inputs.goal) + " goal. Add a dollar to the last gift or leave the rounding as it is.");
+      parts.push("<strong>Rounding to whole dollars.</strong> With whole-dollar gifts the ladder lands " +
+        money0.format(result.gap) + " short of the " + money0.format(result.inputs.goal) + " goal after rounding. Add a dollar to the last gift or leave the rounding as it is.");
     }
     if (result.capped) {
-      parts.push("<strong>Capped at " + Calc.MAX_LEVELS + " levels.</strong> A " + pct1(result.inputs.leadShare) +
-        " lead share would need " + result.naturalLevels + " levels to close the goal; the table stops at " + Calc.MAX_LEVELS +
-        " and the last level carries the remainder.");
+      parts.push("<strong>Capped at " + Calc.MAX_LEVELS + " levels — spread evenly.</strong> A " + pct1(result.inputs.leadShare) +
+        " lead share would need " + result.naturalLevels + " halving levels to close the goal. At the " + Calc.MAX_LEVELS +
+        "-level cap the goal is spread across every level — " + money0.format(result.cappedPerLevel) +
+        " a level — so the top gift is " + money0.format(result.leadGift) + " (" + pct1(result.leadShareEffective) +
+        " of the goal) rather than the " + money0.format(result.inputLeadGift) + " a " + pct1(result.inputs.leadShare) +
+        " lead gift would give.");
     }
     if (!parts.length) {
       note.hidden = true;
@@ -284,7 +292,7 @@
     var delta = $("out-delta");
     if (delta) {
       delta.className = "delta delta--good";
-      delta.innerHTML = "<b>" + pct1(result.inputs.leadShare) + "</b>of a " + money0.format(result.inputs.goal) + " goal";
+      delta.innerHTML = "<b>" + pct1(result.leadShareEffective) + "</b>of a " + money0.format(result.inputs.goal) + " goal";
     }
     setText("out-donors", intFmt.format(result.totalDonors));
     setText("out-donorsLabel", "across " + result.levels + " gift levels");

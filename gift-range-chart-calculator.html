@@ -83,7 +83,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "How does this calculator build the gift levels?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It uses a halving ladder. The lead gift is the goal multiplied by the lead-gift share. Each level below asks for half the gift of the level above and twice as many gifts, so every full level carries the same total as the lead gift. On the default $500,000 goal and 20% lead share that is five levels: one gift of $100,000, two of $50,000, four of $25,000, eight of $12,500 and sixteen of $6,250 — 31 donors in all."
+        "text": "It uses a halving ladder. The lead gift is the goal multiplied by the lead-gift share. Each level below asks for half the gift of the level above and twice as many gifts, so every full level carries the same total as the lead gift. On the default $500,000 goal and 20% lead share that is five levels: one gift of $100,000, two of $50,000, four of $25,000, eight of $12,500 and sixteen of $6,250 — 31 donors in all. A lead share below 12.5% would need more than eight levels; the chart stops at eight and spreads the goal evenly across them instead (goal ÷ 8 a level), so the top gift becomes 12.5% of the goal rather than the share entered."
       }
     },
     {
@@ -107,7 +107,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Why does the last level look different from the halving steps above it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because the ladder stops when it covers the goal. The number of levels is the ceiling of 100 divided by the lead share, capped at eight, and the last level closes whatever the levels above have not raised: it needs the remaining goal divided by the half-step gift, rounded up to whole gifts, and its gift amount is that remainder split across those gifts. With a 15% lead share on a $500,000 goal, six full levels carry 90% of the goal and the seventh level closes the remaining $50,000 with 43 gifts of about $1,162."
+        "text": "Because the ladder stops when it covers the goal. The number of levels is the ceiling of 100 divided by the lead share, capped at eight, and the last level closes whatever the levels above have not raised: it needs the remaining goal divided by the half-step gift, rounded up to whole gifts, and its gift amount is that remainder split across those gifts. With a 15% lead share on a $500,000 goal, six full levels carry 90% of the goal and the seventh level closes the remaining $50,000 with 43 gifts of about $1,162. When a share below 12.5% would need more than eight levels, the leftover is spread evenly across all eight levels instead of landing on the last one, so every level carries about goal ÷ 8; rounding whole-dollar gifts can then leave the ladder a few dollars over or under the goal, and the note under the table says which."
       }
     },
     {
@@ -166,7 +166,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow"><span class="num">Tool 13</span><span class="dot">—</span><span>Gift range chart</span></p>
       <h1>What a campaign goal asks of every gift level — and how many prospects it takes</h1>
       <p class="lede">Enter the campaign goal, the share you expect one lead gift to carry, and how many qualified prospects it takes to close a gift. You get the gift range chart: the amount, gifts and prospects at every level, the dollars each level carries, and how the ladder changes if the lead gift moves.</p>
-      <p class="fineprint mt-m">Your figures only · No sector benchmark is used on this page, and none is invented · Reviewed 17 December 2026 · Calculator inputs stay in your browser</p>
+      <p class="fineprint mt-m">Your figures only · No sector benchmark is used on this page, and none is invented · Reviewed 19 December 2026 · Calculator inputs stay in your browser</p>
     </div>
   </div>
 
@@ -257,7 +257,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="scenario" id="rangeBlock">
           <h3>The gift range chart</h3>
-          <p class="scenario__sub">Each level halves the gift per donor and doubles the number of donors, so every full level is planned to carry the same total as the lead gift. The last level closes what is left. Bars are the dollars each level is planned to raise.</p>
+          <p class="scenario__sub">Each level halves the gift per donor and doubles the number of donors, so every full level is planned to carry the same total as the lead gift. The last level closes what is left, and when the eight-level cap is reached the goal is spread evenly across the levels. Bars are the dollars each level is planned to raise.</p>
           <figure class="chart" id="rangeFigure">
             <div class="chart__legend" aria-hidden="true">
               <span class="chart__key chart__key--bar"><i></i>Dollars per level <em id="rangeLegendSub">5 levels</em></span>
@@ -266,7 +266,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <svg id="rangeChart" role="img" aria-label="Dollars each gift level is planned to raise, five levels of a $500,000 campaign"></svg>
               <div class="chart__tip" id="rangeTip" hidden></div>
             </div>
-            <figcaption class="chart__cap">Every full level carries the lead gift's total, which is what balances the ladder. Hover or focus a bar for the gift amount, gifts and prospects at that level.</figcaption>
+            <figcaption class="chart__cap">Every full level carries the same total, which is what balances the ladder; when the eight-level cap bites, the goal is spread evenly so the levels still match. Hover or focus a bar for the gift amount, gifts and prospects at that level.</figcaption>
           </figure>
           <div class="table-wrap">
             <table class="data">
@@ -302,7 +302,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <tbody id="shareBody"></tbody>
             </table>
           </div>
-          <p class="fineprint mt-m">Every column is the same halving ladder applied to a different lead share. The last level splits the remainder across its gifts, rounded to the dollar, so a ladder can land a few dollars either side of the goal.</p>
+          <p class="fineprint mt-m">Every column is the same halving ladder applied to a different lead share. The last level splits the remainder across its gifts, rounded to the dollar, so a ladder can land a few dollars either side of the goal. A share below 12.5% is spread across the eight-level cap, so 5% and 10% both show the eight even levels.</p>
         </div>
 
         <div class="summary" id="summaryBlock">
@@ -356,8 +356,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div>
           <dt>Levels and the last rung</dt>
           <dd>
-            The ladder runs until it covers the goal: the ceiling of 100 divided by the lead share, capped at eight levels. The last level closes whatever the levels above have not raised — gifts = the remaining goal divided by the half-step gift, rounded up — and its gift per donor is that remainder split across those gifts, rounded to the dollar. A ladder can therefore land a few dollars either side of the goal, and the note under the table says which.
-            <div class="formula"><b>levels</b> = ⌈100 ÷ lead share %⌉ (max 8) · <b>last gifts</b> = ⌈remaining ÷ half-step gift⌉ · <b>last gift</b> = remaining ÷ last gifts</div>
+            The ladder runs until it covers the goal: the ceiling of 100 divided by the lead share, capped at eight levels. The last level closes whatever the levels above have not raised — gifts = the remaining goal divided by the half-step gift, rounded up — and its gift per donor is that remainder split across those gifts, rounded to the dollar. When a lead share below 12.5% would need more than eight levels, the leftover is spread evenly across the eight levels instead of landing on the last one: every level carries goal ÷ 8, so the top gift is 12.5% of the goal. A ladder can therefore land a few dollars either side of the goal, and the note under the table says which.
+            <div class="formula"><b>levels</b> = ⌈100 ÷ lead share %⌉ (max 8) · <b>level total (capped)</b> = goal ÷ 8 · <b>last gifts</b> = ⌈remaining ÷ half-step gift⌉ · <b>last gift</b> = remaining ÷ last gifts</div>
           </dd>
         </div>
 
@@ -417,7 +417,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><strong>It is a plan, not a forecast.</strong> Real gifts do not land on halving targets. The chart is a structure for assigning asks: each level is a number of named prospects a solicitor is responsible for, not a promise that they will give.</li>
           <li><strong>Whole-dollar rounding.</strong> Gift amounts are rounded to the dollar, and the last level splits the remainder across its gifts. That can put the ladder a few dollars over or under the goal; the note under the table says which, and it is small enough to leave as a cushion.</li>
           <li><strong>The ratio is not a conversion rate.</strong> Prospects per gift tells you how many qualified prospects a gift asks for. It does not say how many cold names become qualified, how long cultivation takes, or what share of qualified prospects say no.</li>
-          <li><strong>It stops at eight levels.</strong> A lead share below about 12.5% would need more rungs than that, so the ladder stops at eight and the last level carries the remainder.</li>
+          <li><strong>It stops at eight levels and spreads the leftover.</strong> A lead share below 12.5% would need more rungs than eight. The chart stops at eight and spreads the goal evenly across them (goal ÷ 8 a level), so a lead share under 12.5% shows the same eight-level ladder — top gift 12.5% of the goal — and the note under the table explains it.</li>
           <li><strong>One gift per donor per level.</strong> A donor who gives in two years is counted once, at one level. The chart ignores upgrades, lapsed donors and pledges paid over several years.</li>
           <li><strong>Matching gifts and in-kind gifts are not modelled.</strong> Employer matches have their own page, and a donated room or item is not a gift a gift range chart should count.</li>
           <li><strong>US dollars only, and no tax advice.</strong> Nothing here is a valuation or a receipt.</li>
@@ -440,7 +440,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p>A gift range chart is a plan for a campaign, written from the top down: the amount the lead gift has to be, then each level below it, with the number of gifts and qualified prospects each level needs to close the goal. It is a target structure for assigning asks — it does not predict who will give what.</p>
 
         <h3>How does this calculator build the gift levels?</h3>
-        <p>It uses a halving ladder. The lead gift is the goal multiplied by the lead-gift share. Each level below asks for half the gift of the level above and twice as many gifts, so every full level carries the same total as the lead gift. On the default $500,000 goal and 20% lead share that is five levels: one gift of $100,000, two of $50,000, four of $25,000, eight of $12,500 and sixteen of $6,250 — 31 donors in all.</p>
+        <p>It uses a halving ladder. The lead gift is the goal multiplied by the lead-gift share. Each level below asks for half the gift of the level above and twice as many gifts, so every full level carries the same total as the lead gift. On the default $500,000 goal and 20% lead share that is five levels: one gift of $100,000, two of $50,000, four of $25,000, eight of $12,500 and sixteen of $6,250 — 31 donors in all. A lead share below 12.5% would need more than eight levels; the chart stops at eight and spreads the goal evenly across them instead (goal ÷ 8 a level), so the top gift becomes 12.5% of the goal rather than the share entered.</p>
 
         <h3>Why is the lead gift share set at 20% — and is it a sector standard?</h3>
         <p>No. No primary source we could open publishes a standard lead-gift share, so 20% is not quoted as a benchmark. It is the default because 20% closes the halving ladder in exactly five equal levels — 1 + 2 + 4 + 8 + 16 donors — which makes the chart easy to read and check by hand. Change it to whatever your own top-prospect conversation supports; the verdict and the table below the chart show what each share does.</p>
@@ -449,7 +449,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p>That is your call, not ours. Three qualified prospects per gift and four per gift are the familiar planning ratios, but neither comes from a measured sector sample we could cite, so the calculator makes the ratio an input starting at 3:1. If your own solicitation history shows that a gift closes after six qualified conversations, enter 6.</p>
 
         <h3>Why does the last level look different from the halving steps above it?</h3>
-        <p>Because the ladder stops when it covers the goal. The number of levels is the ceiling of 100 divided by the lead share, capped at eight, and the last level closes whatever the levels above have not raised: it needs the remaining goal divided by the half-step gift, rounded up to whole gifts, and its gift amount is that remainder split across those gifts. With a 15% lead share on a $500,000 goal, six full levels carry 90% of the goal and the seventh level closes the remaining $50,000 with 43 gifts of about $1,162.</p>
+        <p>Because the ladder stops when it covers the goal. The number of levels is the ceiling of 100 divided by the lead share, capped at eight, and the last level closes whatever the levels above have not raised: it needs the remaining goal divided by the half-step gift, rounded up to whole gifts, and its gift amount is that remainder split across those gifts. With a 15% lead share on a $500,000 goal, six full levels carry 90% of the goal and the seventh level closes the remaining $50,000 with 43 gifts of about $1,162. When a share below 12.5% would need more than eight levels, the leftover is spread evenly across all eight levels instead of landing on the last one, so every level carries about goal ÷ 8; rounding whole-dollar gifts can then leave the ladder a few dollars over or under the goal, and the note under the table says which.</p>
 
         <h3>Does the chart include matching gifts, pledges or multi-year gifts?</h3>
         <p>Not here. Every gift is counted once at its level, in today's dollars. Matching gifts belong in the matching gift potential calculator, where the employer's share is priced on its own; multi-year pledges count in the chart only if you enter the whole commitment as the gift on the level it belongs to. Splitting a pledge across years does not change the total.</p>
@@ -466,7 +466,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="byline__mark" data-author="initials">PS</div>
         <div>
           <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. Every gift range chart I have been handed was either a spreadsheet nobody could check or a slide with no prospect counts. The ladder here is the version I wish I had been given: the formula on the page, the donors and the prospects visible at every level.</p>
-          <p class="meta">Reviewed 17 December 2026 · <a href="about.html">About the author</a> · <a href="methodology.html">How pages are reviewed</a></p>
+          <p class="meta">Reviewed 19 December 2026 · <a href="about.html">About the author</a> · <a href="methodology.html">How pages are reviewed</a></p>
         </div>
       </div>
     </div>

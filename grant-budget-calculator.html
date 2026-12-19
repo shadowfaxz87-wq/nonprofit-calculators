@@ -99,7 +99,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Should the match be a share of the request or of the total project cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Whichever the funder wrote. A “1:1 match” almost always means the match must equal the amount requested, which makes the funder half of the project. “25% of total project cost” means the funder pays 75%. On this page's default budget the same 100% requirement is $273,400 against the request or $313,400 against the total — a $40,000 difference in the match you have to find, purely from how the sentence is worded."
+        "text": "Whichever the funder wrote. A “1:1 match” means the match must equal the amount requested, so the request can be at most half the project — $156,700 on this page's default $313,400 budget — and the match required is the other $156,700. Read as “100% of total project cost”, the same sentence would demand a $313,400 match on a $313,400 project. The calculator divides the total by 1 + the match rate when the requirement is a share of the request, and takes the match out of the total when it is a share of the total project cost."
       }
     },
     {
@@ -166,7 +166,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow"><span class="num">Tool 07</span><span class="dot">—</span><span>Grant budget &amp; indirect cost</span></p>
       <h1>A grant budget that survives the funder's arithmetic</h1>
       <p class="lede">Enter the salaries, the other direct costs and the subawards. You get the total project cost, the indirect line at whatever rate and base the funder allows, the match the funder requires, what you can document against it, and a summary table built to be pasted into the application.</p>
-      <p class="fineprint mt-m">Your figures only · Two published rules, named: the 15% de minimis rate (2 CFR 200.414(f)) and the $50,000 subaward ceiling in MTDC (2 CFR 200.1) · Reviewed 17 December 2026 · Calculator inputs stay in your browser</p>
+      <p class="fineprint mt-m">Your figures only · Two published rules, named: the 15% de minimis rate (2 CFR 200.414(f)) and the $50,000 subaward ceiling in MTDC (2 CFR 200.1) · Reviewed 19 December 2026 · Calculator inputs stay in your browser</p>
     </div>
   </div>
 
@@ -309,7 +309,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="field">
             <label for="f-matchMode">The requirement is written as</label>
-            <span class="hint" id="h-matchMode">“1:1 match” usually means the match must equal the request; “25% of total project cost” is the other common form. The two give different dollar answers on the same budget, so use the funder's own wording.</span>
+            <span class="hint" id="h-matchMode">“1:1 match” means the match must equal the request, so the funder pays half the project; “25% of total project cost” is the other common form, where the funder pays 75%. The calculator sets the request from the requirement — use the funder's own wording.</span>
             <span class="entry entry--select">
               <select id="f-matchMode" name="matchMode" aria-describedby="h-matchMode err-matchMode">
                 <option value="request" selected>A share of the amount requested</option>
@@ -331,7 +331,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="field">
             <label for="f-documentedMatch">Cost share you can document</label>
-            <span class="hint" id="h-documentedMatch">Cash and in-kind contributions you can evidence in your records: board gifts, donated space at fair rental value, volunteer time at a documented rate (2 CFR 200.306).</span>
+            <span class="hint" id="h-documentedMatch">Cash and in-kind contributions you can evidence in your records: board gifts, donated space at fair rental value, volunteer time at a documented rate (2 CFR 200.306). This is compared with the match the requirement calls for; it does not change the size of the request.</span>
             <span class="entry entry--prefix">
               <span class="affix affix--pre">$</span>
               <input id="f-documentedMatch" name="documentedMatch" type="number" min="0" step="500" inputmode="decimal" value="40000" aria-describedby="h-documentedMatch err-documentedMatch">
@@ -357,7 +357,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="result-top__label">Total project cost</p>
           <div class="result-top__row">
             <span class="big big--money" id="out-total">$313,400</span>
-            <span class="delta" id="out-delta"><b>87.2%</b>of the project paid by the funder</span>
+            <span class="delta" id="out-delta"><b>50%</b>of the project paid by the funder</span>
           </div>
         </div>
 
@@ -372,14 +372,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div>
             <dt>Request from the funder</dt>
-            <dd><span id="out-request">$273,400</span><small id="out-requestLabel">after $40,000 of cost share</small></dd>
+            <dd><span id="out-request">$156,700</span><small id="out-requestLabel">50% of the project</small></dd>
           </div>
         </dl>
 
         <dl class="minor">
           <div>
             <dt>Match required</dt>
-            <dd><span id="out-required">$273,400</span><small id="out-requiredLabel">100% of the amount requested</small></dd>
+            <dd><span id="out-required">$156,700</span><small id="out-requiredLabel">100% of the amount requested</small></dd>
           </div>
           <div>
             <dt>Cost share documented</dt>
@@ -387,17 +387,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div>
             <dt>Match gap</dt>
-            <dd><span id="out-gap">$233,400</span><small id="out-gapLabel">still to document</small></dd>
+            <dd><span id="out-gap">$116,700</span><small id="out-gapLabel">still to document</small></dd>
           </div>
         </dl>
 
         <div class="verdict">
           <span class="verdict__tier is-low" id="verdictTier">The match is short</span>
-          <h3 id="verdictHeadline">The budget is $313,400, but the documented match is $233,400 short of the $273,400 the funder asks for.</h3>
-          <p id="verdictBody">$278,000 of direct costs plus $35,400 of indirect at 15% of Modified total direct costs (MTDC) make $313,400. Against a match requirement of 100% of the amount requested, that budget needs $273,400 in cost share; you can document $40,000. The request to the funder would be $273,400. With $40,000 documented, the same requirement supports a project of at most $80,000 — $233,400 smaller than this one.</p>
+          <h3 id="verdictHeadline">The budget is $313,400, but the documented match is $116,700 short of the $156,700 the funder asks for.</h3>
+          <p id="verdictBody">$278,000 of direct costs plus $35,400 of indirect at 15% of Modified total direct costs (MTDC) make $313,400. Against a match requirement of 100% of the amount requested, that budget needs $156,700 in cost share; you can document $40,000. The request to the funder would be $156,700. With $40,000 documented, the same requirement supports a project of at most $80,000 — $233,400 smaller than this one.</p>
           <ol id="verdictActions">
-            <li><b>Decide which side moves.</b> Either document $233,400 more cost share — cash from the board, in-kind space, volunteer time at a documented rate (2 CFR 200.306) — or cut $233,400 from the budget so the documented match covers the requirement.</li>
-            <li><b>Check the requirement's base before cutting.</b> The match is computed here on the amount requested. Read the notice of funding opportunity: some funders ask for a share of the request, some a share of the total project cost, and the difference on this budget is $273,400 against $313,400.</li>
+            <li><b>Decide which side moves.</b> Either document $116,700 more cost share — cash from the board, in-kind space, volunteer time at a documented rate (2 CFR 200.306) — or cut $233,400 from the budget so the documented match covers the requirement.</li>
+            <li><b>Check the requirement's base before cutting.</b> The match is computed here on the amount requested. Read the notice of funding opportunity: some funders ask for a share of the request, some a share of the total project cost, and the difference on this budget is $156,700 against $313,400.</li>
             <li><b>Ask about unrecovered indirect.</b> If the funder allows it (2 CFR 200.306(c) requires prior approval), the indirect your rate would have earned on the cost-shared costs — about $6,000 at 15% — can count toward the match instead of new cash.</li>
           </ol>
           <p class="verdict__note">The match rule is the funder's; the rate, the base and the cost share are yours. <a href="methodology.html#derived">How the bands are set</a></p>
@@ -524,9 +524,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div>
           <dt>The request and the match</dt>
-          <dd>What is left for the funder after your documented cost share, and what the funder's rule requires of you.
-            <div class="formula"><b>request</b> = total − documented cost share</div>
-            <div class="formula"><b>match required</b> = rate% × request <i>or</i> rate% × total, whichever way the funder writes it</div>
+          <dd>The largest request the funder's match rule allows on this total, and what the rule requires of you. The documented cost share is then compared with that requirement.
+            <div class="formula"><b>request</b> = total ÷ (1 + rate%) <i>or</i> total − (rate% × total), whichever way the funder writes it</div>
+            <div class="formula"><b>match required</b> = total − request</div>
             <div class="formula"><b>gap</b> = match required − documented cost share</div>
           </dd>
         </div>
@@ -599,7 +599,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p>Only the first $50,000 of each subaward is in MTDC, regardless of the period of performance. A $60,000 subaward puts $50,000 into the base and leaves $10,000 outside it. On the defaults, that single rule moves $1,500 of indirect — 15% of the $10,000 — out of the budget, and it is the sort of number a reviewer checks first.</p>
 
         <h3>Should the match be a share of the request or of the total project cost?</h3>
-        <p>Whichever the funder wrote. A “1:1 match” almost always means the match must equal the amount requested, which makes the funder half of the project. “25% of total project cost” means the funder pays 75%. On this page's default budget the same 100% requirement is $273,400 against the request or $313,400 against the total — a $40,000 difference in the match you have to find, purely from how the sentence is worded.</p>
+        <p>Whichever the funder wrote. A “1:1 match” means the match must equal the amount requested, so the request can be at most half the project — $156,700 on this page's default $313,400 budget — and the match required is the other $156,700. Read as “100% of total project cost”, the same sentence would demand a $313,400 match on a $313,400 project. The calculator divides the total by 1 + the match rate when the requirement is a share of the request, and takes the match out of the total when it is a share of the total project cost.</p>
 
         <h3>What counts as cost share?</h3>
         <p>Cash and third-party in-kind contributions that are verifiable in your records, not already counted against another federal award, necessary and reasonable for the programme, allowable, and provided for in the approved budget when the funder requires it (2 CFR 200.306). Board gifts, donated space valued at fair rental value, and volunteer time at a documented rate can all count. A promise not yet booked usually cannot.</p>
@@ -619,7 +619,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="byline__mark" data-author="initials">PS</div>
         <div>
           <p><strong data-author="name">Peter Song</strong> — <span data-author="role">Nine years in nonprofit fundraising and marketing</span>. Grant budgets go wrong in the same three places every time: the base, the subaward ceiling and the way the funder worded the match. I wanted a page that showed all three at once, before an application is written around a number that cannot survive review.</p>
-          <p class="meta">Reviewed 17 December 2026 · <a href="about.html">About the author</a> · <a href="methodology.html">How pages are reviewed</a></p>
+          <p class="meta">Reviewed 19 December 2026 · <a href="about.html">About the author</a> · <a href="methodology.html">How pages are reviewed</a></p>
         </div>
       </div>
     </div>

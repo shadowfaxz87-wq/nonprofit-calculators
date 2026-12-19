@@ -102,16 +102,31 @@
     return html.join("");
   }
 
-  function paperForLetter(doc) {
+  /* Anything that still carries the sample charity's web address is marked
+     in the draft, so an example donate link or email cannot slip into a
+     letter to a real donor unnoticed. */
+  var SAMPLE_CHARITY = "riverbendfoodbank.org";
+  function sampleMark(escaped) {
+    return escaped.replace(/riverbendfoodbank\.org/gi, function (m) {
+      return '<mark class="paper__sample">' + m + "</mark>";
+    });
+  }
+
+  function paperForLetter(doc, markSample) {
+    var mark = function (text) { return markSample ? sampleMark(esc(text)) : esc(text); };
     var html = ['<div class="paper__head">'];
     html.push('<p class="paper__org">Subject line</p>');
-    html.push('<h2 class="paper__title paper__title--subject">' + esc(doc.subject) + "</h2>");
+    html.push('<h2 class="paper__title paper__title--subject">' + mark(doc.subject) + "</h2>");
     html.push("</div>");
+    if (markSample) {
+      html.push('<p class="paper__warn">This draft still contains the example charity\'s web address (' +
+        esc(SAMPLE_CHARITY) + "). Replace the contact line and the donation link with your own before sending.</p>");
+    }
     html.push('<div class="paper__body paper__body--letter">');
     doc.blocks.forEach(function (b) {
-      if (b.type === "p") html.push("<p>" + esc(b.text) + "</p>");
+      if (b.type === "p") html.push("<p>" + mark(b.text) + "</p>");
       else if (b.type === "sign") {
-        html.push('<p class="paper__sign">' + b.lines.map(esc).join("<br>") + "</p>");
+        html.push('<p class="paper__sign">' + b.lines.map(mark).join("<br>") + "</p>");
       }
     });
     html.push("</div>");
@@ -140,9 +155,13 @@
       current = { ok: true, text: doc.text, kind: "brief", scenario: "thanks", numbers: doc.numbers };
       paper.innerHTML = paperForBrief(doc);
     } else {
-      doc = Doc.buildLetter(letterInput());
+      var letter = letterInput();
+      doc = Doc.buildLetter(letter);
       current = { ok: true, text: doc.text, kind: "letter", scenario: doc.scenario };
-      paper.innerHTML = paperForLetter(doc);
+      var orgChanged = String(letter.org || "").trim().toLowerCase() !== "riverbend food bank";
+      var sampleLeft = orgChanged &&
+        /riverbendfoodbank\.org/i.test(String(letter.contact || "") + " " + String(letter.link || ""));
+      paper.innerHTML = paperForLetter(doc, sampleLeft);
     }
     updateExportUI();
   }

@@ -2167,3 +2167,9 @@ input[type="range"].range:focus-visible { outline: 2px solid var(--green); outli
   color: var(--ink-3);
 }
 .letter__fine a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Example text in the donor-letter fields is a grey placeholder, not a value:
+   it is never written into the draft until the reader types it. */
+.calc__inputs input::placeholder { color: var(--ink-3); font-style: italic; opacity: 1; }
+.paper__sample { background: var(--amber-wash); color: inherit; padding: 0 2px; }
+.paper__warn { margin: 0 0 14px; padding: 10px 12px; border-left: 3px solid var(--brick); background: var(--brick-wash); font-size: 0.9rem; color: var(--ink); }

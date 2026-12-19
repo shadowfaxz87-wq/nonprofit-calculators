@@ -126,6 +126,13 @@
       padStart(money0.format(Math.abs(r.gap)), 14));
     L.push("");
     L.push("Notes");
+    if (r.inputs.matchPct > 0) {
+      L.push("- Request set by the match: the funder pays " + pct1(r.funderShare) + " of the project (" +
+        (r.inputs.matchMode === "request"
+          ? "match of " + pct1(r.inputs.matchPct) + " of the request"
+          : "match of " + pct1(r.inputs.matchPct) + " of the total project cost") +
+        ", so the largest request is " + money0.format(r.request) + ").");
+    }
     L.push("- Indirect base: " + r.baseName + " = " + money0.format(r.baseAmount) + ".");
     if (r.inputs.base === "mtdc") {
       L.push("  Excluded from MTDC: " + money0.format(r.inputs.equipment) + " equipment, " +
@@ -366,7 +373,7 @@
     setText("out-indirect", money0.format(result.indirect));
     setText("out-indirectLabel", pct1(result.indirectRate) + " of " + result.baseShort);
     setText("out-request", money0.format(result.request));
-    setText("out-requestLabel", "after " + money0.format(result.documentedMatch) + " of cost share");
+    setText("out-requestLabel", pct1(result.funderShare) + " of the project");
     setText("out-required", money0.format(result.requiredMatch));
     setText("out-requiredLabel", pct1(result.inputs.matchPct) + " of " + result.matchBaseName);
     setText("out-documented", money0.format(result.documentedMatch));

@@ -48,9 +48,51 @@
         gifts: result.inputs.giftsPerYear,
         retention: result.retention,
         ltv: result.ltv,
+        monthlyShare: result.inputs.monthlyShare,
+        priorNewDonors: result.inputs.priorNewDonors,
+        priorNewRetained: result.inputs.priorNewRetained,
         at: new Date().toISOString().slice(0, 10)
       }));
     } catch (e) { /* private mode: the brief simply falls back to typing */ }
+  }
+
+  /* Read what the last real calculation saved. Returns null when there is
+     nothing usable, so the page falls back to its demo values. */
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(CALC_KEY);
+      if (!raw) return null;
+      var saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") return null;
+      var donors = Number(saved.donors);
+      if (!isFinite(donors) || donors <= 0) return null;
+      return saved;
+    } catch (e) { return null; }
+  }
+
+  /* Put the saved inputs back into the form on load, so a reload does not
+     replace them with the demo values and the saved board brief keeps
+     matching what the reader last entered. Fields missing from an older
+     record stay at their HTML defaults. */
+  function restoreSaved(saved) {
+    var map = {
+      lastYear: saved.donors,
+      retained: saved.retained,
+      newDonors: saved.newDonors,
+      avgGift: saved.avgGift,
+      giftsPerYear: saved.gifts,
+      monthlyShare: saved.monthlyShare,
+      priorNewDonors: saved.priorNewDonors,
+      priorNewRetained: saved.priorNewRetained
+    };
+    var restored = false;
+    Object.keys(map).forEach(function (key) {
+      var value = map[key];
+      if (value === null || value === undefined || value === "") return;
+      var el = $("f-" + key);
+      if (el) { el.value = value; restored = true; }
+    });
+    return restored;
   }
 
   /* The link is deliberately plain. The numbers travel in this browser's local
@@ -390,7 +432,6 @@
        opposite of what the rate means. */
     setText("out-ltv", result.ltv === null || !isFinite(result.ltv) ? "\u2014" : money0.format(result.ltv));
 
-    remember(result);
     placeBriefLink();
 
     placeRuler(result.retention);
@@ -451,8 +492,13 @@
     }
   }
 
-  function update() {
-    render(Calc.compute(getValues()));
+  /* save=true only when the change came from the reader (typing, a preset
+     or Clear). Loading and restoring the page never writes, so the demo
+     values cannot overwrite a saved calculation. */
+  function update(save) {
+    var result = Calc.compute(getValues());
+    render(result);
+    if (save && result.ok) remember(result);
   }
 
   function applyPreset(name) {
@@ -463,7 +509,7 @@
       if (!el) return;
       el.value = (preset[key] === undefined) ? "" : preset[key];
     });
-    update();
+    update(true);
   }
 
   function clearAll() {
@@ -471,7 +517,7 @@
       var el = $("f-" + key);
       if (el) el.value = "";
     });
-    update();
+    update(true);
   }
 
   function copySummary(button) {
@@ -505,12 +551,21 @@
   }
 
   function init() {
+    var saved = readSaved();
+    var restored = saved ? restoreSaved(saved) : false;
+    if (restored) {
+      var note = $("restoreNote");
+      if (note) note.hidden = false;
+    }
+
+    function onEdit() { update(true); }
+
     FIELDS.forEach(function (key) {
       var el = $("f-" + key);
       if (el) {
-        el.addEventListener("input", update);
-        el.addEventListener("change", update);
-        el.addEventListener("blur", update);
+        el.addEventListener("input", onEdit);
+        el.addEventListener("change", onEdit);
+        el.addEventListener("blur", onEdit);
       }
     });
 
@@ -527,7 +582,7 @@
     var copyBtn = $("copySummary");
     if (copyBtn) copyBtn.addEventListener("click", function () { copySummary(copyBtn); });
 
-    update();
+    update(false);
     watchLiveBar();
 
     var resizeTimer;
