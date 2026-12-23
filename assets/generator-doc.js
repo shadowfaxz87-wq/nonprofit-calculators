@@ -332,10 +332,13 @@
       paras.push("I am writing because the work you funded is still running, and you should know what it did.");
       if (impact) paras.push("The short version: " + impact);
       if (hasGift) {
-        paras.push("Your last gift was " + money(gift) + ". If you would like to pick it up again" +
-          (link ? ", the simplest way is here: " + link : ", reply to this email and I will send a link that takes one click") +
-          ". If " + monthlyAmount + " a month suits you better than another one-off gift, it helps more than you would think: " +
-          "it lets us plan a month ahead instead of a week.");
+        var lapsedAsk = "Your last gift was " + money(gift) + ". If you would like to pick it up again" +
+          (link ? ", the simplest way is here: " + link : ", reply to this email and I will send a link that takes one click") + ".";
+        if (hasMonthly) {
+          lapsedAsk += " If " + monthlyAmount + " a month suits you better than another one-off gift, it helps more than you would think: " +
+            "it lets us plan a month ahead instead of a week.";
+        }
+        paras.push(lapsedAsk);
       } else {
         paras.push("If you would like to pick it up again" +
           (link ? ", the simplest way is here: " + link : ", reply to this email and I will send a one-click link") +

@@ -234,7 +234,7 @@
     }
     val.textContent = money0.format(result.unclaimed);
     if (d) {
-      d.textContent = pct1(result.upliftPct) + " of individual giving";
+      d.textContent = pct1(result.unclaimedPct) + " of individual giving";
       d.className = "livebar__d " + (result.unclaimed > 0 ? "is-up" : "is-down");
     }
   }
@@ -279,7 +279,7 @@
     var delta = $("out-delta");
     if (delta) {
       delta.className = "delta " + (result.unclaimed > 0 ? "delta--good" : "");
-      delta.innerHTML = "<b>" + pct1(result.upliftPct) + "</b>on top of individual giving";
+      delta.innerHTML = "<b>" + pct1(result.unclaimedPct) + "</b>on top of individual giving";
     }
     setText("out-potential", money0.format(result.potentialMatch));
     setText("out-potentialLabel", intFmt.format(result.eligibleDonors) + " eligible donors at " + money2.format(result.matchPerDonor) + " each");

@@ -216,7 +216,34 @@
     var costToRaise = revenue > 0 ? cost / revenue : Infinity;
     var costPerDonor = reactivated > 0 ? cost / reactivated : Infinity;
     var blendedGift = reactivated > 0 ? revenue / reactivated : 0;
-    var breakEvenRate = revenue > 0 ? lybuntRate * cost / revenue : Infinity;
+
+    /* Break-even LYBUNT rate, SYBUNT held at the ratio the reader set.
+       The counts round to whole donors, so the linear rate × cost ÷ revenue
+       can land below a rate that actually pays (on the default inputs it
+       reads 1.54%, prints as 1.5%, and 1.5% recovers $3,990 against a
+       $4,100 cost). Search the same rounded curve the chart draws for the
+       lowest rate whose rounded revenue covers the cost, then round that
+       rate up to the tenth of a point the page shows. */
+    var ratio = lybuntRate > 0 ? sybuntRate / lybuntRate : 0;
+    function revenueAtRate(rate) {
+      var ly = Math.round(lybunt * rate / 100);
+      var syRate = lybuntRate > 0 ? rate * ratio : sybuntRate;
+      var sy = Math.round(sybunt * syRate / 100);
+      return ly * lybuntGift + sy * sybuntGift;
+    }
+    var breakEvenRate;
+    if (cost <= 0) {
+      breakEvenRate = 0;
+    } else if (revenueAtRate(100) < cost - 1e-9) {
+      breakEvenRate = 101;   /* no rate up to 100% covers the cost */
+    } else {
+      var beLo = 0, beHi = 100;
+      for (var beStep = 0; beStep < 60; beStep++) {
+        var beMid = (beLo + beHi) / 2;
+        if (revenueAtRate(beMid) >= cost - 1e-9) beHi = beMid; else beLo = beMid;
+      }
+      breakEvenRate = Math.ceil(beHi * 10 - 1e-9) / 10;
+    }
     var perContactRound = lapsedDonors * costPerContact;
     var contactsBreakEven = costPerContact > 0 && blendedGift > 0
       ? Math.max(1, Math.ceil(perContactRound / blendedGift))
@@ -242,7 +269,6 @@
 
     /* Chart: recovered revenue and cost across LYBUNT rates, SYBUNT held at
        the same ratio to the LYBUNT rate as the reader set. */
-    var ratio = lybuntRate > 0 ? sybuntRate / lybuntRate : 0;
     var curveRates = [];
     for (var s = 0; s <= MAX_RATE; s += 2.5) curveRates.push(s);
     if (curveRates.indexOf(lybuntRate) === -1) {

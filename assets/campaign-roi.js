@@ -92,7 +92,7 @@
       "   Net: " + (r.net >= 0 ? "+" : "\u2212") + money0.format(Math.abs(r.net)));
     lines.push("Cost per dollar raised: " + (r.costPerDollar !== null ? "$" + r.costPerDollar.toFixed(2) : "\u2014"));
     lines.push("Revenue per 1,000 emails: " + money2.format(r.perThousand) + "  (M+R 2026 median $54)");
-    lines.push("Revenue per subscriber: " + money2.format(r.perSubscriber) + "  (M+R 2026 median $2.40 a year)");
+    lines.push("Revenue per subscriber: " + money2.format(r.perSubscriber) + " from this " + int.format(r.inputs.emails) + "-email campaign  (M+R 2026 median $2.40 a subscriber a year is a whole-year email programme, not a campaign figure)");
     lines.push("Break-even click-through rate: " + (r.beClickRate !== null ? pct(r.beClickRate, 2) : "\u2014") +
       "  (break-even average gift at these gifts: " + (r.beAvgGift !== null ? money2.format(r.beAvgGift) : "\u2014") + ")");
     lines.push("");
@@ -281,9 +281,9 @@
       return ratio.toFixed(2) + "\u00d7 " + (ratio > 1 ? "above" : "below");
     }
     note.innerHTML = "<strong>Against the M+R medians.</strong> Revenue per 1,000 emails is " + money2.format(result.perThousand) +
-      " against $54 (" + word(c.perThousand) + "); revenue per subscriber is " + money2.format(result.perSubscriber) +
-      " against $2.40 a year (" + word(c.perSubscriber) + "); the response rate is " + result.responseRate.toFixed(3) +
-      "% against 0.05% (" + word(c.response) + "). " +
+      " against $54 (" + word(c.perThousand) + "), and the response rate is " + result.responseRate.toFixed(3) +
+      "% against 0.05% (" + word(c.response) + "). This " + result.inputs.emails + "-email campaign raises " + money2.format(result.perSubscriber) +
+      " per subscriber; M+R's $2.40 a subscriber is a whole-year email programme (50 messages a year, 31 of them fundraising), not a single campaign, so the campaign figure is not turned into a multiple of it. " +
       "Read differently: if this is your December campaign and 37% of online revenue arrives in December (M+R 2026), " + money0.format(result.gross) +
       " would imply about " + money0.format(c.impliedAnnual) + " of annual online revenue at a median programme.";
   }

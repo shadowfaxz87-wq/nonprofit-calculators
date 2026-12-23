@@ -141,7 +141,9 @@
         money0.format(r.subawardOver) + " of subawards above the $50,000 per-subaward ceiling (2 CFR 200.1).");
     }
     L.push("- Indirect rate: " + pct1(r.indirectRate) + " of " + r.baseShort +
-      (r.indirectRate > Calc.DE_MINIMIS ? " (above the 15% federal de minimis; a negotiated rate or funder policy is needed)" : " (within the federal de minimis of up to 15%, 2 CFR 200.414(f))") + ".");
+      (r.indirect > r.deMinimisDollars + 0.005
+        ? " (above the 15% federal de minimis ceiling, which would recover " + money0.format(r.deMinimisDollars) + " on MTDC; a negotiated rate or funder policy is needed)"
+        : " (within the federal de minimis of up to 15%, 2 CFR 200.414(f))") + ".");
     L.push("- Match requirement: " + pct1(r.inputs.matchPct) + " of " + r.matchBaseName + ", set by the reader from the funder's notice.");
     L.push("- Planning estimate calculated at nonprofitcalculators.com/grant-budget-calculator — not an audited statement or a submitted budget.");
     return L.join("\n");

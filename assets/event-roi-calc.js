@@ -76,7 +76,7 @@
       tone: "is-high",
       label: "Raises more than it costs",
       headline: "It clears its costs, though {staff} of that margin is staff time nobody invoiced.",
-      body: "Gross revenue of {gross} minus {totalCost} leaves {net}, or {costPerDollar} per dollar raised. Counted on cash costs alone it would look like {netCash}. The gap between the two numbers is the staff time the event consumed — hours that could otherwise have gone to donors who give without a ballroom.",
+      body: "Gross revenue of {gross} minus {totalCost} leaves {net}, or {keep} per dollar raised. Counted on cash costs alone it would look like {netCash}. The gap between the two numbers is the staff time the event consumed — hours that could otherwise have gone to donors who give without a ballroom.",
       actions: [
         "<b>Decide whether the hours are worth it.</b> The event spends {staffPerNet} of staff time for every dollar of net it earns — {staff} of payroll hours against {net} of net. If those hours are scarce in your team, an appeal to the same donors may earn more per hour.",
         "<b>Try price before volume.</b> {ticketSentence}. Raising the price by a tenth closes that faster than selling a tenth more seats, because catering and venue costs do not follow it.",
@@ -99,7 +99,7 @@
       key: "loss",
       tone: "is-low",
       label: "Loses money before staff time",
-      headline: "The event loses {loss} even before staff time is counted.",
+      headline: "The event loses {lossCash} even before staff time is counted.",
       body: "Revenue of {gross} does not cover {direct} of cash costs, so every extra guest adds to the shortfall until the fixed costs are paid. Factor in {staffValue} of staff time and the real cost is {totalCost}, or {costPerDollar} per dollar raised. {ticketSentence}: at {ticketPrice} a ticket it brings in {ticketRevenue}.",
       actions: [
         "<b>Fix the fixed costs first.</b> Sponsorship, a cheaper room and a smaller catering guarantee are the only levers that move a gap this size — no raffle or auction item rescues a night that loses money before it opens.",
@@ -257,6 +257,7 @@
       net: (net >= 0 ? "" : "−") + money(Math.abs(net)),
       netCash: (netCash >= 0 ? "" : "−") + money(Math.abs(netCash)),
       loss: money(Math.abs(net)),
+      lossCash: money(Math.abs(netCash)),
       keep: keepRate !== null ? cents(Math.max(0, keepRate)) : "$0.00",
       costPerDollar: costPerDollar !== null ? cents(costPerDollar) : "—",
       cashCostPerDollar: cashCostPerDollar !== null ? cents(cashCostPerDollar) : "—",

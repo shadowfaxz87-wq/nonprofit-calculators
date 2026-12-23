@@ -88,9 +88,12 @@
     var restored = false;
     Object.keys(map).forEach(function (key) {
       var value = map[key];
-      if (value === null || value === undefined || value === "") return;
+      if (value === undefined || value === "") return;
       var el = $("f-" + key);
-      if (el) { el.value = value; restored = true; }
+      /* A saved null is a field the reader left empty (the optional monthly
+         share or first-year pair). Put the blank back rather than letting
+         the HTML demo value reappear on reload. */
+      if (el) { el.value = (value === null) ? "" : value; restored = true; }
     });
     return restored;
   }
@@ -220,7 +223,7 @@
     lines.push("Expected donor lifetime: " + (r.lifetime ? r.lifetime.toFixed(1) + " years" : "no churn"));
     lines.push("Donor lifetime value: " + (r.ltv === null || !isFinite(r.ltv) ? "not defined at 0% churn" : money0.format(r.ltv)) + "  (average annual giving " + money2.format(r.annualValue) + ")");
     lines.push("+5 points of retention, three years: +" + money0.format(r.scenario.deltaRevenue) +
-               " on a " + int.format(r.inputs.lastYear) + "-donor base");
+               " on this year's " + int.format(r.donorsThisYear) + "-donor base");
     if (r.newRetention) {
       lines.push("First-year retention: " + pct1(r.newRetention.value) + "  (FEP new donors 18.9%)");
     }
@@ -456,7 +459,7 @@
           var b = result.scenario.base.rows[i];
           var im = result.scenario.improved.rows[i];
           rows.push(
-            "<tr><td>Year " + b.year + (b.year === 1 ? " (now)" : "") + "</td>" +
+            "<tr><td>Year " + b.year + (b.year === 1 ? " (next year)" : "") + "</td>" +
             "<td class='r col-donors'>" + int.format(Math.round(b.donors)) + "</td>" +
             "<td class='r'>" + money0.format(b.revenue) + "</td>" +
             "<td class='r'>" + money0.format(im.revenue) + "</td>" +

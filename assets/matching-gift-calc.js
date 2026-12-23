@@ -200,6 +200,10 @@
     var capturedMatch = potentialMatch * capturedShare / 100;
     var unclaimed = potentialMatch - capturedMatch;
     var upliftPct = annualGiving > 0 ? potentialMatch / annualGiving * 100 : 0;
+    /* The unclaimed figure sits beside its own share of individual giving:
+       at 50% captured the $13,500 still on the table is 5% of giving, not
+       the 10% the whole potential match would add. */
+    var unclaimedPct = annualGiving > 0 ? unclaimed / annualGiving * 100 : 0;
     var yearEndUnclaimed = unclaimed * yearEndShare / 100;
     var lastDayUnclaimed = unclaimed * LAST_DAY_SHARE / 100;
     var totalIfClaimed = annualGiving + potentialMatch;
@@ -224,6 +228,7 @@
       capturedMatch: money(capturedMatch),
       unclaimed: money(unclaimed),
       upliftPct: pctLabel(upliftPct),
+      unclaimedPct: pctLabel(unclaimedPct),
       yearEndShare: pctLabel(yearEndShare),
       yearEndUnclaimed: money(yearEndUnclaimed),
       lastDayUnclaimed: money(lastDayUnclaimed),
@@ -324,6 +329,7 @@
       capturedMatch: capturedMatch,
       unclaimed: unclaimed,
       upliftPct: upliftPct,
+      unclaimedPct: unclaimedPct,
       yearEndUnclaimed: yearEndUnclaimed,
       lastDayUnclaimed: lastDayUnclaimed,
       totalIfClaimed: totalIfClaimed,

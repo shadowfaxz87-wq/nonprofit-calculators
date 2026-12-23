@@ -216,14 +216,17 @@
     var mrGap = retention - BENCH.mrOverall;
     var tier = tierFor(retention);
 
-    /* scenario */
+    /* scenario: the next three years start from this year's donor count
+       (the donors who gave again plus this year's new donors), so year 1 is
+       next year rather than the year that has just closed. */
     var rate = retention / 100;
     var improvedRate = Math.min(rate + IMPROVEMENT_PP / 100, 1);
-    var base = project(lastYear, rate, newDonors, annualValue, HORIZON);
-    var improved = project(lastYear, improvedRate, newDonors, annualValue, HORIZON);
+    var base = project(donorsThisYear, rate, newDonors, annualValue, HORIZON);
+    var improved = project(donorsThisYear, improvedRate, newDonors, annualValue, HORIZON);
     var scenario = {
       base: base,
       improved: improved,
+      baseDonors: donorsThisYear,
       deltaRevenue: improved.total - base.total,
       deltaDonors: improved.endDonors - base.endDonors,
       capped: rate + IMPROVEMENT_PP / 100 > 1
